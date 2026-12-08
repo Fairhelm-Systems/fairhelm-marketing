@@ -1,0 +1,110 @@
+[
+  {
+    "phase": "before",
+    "width": 390,
+    "trial": 1,
+    "cls": "0",
+    "lcp": "68",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "trial": 2,
+    "cls": "0",
+    "lcp": "48",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "trial": 3,
+    "cls": "0",
+    "lcp": "48",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "trial": 1,
+    "cls": "0.08402627788590795",
+    "lcp": "68",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "trial": 2,
+    "cls": "0.08404956582361124",
+    "lcp": "48",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "trial": 3,
+    "cls": "0.08402627788590795",
+    "lcp": "52",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "trial": 1,
+    "cls": "0",
+    "lcp": "64",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "trial": 2,
+    "cls": "0.0014453274213382594",
+    "lcp": "56",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "trial": 3,
+    "cls": "0.0014453274213382594",
+    "lcp": "48",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "trial": 1,
+    "cls": "0.006552343147183642",
+    "lcp": "64",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "trial": 2,
+    "cls": "0.006708561834222822",
+    "lcp": "56",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "trial": 3,
+    "cls": "0.006552343147183642",
+    "lcp": "52",
+    "scrollBehavior": "smooth",
+    "theme": "light"
+  }
+]

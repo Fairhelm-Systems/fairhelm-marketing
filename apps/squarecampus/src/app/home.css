@@ -1,0 +1,450 @@
+.bh-home {
+  color: var(--foreground);
+  --rule: 1px solid var(--line);
+}
+.bh-home section > div {
+  max-width: 78rem;
+}
+.bh-home section {
+  border-bottom: var(--rule);
+}
+.bh-home h3,
+.bh-close h2,
+.bh-intro h1,
+.bh-decision blockquote,
+.bh-response blockquote {
+  font-family: var(--font-sora), sans-serif;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.bh-home h3 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+.bh-band,
+.bh-programmes {
+  background: var(--surface-muted);
+}
+.bh-home summary {
+  cursor: pointer;
+  padding-block: 0.8rem;
+  font-weight: 550;
+}
+.bh-home summary:focus-visible,
+.bh-home a:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 3px;
+}
+.bh-home summary::marker {
+  color: var(--brand-ink);
+}
+.bh-hero {
+  padding-block: clamp(2rem, 6vw, 6rem);
+}
+.bh-hero-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+.bh-intro h1 {
+  font-size: clamp(3rem, 5vw, 5.45rem);
+  line-height: 1.01;
+  letter-spacing: -0.067em;
+  max-width: 12ch;
+}
+.bh-intro h1 span {
+  display: block;
+  color: var(--brand-ink);
+  font-size: 0.85em;
+  letter-spacing: -0.05em;
+  margin-top: 0.12em;
+}
+.bh-intro h1 span::after {
+  content: "";
+  display: block;
+  width: 1.75em;
+  height: 2px;
+  margin-top: 0.22em;
+  background: currentColor;
+  transform-origin: left;
+}
+.bh-intro > p,
+.bh-analysis p,
+.bh-security p,
+.bh-journey p,
+.bh-rows dd,
+.bh-decision p,
+.bh-workflows details p {
+  margin-top: 0.85rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+.bh-intro > p {
+  max-width: 37ch;
+  font-size: 1.1rem;
+}
+.bh-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+.bh-preview {
+  min-width: 0;
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+  border: var(--rule);
+  border-top: 3px solid var(--brand);
+  background: var(--surface);
+}
+.bh-preview ol {
+  gap: 0.7rem;
+  padding-top: 1rem;
+  border-top: var(--rule);
+}
+.bh-workflows {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: var(--rule);
+}
+.bh-workflows article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface);
+  padding: clamp(1.15rem, 2.5vw, 2.5rem);
+  min-width: 0;
+}
+.bh-workflows article:first-child,
+.bh-workflows article:last-child {
+  background: var(--brand-tint);
+}
+.bh-workflows ol {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 1.15rem;
+  border-bottom: var(--rule);
+  width: 100%;
+}
+.bh-workflows ol li,
+.bh-workflows a,
+.bh-caption span,
+.bh-rows dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.bh-workflows ol li {
+  font-size: 0.85rem;
+}
+.bh-workflows ol svg,
+.bh-rows svg {
+  color: var(--brand-ink);
+}
+.bh-workflows details {
+  width: 100%;
+  font-size: 0.93rem;
+}
+.bh-workflows a {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.bh-workflows a:hover {
+  text-decoration: underline;
+}
+.bh-exceptions > details,
+.bh-rows > div {
+  border-top: var(--rule);
+  padding-block: 0.75rem;
+}
+.bh-exceptions summary span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.bh-rows dt {
+  font-weight: 600;
+}
+.bh-rows dd {
+  margin-top: 0.25rem;
+}
+.bh-decision,
+.bh-security,
+.bh-analysis,
+.bh-governance {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+.bh-decision,
+.bh-governance {
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+.bh-decision blockquote,
+.bh-close h2 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  max-width: 21ch;
+}
+.bh-console,
+.bh-response {
+  background: var(--surface);
+  border: var(--rule);
+  border-top: 3px solid var(--brand);
+}
+.bh-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  border-bottom: var(--rule);
+  font-weight: 550;
+}
+.bh-dashboard {
+  display: grid;
+}
+.bh-dashboard > div,
+.bh-response {
+  padding: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+.bh-dashboard > div + div {
+  border-top: var(--rule);
+  background: var(--brand-tint);
+}
+.bh-bars {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.65rem 0 0.5rem;
+}
+.bh-bars li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 3rem;
+  gap: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.bh-bars i,
+.bh-stack {
+  background: var(--surface-muted);
+  display: block;
+  height: 0.5rem;
+}
+.bh-bars b,
+.bh-stack i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+.bh-number {
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(3.6rem, 6vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  margin-top: 1.25rem;
+}
+.bh-number span {
+  font-size: 0.5em;
+}
+.bh-stack {
+  display: grid;
+  grid-template-columns: 72fr 20fr 8fr;
+  gap: 2px;
+  margin: 1.25rem 0 0.6rem;
+}
+.bh-stack i:nth-child(2) {
+  background: var(--muted-foreground);
+}
+.bh-stack i:last-child {
+  background: var(--amber);
+}
+.bh-tree {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  border: var(--rule);
+  padding: clamp(1rem, 3vw, 3rem);
+  background: var(--surface-muted);
+}
+.bh-tree figcaption {
+  justify-self: center;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--brand-ink);
+  font-weight: 600;
+}
+.bh-tree svg {
+  width: 100%;
+  height: 3.2rem;
+  color: var(--brand-ink);
+}
+.bh-tree > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+.bh-tree span {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  background: var(--surface);
+  border: var(--rule);
+  padding: 0.65rem 0.2rem;
+  font-size: 0.88rem;
+}
+.bh-tree span svg {
+  height: 1.3rem;
+}
+.bh-tree p,
+.bh-response small {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+}
+.bh-governance dl {
+  margin-top: 1.25rem;
+}
+.bh-aegis {
+  background: var(--brand-tint);
+}
+.bh-response blockquote {
+  font-size: clamp(1.4rem, 2.8vw, 2.6rem);
+  margin-top: 1.6rem;
+}
+.bh-response .bh-caption {
+  padding: 0 0 0.85rem;
+}
+.bh-response small {
+  display: block;
+  border-top: var(--rule);
+  padding-top: 1rem;
+}
+.bh-journey {
+  display: grid;
+  counter-reset: stage;
+  gap: 1.5rem;
+}
+.bh-journey li {
+  counter-increment: stage;
+  border-top: 2px solid var(--brand);
+  padding-top: 0.9rem;
+}
+.bh-journey li::before {
+  content: counter(stage, decimal-leading-zero);
+  display: block;
+  font-family: monospace;
+  color: var(--brand-ink);
+  margin-bottom: 1rem;
+}
+.bh-close p {
+  max-width: 75ch;
+  margin-top: 2rem;
+}
+@media (min-width: 48rem) {
+  .bh-workflows {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .bh-workflows article {
+    grid-column: span 5;
+  }
+  .bh-workflows article:is(:first-child, :nth-child(4), :nth-child(5)) {
+    grid-column: span 7;
+  }
+  .bh-dashboard,
+  .bh-analysis,
+  .bh-governance,
+  .bh-security,
+  .bh-decision {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .bh-dashboard > div + div {
+    border-top: 0;
+    border-left: var(--rule);
+  }
+  .bh-exceptions summary span {
+    display: inline;
+    margin-left: 2rem;
+  }
+  .bh-journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bh-programmes section > div > div:last-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .bh-programmes aside {
+    margin: 0;
+  }
+  .bh-programmes .lg\:grid-cols-\[1\.4fr_auto\] {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 64rem) {
+  .bh-hero-layout {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+}
+@media (max-width: 39.99rem) {
+  .bh-preview ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bh-preview ol li > span:first-child {
+    display: none;
+  }
+  .bh-preview ol li span {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+}
+
+/* The register stays readable throughout. Motion follows a deliberate action
+   or the policy diagram entering view and never changes measured values. */
+@media (prefers-reduced-motion: no-preference) {
+  .bh-intro h1 span::after {
+    animation: bh-underline 420ms ease-out;
+  }
+  .bh-workflows details[open] > p,
+  .bh-exceptions details[open] > dl {
+    animation: bh-open 160ms ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .bh-tree > svg > path {
+      transform-origin: center top;
+      animation: bh-route linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+@keyframes bh-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes bh-open {
+  from {
+    transform: translateY(3px);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes bh-route {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

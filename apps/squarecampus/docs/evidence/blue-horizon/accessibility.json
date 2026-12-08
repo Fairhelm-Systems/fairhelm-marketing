@@ -1,0 +1,218 @@
+[
+  {
+    "phase": "before",
+    "height": 800,
+    "ctaBottom": 295.609375,
+    "scrollWidth": 360,
+    "theme": "dark",
+    "violations": [],
+    "width": 360
+  },
+  {
+    "phase": "before",
+    "height": 844,
+    "ctaBottom": 296.765625,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "violations": [],
+    "width": 390
+  },
+  {
+    "phase": "before",
+    "height": 1024,
+    "ctaBottom": 367.390625,
+    "scrollWidth": 768,
+    "theme": "dark",
+    "violations": [],
+    "width": 768
+  },
+  {
+    "phase": "before",
+    "height": 768,
+    "ctaBottom": 464.8046875,
+    "scrollWidth": 1024,
+    "theme": "dark",
+    "violations": [],
+    "width": 1024
+  },
+  {
+    "phase": "before",
+    "height": 900,
+    "ctaBottom": 473.4609375,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "violations": [],
+    "width": 1440
+  },
+  {
+    "phase": "before",
+    "height": 1080,
+    "ctaBottom": 501.453125,
+    "scrollWidth": 1920,
+    "theme": "dark",
+    "violations": [],
+    "width": 1920
+  },
+  {
+    "phase": "before",
+    "height": 800,
+    "ctaBottom": 295.609375,
+    "scrollWidth": 360,
+    "theme": "light",
+    "violations": [],
+    "width": 360
+  },
+  {
+    "phase": "before",
+    "height": 844,
+    "ctaBottom": 296.765625,
+    "scrollWidth": 390,
+    "theme": "light",
+    "violations": [],
+    "width": 390
+  },
+  {
+    "phase": "before",
+    "height": 1024,
+    "ctaBottom": 367.390625,
+    "scrollWidth": 768,
+    "theme": "light",
+    "violations": [],
+    "width": 768
+  },
+  {
+    "phase": "before",
+    "height": 768,
+    "ctaBottom": 464.8046875,
+    "scrollWidth": 1024,
+    "theme": "light",
+    "violations": [],
+    "width": 1024
+  },
+  {
+    "phase": "before",
+    "height": 900,
+    "ctaBottom": 473.4609375,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "violations": [],
+    "width": 1440
+  },
+  {
+    "phase": "before",
+    "height": 1080,
+    "ctaBottom": 501.453125,
+    "scrollWidth": 1920,
+    "theme": "light",
+    "violations": [],
+    "width": 1920
+  },
+  {
+    "phase": "after",
+    "height": 800,
+    "ctaBottom": 514.6875,
+    "scrollWidth": 360,
+    "theme": "dark",
+    "violations": [],
+    "width": 360
+  },
+  {
+    "phase": "after",
+    "height": 844,
+    "ctaBottom": 437.171875,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "violations": [],
+    "width": 390
+  },
+  {
+    "phase": "after",
+    "height": 1024,
+    "ctaBottom": 467.25,
+    "scrollWidth": 768,
+    "theme": "dark",
+    "violations": [],
+    "width": 768
+  },
+  {
+    "phase": "after",
+    "height": 768,
+    "ctaBottom": 588.28125,
+    "scrollWidth": 1024,
+    "theme": "dark",
+    "violations": [],
+    "width": 1024
+  },
+  {
+    "phase": "after",
+    "height": 900,
+    "ctaBottom": 733.4609375,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "violations": [],
+    "width": 1440
+  },
+  {
+    "phase": "after",
+    "height": 1080,
+    "ctaBottom": 781.4375,
+    "scrollWidth": 1920,
+    "theme": "dark",
+    "violations": [],
+    "width": 1920
+  },
+  {
+    "phase": "after",
+    "height": 800,
+    "ctaBottom": 514.6875,
+    "scrollWidth": 360,
+    "theme": "light",
+    "violations": [],
+    "width": 360
+  },
+  {
+    "phase": "after",
+    "height": 844,
+    "ctaBottom": 437.171875,
+    "scrollWidth": 390,
+    "theme": "light",
+    "violations": [],
+    "width": 390
+  },
+  {
+    "phase": "after",
+    "height": 1024,
+    "ctaBottom": 467.25,
+    "scrollWidth": 768,
+    "theme": "light",
+    "violations": [],
+    "width": 768
+  },
+  {
+    "phase": "after",
+    "height": 768,
+    "ctaBottom": 588.28125,
+    "scrollWidth": 1024,
+    "theme": "light",
+    "violations": [],
+    "width": 1024
+  },
+  {
+    "phase": "after",
+    "height": 900,
+    "ctaBottom": 733.4609375,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "violations": [],
+    "width": 1440
+  },
+  {
+    "phase": "after",
+    "height": 1080,
+    "ctaBottom": 781.4375,
+    "scrollWidth": 1920,
+    "theme": "light",
+    "violations": [],
+    "width": 1920
+  }
+]

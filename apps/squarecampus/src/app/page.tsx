@@ -1,40 +1,27 @@
 import { GlyphField } from "@fairhelm/ui/backgrounds/glyph-field";
 import { ButtonLink } from "@fairhelm/ui/components/button-link";
-import { ResponsiveDisclosure } from "@fairhelm/ui/components/responsive-disclosure";
+import Link from "next/link";
+import "./home.css";
 import { Reveal } from "@fairhelm/ui/components/reveal";
 import { SectionShell } from "@fairhelm/ui/components/section-shell";
-import {
-  ArrowRightLeft,
-  BellRing,
-  Building2,
-  ChartNoAxesCombined,
-  Check,
-  Globe2,
-  Landmark,
-  Languages,
-  Radar,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Building2, Globe2, Landmark, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { aicCommercial } from "@/content/commercial";
-import { AegisIntelligenceVisual } from "@/components/site/aegis-intelligence-visual";
 import { AvailabilityNote } from "@/components/site/availability-note";
 import { FoundingPartnerSection } from "@/components/site/founding-partner-section";
 import { HeroProductComposition } from "@/components/site/hero-product";
-import { PainRemedyGrid } from "@/components/site/pain-remedy";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SyntheticDataNote } from "@/components/site/synthetic-data-note";
-import { WorkflowCards } from "@/components/site/workflow-cards";
 import { heroVocabulary } from "@/content/background";
-import { corePlatform, deploymentSummary, product } from "@/content/commercial";
+import { aicCommercial, corePlatform, deploymentSummary, product } from "@/content/commercial";
 import {
   CANONICAL_PROMISE,
   homepagePainIds,
+  operationalPains,
   RECORD_VS_DECISION,
 } from "@/content/operational-pains";
 import { ctaLabels, siteCtas } from "@/content/site-content";
+import { workflows } from "@/content/workflows";
 import { createAlternates, SEO_CONFIG } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -44,29 +31,22 @@ export const metadata: Metadata = {
   alternates: createAlternates("/"),
 };
 
-const heroProofPoints = [
-  "Named owners for exceptions.",
-  "Cross-campus attendance and fee visibility.",
-  "Recorded approvals and overrides.",
-  "Implementation and support included.",
-] as const;
-
 const governanceMoves = [
   {
     title: "Set policy once",
-    body: "Define fee rules, approval chains, academic calendars and access boundaries at trust level.",
+    body: "Set fees, approvals, calendars and access at trust level.",
   },
   {
     title: "Give campuses room to operate",
-    body: "Principals and teams manage daily operations within institutional policy, with local variation where permitted.",
+    body: "Campus teams run daily operations within trust policy.",
   },
   {
     title: "Route exceptions to an owner",
-    body: "Attendance drift, fee exposure and stalled approvals reach the responsible team with their campus context.",
+    body: "Route attendance, fee and approval exceptions to the responsible team.",
   },
   {
     title: "Keep the decision trail",
-    body: "Trace approvals, overrides and edits by person, time and campus on one auditable timeline.",
+    body: "Trace each approval and override by person, time and campus.",
   },
 ] as const;
 
@@ -88,653 +68,309 @@ const sovereigntyPillars = [
   },
 ] as const;
 
-const rolloutTrust = [
-  {
-    title: "Guided rollout",
-    icon: Globe2,
-    body: "Sequence migration, role-based training and go-live around admissions, fee cycles and exams, with named implementation counterparts.",
-  },
-  {
-    title: "Parallel validation",
-    icon: ArrowRightLeft,
-    body: "Critical workflows run in parallel with your current systems until finance, academic, and admin teams trust the numbers.",
-  },
-  {
-    title: "Security review",
-    icon: ShieldCheck,
-    body: "Role-based access, encryption in transit and at rest, and audit trails are product design — and security documentation is shared in writing on request.",
-  },
-  {
-    title: "Review readiness",
-    icon: BellRing,
-    body: "The outcome that matters: fee deadlines, inspections, and board reviews handled from one system, without the end-of-term scramble.",
-  },
+const stages: Record<string, readonly string[]> = {
+  admissions: ["Application", "Offer", "Student record"],
+  attendance: ["Class register", "Absence", "Follow-up"],
+  fees: ["Payment", "Receipt", "Reconciliation"],
+  exams: ["Marks entry", "Moderation", "Report card"],
+  communication: ["Circular", "Delivery", "Acknowledgement"],
+  "multi-campus": ["Trust policy", "Campus records", "Leadership review"],
+};
+
+const attendance = [
+  ["Grade 10", 96],
+  ["Grade 9", 91],
+  ["Grade 8", 94],
+  ["Grade 7", 88],
+  ["Grade 6", 97],
 ] as const;
 
-function EditorialGeometryOverlay({ variant = "cool" }: { variant?: "cool" | "warm" }) {
-  const stroke = variant === "warm" ? "rgba(255,255,255,0.22)" : "rgba(147,196,255,0.36)";
-  const fill = variant === "warm" ? "rgba(255,255,255,0.1)" : "rgba(100,164,255,0.14)";
-  const dot = variant === "warm" ? "rgba(255,255,255,0.62)" : "rgba(130,192,255,0.74)";
-
+function CommandCentre() {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <svg
-        viewBox="0 0 1000 700"
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full"
-        preserveAspectRatio="none"
-      >
-        <path d="M84 612L322 418L548 462L812 208" fill="none" stroke={stroke} strokeWidth="2" />
-        <path d="M612 112L742 112L892 264L892 424" fill="none" stroke={stroke} strokeWidth="1.6" />
-        <path
-          d="M116 152C206 110 314 92 446 110C512 118 594 146 672 208"
-          fill="none"
-          stroke={stroke}
-          strokeWidth="1.4"
-          strokeDasharray="8 12"
-        />
-        <circle cx="322" cy="418" r="18" fill={fill} stroke={stroke} strokeWidth="1.6" />
-        <circle cx="548" cy="462" r="12" fill={fill} stroke={stroke} strokeWidth="1.6" />
-        <circle cx="812" cy="208" r="24" fill={fill} stroke={stroke} strokeWidth="1.8" />
-        <circle cx="892" cy="424" r="14" fill={fill} stroke={stroke} strokeWidth="1.6" />
-      </svg>
-      <div className="absolute left-[16%] top-[18%] h-24 w-24 rounded-full border border-white/14 bg-white/8" />
-      <div className="absolute right-[12%] top-[16%] h-px w-28 bg-white/20" />
-      <div className="absolute right-[12%] top-[16%] h-12 w-px bg-white/20" />
-      <div
-        className="absolute left-[31.5%] top-[58.5%] size-2 rounded-full"
-        style={{ backgroundColor: dot }}
-      />
-      <div
-        className="absolute right-[18.2%] top-[28.2%] size-2.5 rounded-full"
-        style={{ backgroundColor: dot }}
-      />
-      <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,var(--surface-muted),transparent)]" />
+    <figure className="bh-console">
+      <figcaption className="bh-caption">
+        <span>
+          <Building2 aria-hidden size={18} /> Institution view
+        </span>
+        <SyntheticDataNote />
+      </figcaption>
+      <div className="bh-dashboard">
+        <div>
+          <h3>Attendance by grade</h3>
+          <ul className="bh-bars">
+            {attendance.map(([grade, pct]) => (
+              <li key={grade}>
+                <span>{grade}</span>
+                <i aria-hidden>
+                  <b style={{ width: pct + "%" }} />
+                </i>
+                <strong>{pct}%</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>Fee collection</h3>
+          <p className="bh-number">
+            72<span>%</span>
+          </p>
+          <p>of fees collected</p>
+          <div className="bh-stack" aria-hidden>
+            <i />
+            <i />
+            <i />
+          </div>
+          <p className="type-support">20% pending · 8% overdue</p>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+function Governance() {
+  return (
+    <div className="bh-governance">
+      <figure className="bh-tree">
+        <figcaption>Trust-level policy</figcaption>
+        <svg viewBox="0 0 300 54" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M150 0V54 M50 54V26H250V54" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+        <div>
+          {["Campus A", "Campus B", "Campus C"].map((name) => (
+            <span key={name}>
+              <Building2 aria-hidden />
+              {name}
+            </span>
+          ))}
+        </div>
+      </figure>
+      <div>
+        <h3>Trust-level governance. Campus-level autonomy.</h3>
+        <dl className="bh-rows">
+          {governanceMoves.map((item) => (
+            <div key={item.title}>
+              <dt>{item.title}</dt>
+              <dd>{item.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   );
 }
 
+const journey = [
+  [
+    "Migration",
+    "Plan the import around admissions, fee cycles and exams with named implementation counterparts.",
+  ],
+  [
+    "Configuration and training",
+    "Set roles and approval paths. Train each team on the workflows it owns.",
+  ],
+  [
+    "Parallel validation",
+    "Run critical workflows alongside current systems so finance, academic and admin teams can check the numbers.",
+  ],
+  [
+    "Institutional acceptance",
+    "Review evidence and outstanding issues with the institution before agreeing to go live.",
+  ],
+] as const;
+
 export default function Home() {
+  const [first, second] = product.positioning.split(". ");
   return (
     <div className="page-shell">
       <SiteHeader />
-      <main tabIndex={-1} id="main-content">
-        {/* 1 — Hero.
-            DOM order is the mobile order the brief requires: proposition →
-            product proof → supporting evidence. Explicit grid placement then
-            lifts the proof statements back under the copy on desktop, so no
-            `order` juggling is needed and the tab order stays natural. */}
-        <SectionShell className="key-page-hero isolate pt-8 pb-6 sm:pt-14 sm:pb-12 lg:pb-16">
-          {/* Ledger glyph backdrop. `isolate` on the section keeps the canvas's
-              negative z-index inside the section, above the page texture and
-              below the copy. Decoration only — see glyph-field.tsx. */}
+      <main id="main-content" tabIndex={-1} className="bh-home">
+        <SectionShell className="bh-hero isolate" contentClassName="bh-hero-layout">
           <GlyphField vocabulary={heroVocabulary} />
-          <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-12 xl:gap-14">
-            <Reveal
-              immediate
-              className="space-y-4 sm:space-y-5 lg:col-start-1 lg:row-start-1 lg:self-end"
-            >
-              {/* Positioning line, verbatim from product.positioning. */}
-              <h1 className="type-display">{product.positioning}</h1>
-              {/* Category and audience stay explicit before the actions. */}
-              <p className="type-body measure text-muted-foreground">
-                Connected records, accountable workflows and governed intelligence for every campus.
-              </p>
-              {/* Stacked and full-width on phones; one row from sm up. */}
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
-                <ButtonLink
-                  href={siteCtas.demoHref}
-                  label={ctaLabels.demo}
-                  variant="cta"
-                  className="w-full justify-center text-center sm:w-auto"
-                />
-                <ButtonLink
-                  href={siteCtas.platformHref}
-                  label="See how it works"
-                  variant="secondary"
-                  className="w-full justify-center sm:w-auto"
-                />
-              </div>
-            </Reveal>
-
-            <ResponsiveDisclosure
-              label="See the campus command centre"
-              className="hero-visual-disclosure lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
-            >
-              {" "}
-              <Reveal
-                immediate
-                delay={120}
-                className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
-              >
-                <HeroProductComposition />
-              </Reveal>
-            </ResponsiveDisclosure>
-
-            {/* Supporting evidence — after the product on mobile, under the
-                copy on desktop. Compact rows, not four feature cards. */}
-            <Reveal
-              immediate
-              delay={200}
-              className="lg:col-start-1 lg:row-start-2 lg:self-start lg:pt-2"
-            >
-              <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                {heroProofPoints.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-sm leading-6 text-muted-foreground">
-                    <Check
-                      aria-hidden
-                      className="mt-1 size-3.5 shrink-0 text-[color:var(--brand)]"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+          <div className="bh-intro">
+            <h1>
+              {first}. <span>{second}</span>
+            </h1>
+            <p>
+              Connected records, accountable workflows and governed intelligence for every campus.
+            </p>
+            <div className="bh-actions">
+              <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
+              <ButtonLink
+                href={siteCtas.platformHref}
+                label="See how it works"
+                variant="secondary"
+              />
+            </div>
+          </div>
+          <div className="bh-preview">
+            <HeroProductComposition />
           </div>
         </SectionShell>
-
-        {/* 2 — The everyday workflows, straight after the hero (audit SC-006,
-            SC-008): the tasks a school recognises come before the governance
-            model that connects them. Each card links to its solution page. */}
-        <SectionShell
-          mobileDisclosure="School workflows"
-          id="workflows"
-          title="One record. Every school workflow."
-          body="Admissions, attendance, fees, exams and parent communication share one school record, with named owners at each step."
-        >
-          <WorkflowCards />
-          <AvailabilityNote className="mt-4" />
-        </SectionShell>
-
-        {/* 2 — Operational pain and the remedy. This sits directly under the
-            hero on purpose: the institution's problem is the entry point to
-            the story, not the module list. */}
-        <SectionShell
-          mobileDisclosure="Exceptions and accountability"
-          id="operational-pain"
-          title="See where operations need attention."
-          body="Unreconciled fees, missed follow-ups and delayed results need a response. Trace each problem to its workflow, responsible team and next action."
-        >
-          {/*
-            Collapsed on phones like every other content section. Measured on
-            the live site at 390px: this one was 2839px tall against ~260px for
-            the six sections that already had the pill, and together with
-            founding partners it was 57% of the whole mobile page.
-          */}
-
-          <Reveal>
-            <PainRemedyGrid ids={homepagePainIds} />
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div className="surface-panel-strong mt-5 rounded-[var(--radius-panel-lg)] p-6 sm:p-8">
-              <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
-                <div>
-                  <p className="eyebrow">Record versus decision</p>
-                  <p className="type-quote mt-4 text-balance">{RECORD_VS_DECISION}</p>
-                </div>
-                <div className="grid gap-4 border-t border-[color:var(--line)] pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                  <p className="type-body measure text-muted-foreground">{CANONICAL_PROMISE}</p>
-                  <div className="flex flex-wrap gap-3">
-                    <ButtonLink
-                      href="/what-is-squarecampus"
-                      label="What is SquareCampus?"
-                      variant="secondary"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </SectionShell>
-
-        {/* 3 — Command centre */}
-        <SectionShell
-          mobileDisclosure="Institutional command"
-          compactBody
-          title="The whole institution, in view."
-          body="Set policy at trust level. Give campuses room to operate. Review attendance, fee exposure and exceptions from the same records."
-        >
-          <Reveal className="grid gap-4 xl:grid-cols-[1.06fr_0.94fr]">
-            <article className="surface-panel-strong relative overflow-hidden rounded-[2.15rem] p-6 lg:p-7">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,var(--brand-tint),transparent)]" />
-              <div className="relative flex h-full flex-col">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--surface) px-4 py-2 text-xs text-muted-foreground">
-                    <ChartNoAxesCombined className="size-4 text-(--teal)" />
-                    Institution view
-                  </div>
-                  {/* Replaces a "Live state" chip: this panel renders
-                        synthetic figures, so it must not imply live data. */}
-                  <SyntheticDataNote />
-                </div>
-
-                <h2 className="mt-7 max-w-2xl font-display text-3xl tracking-[-0.05em] sm:text-4xl">
-                  Attendance. Fee exposure. Decisions that need you.
-                </h2>
-                <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-                  Review attendance, collections and exceptions across campuses, with the underlying
-                  records in reach.
-                </p>
-
-                <div className="mt-7 grid flex-1 items-stretch gap-4 lg:grid-cols-[1fr_1fr]">
-                  {/* Attendance by grade — horizontal bar chart (illustrative UI) */}
-                  <div className="flex h-full flex-col rounded-[1.7rem] border border-(--line) bg-(--surface) p-6">
-                    <div className="flex items-center justify-between">
-                      <p className="section-kicker">Attendance by grade</p>
-                      <SyntheticDataNote variant="chip" />
-                    </div>
-                    <div className="mt-5 flex flex-1 flex-col justify-center gap-3">
-                      {[
-                        ["Grade 10", 96],
-                        ["Grade 9", 91],
-                        ["Grade 8", 94],
-                        ["Grade 7", 88],
-                        ["Grade 6", 97],
-                      ].map(([label, value]) => (
-                        <div key={label as string} className="flex items-center gap-3">
-                          <span className="w-16 shrink-0 text-right font-mono text-xs text-muted-foreground">
-                            {label as string}
-                          </span>
-                          <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-(--surface-muted)">
-                            <div
-                              className="absolute inset-y-0 left-0 origin-left rounded-full bg-(--brand)"
-                              style={{
-                                width: `${value}%`,
-                                animation: `bar-grow 1.2s ease-out both`,
-                                animationDelay: `${["Grade 10", "Grade 9", "Grade 8", "Grade 7", "Grade 6"].indexOf(label as string) * 0.1}s`,
-                              }}
-                            />
-                          </div>
-                          <span className="w-8 shrink-0 font-mono text-xs font-medium text-foreground">
-                            {value as number}%
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {["Campus roll-up", "Exceptions flagged"].map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-(--line) bg-(--surface-strong) px-3 py-2 text-xs text-[color:var(--muted-foreground)]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Fee collection — doughnut chart (illustrative UI) */}
-                  <div className="flex h-full flex-col rounded-[1.7rem] border border-(--line) bg-(--surface) p-6">
-                    <div className="flex items-center justify-between">
-                      <p className="section-kicker">Fee collection</p>
-                      <SyntheticDataNote variant="chip" />
-                    </div>
-                    <div className="flex flex-1 items-center justify-center py-6">
-                      <div className="relative">
-                        {/* Decorative: every figure in this ring is also
-                              printed as text beside it, so the chart itself is
-                              kept out of the accessibility tree. */}
-                        <svg
-                          aria-hidden="true"
-                          width="160"
-                          height="160"
-                          viewBox="0 0 160 160"
-                          className="-rotate-90"
-                        >
-                          {/* Background ring */}
-                          <circle
-                            cx="80"
-                            cy="80"
-                            r="62"
-                            fill="none"
-                            stroke="var(--surface-muted)"
-                            strokeWidth="18"
-                          />
-                          {/* Segments trimmed by a ~2px surface gap on each side */}
-                          {/* Collected: 72% */}
-                          <circle
-                            cx="80"
-                            cy="80"
-                            r="62"
-                            fill="none"
-                            stroke="var(--brand)"
-                            strokeWidth="18"
-                            strokeDasharray={`${(0.72 - 0.008) * 2 * Math.PI * 62} ${2 * Math.PI * 62}`}
-                            strokeLinecap="butt"
-                            className="motion-reduce:animate-none animate-[doughnut-draw_1.4s_ease-out_both]"
-                          />
-                          {/* Pending: 20% — light step of the brand hue */}
-                          <circle
-                            cx="80"
-                            cy="80"
-                            r="62"
-                            fill="none"
-                            stroke="color-mix(in oklch, var(--brand), white 45%)"
-                            strokeWidth="18"
-                            strokeDasharray={`${(0.2 - 0.008) * 2 * Math.PI * 62} ${2 * Math.PI * 62}`}
-                            strokeDashoffset={`${-0.72 * 2 * Math.PI * 62}`}
-                            strokeLinecap="butt"
-                            className="motion-reduce:animate-none animate-[doughnut-draw_1.4s_ease-out_0.2s_both]"
-                          />
-                          {/* Overdue: 8% — warning status */}
-                          <circle
-                            cx="80"
-                            cy="80"
-                            r="62"
-                            fill="none"
-                            stroke="var(--amber)"
-                            strokeWidth="18"
-                            strokeDasharray={`${(0.08 - 0.008) * 2 * Math.PI * 62} ${2 * Math.PI * 62}`}
-                            strokeDashoffset={`${-0.92 * 2 * Math.PI * 62}`}
-                            strokeLinecap="butt"
-                            className="motion-reduce:animate-none animate-[doughnut-draw_1.4s_ease-out_0.4s_both]"
-                          />
-                        </svg>
-                        <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="font-display text-2xl tracking-[-0.04em] text-[color:var(--foreground)]">
-                            72%
-                          </span>
-                          <span className="mt-0.5 text-xs text-[color:var(--muted-foreground)]">
-                            Collected
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex justify-center gap-5">
-                      {[
-                        ["Collected", "72%", "var(--brand)"],
-                        ["Pending", "20%", "color-mix(in oklch, var(--brand), white 45%)"],
-                        ["Overdue", "8%", "var(--amber)"],
-                      ].map(([label, pct, color]) => (
-                        <div key={label} className="flex items-center gap-2">
-                          <span className="size-2 rounded-full" style={{ background: color }} />
-                          <span className="text-xs text-muted-foreground">
-                            {label} <span className="font-medium text-foreground">{pct}</span>
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid flex-1 items-stretch gap-4">
-                  <div className="relative hidden min-h-72 overflow-hidden rounded-[1.7rem] border border-[color:var(--line)] sm:block">
-                    {/* Plain <img>: `images.unoptimized` is on for the static
-                          export, so next/image emits no srcset — it would ship
-                          the 1280w file to every screen. Explicit width/height
-                          give the intrinsic ratio; the container reserves the
-                          box, so this contributes no layout shift. */}
-                    {/* biome-ignore lint/performance/noImgElement: see above */}
-                    <img
-                      src="/images/editorial/campus-courtyard.webp"
-                      srcSet="/images/editorial/campus-courtyard-800.webp 800w, /images/editorial/campus-courtyard-1024.webp 1024w, /images/editorial/campus-courtyard.webp 1280w"
-                      sizes="(min-width: 1280px) 35vw, 50vw"
-                      alt="Modern campus courtyard"
-                      width={1280}
-                      height={853}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                    <EditorialGeometryOverlay />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--photo-scrim-top),var(--photo-scrim))]" />
-                    <div className="absolute inset-x-5 bottom-5 rounded-[1.3rem] border border-white/14 bg-(--photo-chip) p-4 text-white">
-                      <p className="text-xs text-white/85">Who it is for</p>
-                      <p className="mt-3 font-display text-2xl tracking-[-0.04em]">
-                        Trustees, principals, finance teams and campus operators, on one record.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article className="surface-panel relative overflow-hidden rounded-[2.15rem] p-6 lg:p-7">
-              <div className="flex h-full flex-col">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-(--line) pb-5">
-                  <div>
-                    <h2 className="mt-3 max-w-sm font-display text-2xl tracking-[-0.04em]">
-                      Trust-level governance. Campus-level autonomy.
-                    </h2>
-                    <p className="label">{"Governance model"}</p>
-                  </div>
-                  <span className="rounded-full border border-(--line) bg-(--surface-strong) px-4 py-2 text-xs text-muted-foreground">
-                    <Building2 className="mr-2 inline size-4 text-(--brand)" />
-                    Every campus
-                  </span>
-                </div>
-
-                <div className="mt-5 grid flex-1 content-start gap-2.5">
-                  {governanceMoves.map((item, index) => (
-                    <div
-                      key={item.title}
-                      className="rounded-[1.3rem] border border-(--line) bg-(--surface-strong) p-4"
-                    >
-                      <div className="flex items-start gap-3.5">
-                        <div
-                          className={`flex size-9 shrink-0 items-center justify-center rounded-full border font-mono text-[0.7rem] ${
-                            index === 0
-                              ? "border-transparent bg-foreground text-background"
-                              : "border-(--line) bg-(--surface) text-muted-foreground"
-                          }`}
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-lg tracking-[-0.03em]">{item.title}</h3>
-                          <p className="mt-1.5 max-w-xl text-sm leading-6 text-muted-foreground">
-                            {item.body}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+        <SectionShell id="workflows" title="One record. Every school workflow.">
+          <div className="bh-workflows">
+            {workflows.map((item) => (
+              <article key={item.id}>
+                <h3>{item.title}</h3>
+                <ol aria-label={item.title + " stages"}>
+                  {stages[item.id].map((step, i) => (
+                    <li key={step}>
+                      {i > 0 && <ArrowRight aria-hidden size={13} />} {step}
+                    </li>
                   ))}
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        </SectionShell>
-
-        {/* 5 — Sovereignty */}
-        <SectionShell
-          mobileDisclosure="Hosting, security and exit"
-          compactBody
-          title="Control where your data lives and who can access it."
-          body="Review hosting, access, audit history and exit arrangements before committing. Deployment and offboarding terms are documented for your institution."
-        >
-          <Reveal className="grid gap-4 lg:grid-cols-[1fr_0.95fr]">
-            <div className="surface-panel-strong relative overflow-hidden rounded-[1.8rem] p-8">
-              <Languages className="size-5 text-[color:var(--brand)]" />
-              <h2 className="mt-5 font-display text-3xl tracking-[-0.05em]">
-                Reach every family. Keep one record.
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[color:var(--muted-foreground)]">
-                Parent-facing communication is designed to reach each family in its preferred
-                language while the institution keeps consistent controls, reporting, and audit-ready
-                records underneath.
-              </p>
-              <div className="mt-8 grid gap-4 xl:grid-cols-[0.82fr_1.18fr]">
-                <div className="grid gap-4">
-                  <div className="rounded-[1.45rem] border border-[color:var(--line)] bg-[color:var(--surface)] p-5">
-                    <p className="section-kicker">Preferred language</p>
-                    <p className="mt-4 text-base leading-7 text-[color:var(--foreground)]">
-                      Parent-facing updates flex by audience without fragmenting the institutional
-                      record.
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {["English", "Hindi", "Kannada"].map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-[color:var(--line)] bg-[color:var(--surface-strong)] px-3 py-2 text-xs text-[color:var(--muted-foreground)]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="rounded-[1.45rem] border border-[color:var(--line)] bg-[linear-gradient(180deg,var(--surface),var(--surface-strong))] p-5">
-                    <p className="section-kicker">Structured underneath</p>
-                    <p className="mt-4 text-base leading-7 text-[color:var(--foreground)]">
-                      Circulars, dues, acknowledgements, and audit history stay attached to the same
-                      student and family context.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative hidden min-h-[20rem] overflow-hidden rounded-[1.6rem] border border-[color:var(--line)] sm:block">
-                  {/* See the note on the courtyard image above. */}
-                  {/* biome-ignore lint/performance/noImgElement: see above */}
-                  <img
-                    src="/images/editorial/school-building-delhi.webp"
-                    srcSet="/images/editorial/school-building-delhi-800.webp 800w, /images/editorial/school-building-delhi-1024.webp 1024w, /images/editorial/school-building-delhi.webp 1280w"
-                    sizes="(min-width: 1280px) 28vw, 50vw"
-                    alt="Institution building for India-first operations context"
-                    width={1280}
-                    height={853}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                  <EditorialGeometryOverlay variant="warm" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--photo-scrim-top),var(--photo-scrim))]" />
-
-                  <div className="absolute right-4 top-4 max-w-[16rem] rounded-[1.35rem] border border-white/14 bg-(--photo-chip-light) p-4 text-[color:var(--foreground)] shadow-(--shadow-2) dark:border-white/10 dark:bg-(--photo-chip) dark:text-white dark:shadow-(--shadow-2)">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-xs text-[color:var(--muted-foreground)] dark:text-white/60">
-                        Circular delivery
-                      </p>
-                      <div className="flex gap-1.5">
-                        {["ENG", "HIN"].map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full bg-[color:var(--surface-strong)] px-2 py-1 text-xs text-[color:var(--muted-foreground)] dark:bg-white/10 dark:text-white/60"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <p className="mt-3 font-display text-xl tracking-[-0.04em]">
-                      Fee reminder queued in the family’s language
-                    </p>
-                    <p className="mt-3 text-sm leading-6 text-[color:var(--muted-foreground)] dark:text-white/60">
-                      Same due date, same receipt trail, same operator view. Language adapts without
-                      rewriting the underlying workflow.
-                    </p>
-                  </div>
-
-                  <div className="absolute inset-x-4 bottom-4 rounded-[1.35rem] border border-white/14 bg-(--photo-chip) p-5 text-white">
-                    <p className="text-xs text-white/85">India-aware operating model</p>
-                    <p className="mt-3 font-display text-2xl tracking-[-0.04em]">
-                      Language stays flexible while the institution stays operationally strict.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="grid content-start gap-4">
-              {sovereigntyPillars.map((item) => (
-                <article key={item.title} className="surface-panel rounded-[1.6rem] p-6">
-                  <item.icon className="size-5 text-[color:var(--amber)]" />
-                  <h2 className="mt-5 font-display text-2xl tracking-[-0.04em]">{item.title}</h2>
-                  <p className="mt-3 text-base leading-7 text-[color:var(--muted-foreground)]">
-                    {item.body}
-                  </p>
-                </article>
-              ))}
-              <div className="surface-panel rounded-[1.6rem] p-6">
-                <p className="section-kicker">Deployment details</p>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  What managed cloud and Enterprise private deployment each involve, with the status
-                  of every option, is set out on the services page.
-                </p>
-                <div className="mt-4">
-                  <ButtonLink href="/services" label="See deployment options" variant="ghost" />
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </SectionShell>
-
-        {/* 6 — AEGIS (secondary to the OS) */}
-        <SectionShell
-          mobileDisclosure="AEGIS intelligence"
-          compactBody
-          title={aicCommercial.headline}
-          body={`${aicCommercial.eligibility} ${aicCommercial.release}`}
-        >
-          <Reveal className="surface-panel-strong rounded-[2rem] p-8 lg:p-10">
-            <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--line)] bg-[color:var(--surface)] px-3 py-2 text-sm text-[color:var(--foreground)]">
-                  <Radar className="size-4 text-[color:var(--brand)]" />
-                  AEGIS inside SquareCampus
-                </div>
-                <h2 className="mt-5 font-display text-3xl tracking-[-0.05em] sm:text-4xl">
-                  Ask the question. Trace the answer.
-                </h2>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-[color:var(--muted-foreground)]">
-                  Leaders ask in plain language. AEGIS answers from the school&rsquo;s own records,
-                  respects their permissions and logs every question for review. AEGIS is read-only.
-                </p>
-                <div className="mt-6 grid gap-3">
-                  {[
-                    {
-                      icon: Sparkles,
-                      text: "Operational questions answered from the institution's own records",
-                    },
-                    {
-                      icon: ShieldCheck,
-                      text: "Same trust boundaries, same role-aware controls",
-                    },
-                    {
-                      icon: Radar,
-                      text: "Questions can span finance, academics and operations",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.text}
-                      className="rounded-[1.25rem] border border-[color:var(--line)] bg-[color:var(--surface)] px-4 py-4 text-sm leading-6 text-[color:var(--muted-foreground)]"
-                    >
-                      <item.icon className="mb-3 size-4 text-[color:var(--brand)]" />
-                      {item.text}
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <ButtonLink href="/aegis/" label="Explore AEGIS" variant="secondary" />
-                  <ButtonLink href="/pricing/#aegis-entitlements" label="Compare plans" variant="secondary" />
-                </div>
-              </div>
-              <AegisIntelligenceVisual className="lg:-mr-2" />
-            </div>
-          </Reveal>
-        </SectionShell>
-
-        {/* 7 — Rollout & trust */}
-        <SectionShell
-          mobileDisclosure="Rollout and implementation"
-          compactBody
-          title="A rollout your institution can govern."
-          body="Standard implementation and support are included in every plan. Sequence migration, training and parallel validation around your academic calendar."
-        >
-          <Reveal staggerChildren className="grid gap-4 md:grid-cols-2">
-            {rolloutTrust.map((item) => (
-              <article
-                key={item.title}
-                data-reveal-item
-                className="surface-panel rounded-[1.6rem] p-6"
-              >
-                <item.icon className="size-5 text-[color:var(--brand)]" />
-                <h2 className="mt-5 font-display text-2xl tracking-[-0.04em]">{item.title}</h2>
-                <p className="mt-3 text-base leading-7 text-[color:var(--muted-foreground)]">
-                  {item.body}
-                </p>
+                </ol>
+                <details>
+                  <summary>How it works</summary>
+                  <p>{item.task}</p>
+                  <p>{item.result}</p>
+                </details>
+                <Link href={item.href}>
+                  {item.linkLabel} <ArrowRight aria-hidden size={15} />
+                </Link>
               </article>
             ))}
-          </Reveal>
-          <div className="mt-6 flex flex-wrap gap-3">
+          </div>
+          <AvailabilityNote className="mt-4" />
+        </SectionShell>
+        <SectionShell id="operational-pain" className="bh-band" title="Who owns the next step?">
+          <div className="bh-exceptions">
+            {homepagePainIds.map((id) => {
+              const item = operationalPains.find((p) => p.id === id);
+              return (
+                item && (
+                  <details key={id}>
+                    <summary>
+                      {item.area}
+                      <span>{item.owner}</span>
+                    </summary>
+                    <dl className="bh-rows">
+                      <div>
+                        <dt>Fragmented workflow</dt>
+                        <dd>
+                          {item.pain} {item.hiddenCost}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>SquareCampus workflow</dt>
+                        <dd>{item.remedy}</dd>
+                      </div>
+                      <div>
+                        <dt>Pilot measures</dt>
+                        <dd>{item.measure}</dd>
+                      </div>
+                    </dl>
+                  </details>
+                )
+              );
+            })}
+          </div>
+          <div className="bh-decision">
+            <blockquote>{RECORD_VS_DECISION}</blockquote>
+            <div>
+              <p>{CANONICAL_PROMISE}</p>
+              <ButtonLink
+                href="/what-is-squarecampus"
+                label="What is SquareCampus?"
+                variant="link"
+              />
+            </div>
+          </div>
+        </SectionShell>
+        <SectionShell title="The whole institution, in view.">
+          <CommandCentre />
+          <Governance />
+        </SectionShell>
+        <SectionShell
+          className="bh-band"
+          title="Control where your data lives and who can access it."
+        >
+          <div className="bh-security">
+            <div>
+              <h3>Reach every family. Keep one record.</h3>
+              <p>
+                Circulars can reach families in their preferred language. Dues and acknowledgements
+                stay on the same student record.
+              </p>
+            </div>
+            <div>
+              <dl className="bh-rows">
+                {sovereigntyPillars.map((item) => (
+                  <div key={item.title}>
+                    <dt>
+                      <item.icon aria-hidden size={18} />
+                      {item.title}
+                    </dt>
+                    <dd>{item.body}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ButtonLink href="/services" label="See deployment options" variant="link" />
+            </div>
+          </div>
+        </SectionShell>
+        <SectionShell
+          id="aegis-intelligence"
+          className="bh-aegis"
+          title={aicCommercial.headline}
+          body={aicCommercial.release}
+        >
+          <div className="bh-analysis">
+            <div>
+              <h3>Ask the question. Trace the answer.</h3>
+              <p>AEGIS cites the records you can access and logs each question.</p>
+              <p>
+                Starter, Growth and Enterprise each include a shared monthly AI Credit allowance.
+                Every plan supports prepaid top-ups.
+              </p>
+              <div className="bh-actions">
+                <ButtonLink href="/aegis/" label="Explore AEGIS" variant="secondary" />
+                <ButtonLink
+                  href="/pricing/#aegis-entitlements"
+                  label="Compare plans"
+                  variant="link"
+                />
+              </div>
+            </div>
+            <figure className="bh-response">
+              <figcaption className="bh-caption">
+                <span>AEGIS · Read-only</span>
+                <SyntheticDataNote variant="chip" />
+              </figcaption>
+              <blockquote>Which grade needs an attendance follow-up?</blockquote>
+              <p>Start with Grade 7. Its attendance is the lowest across the five grades.</p>
+              <ul className="bh-bars">
+                {attendance
+                  .filter(([grade]) => grade === "Grade 7" || grade === "Grade 9")
+                  .map(([grade, pct]) => (
+                    <li key={grade}>
+                      {grade}
+                      <i aria-hidden>
+                        <b style={{ width: pct + "%" }} />
+                      </i>
+                      <strong>{pct}%</strong>
+                    </li>
+                  ))}
+              </ul>
+              <small>
+                Source: Attendance by grade, institution view
+                <br />
+                Grades 6 to 10 in the example register
+              </small>
+            </figure>
+          </div>
+        </SectionShell>
+        <SectionShell
+          title="A rollout your institution can govern."
+          body="Every plan includes standard implementation and support."
+        >
+          <ol className="bh-journey">
+            {journey.map(([title, body]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="bh-actions">
             <ButtonLink
               href={siteCtas.rolloutHref}
               label="See the rollout model"
@@ -743,45 +379,21 @@ export default function Home() {
             <ButtonLink
               href={siteCtas.securityHref}
               label="Review the trust posture"
-              variant="secondary"
+              variant="link"
             />
           </div>
         </SectionShell>
-
-        {/* 8 — Founding Institutional Partners.
-            Placed after rollout & trust and before the final CTA: the reader
-            now has the problem, the posture, the trust model and the rollout
-            approach, so this is where earned trust becomes a privileged next
-            step — and it hands straight off to "Next move" below. */}
-        <div className="key-page-partners">
-          <ResponsiveDisclosure label="Founding partnerships">
-            <FoundingPartnerSection />
-          </ResponsiveDisclosure>
+        <div className="bh-programmes">
+          <FoundingPartnerSection />
         </div>
-
-        {/* 9 — Final CTA */}
-        <SectionShell className="key-page-close pb-12 sm:pb-22">
-          <Reveal className="surface-panel-strong rounded-[2rem] p-5 sm:p-8 lg:p-10">
-            <p className="type-support mb-6">{corePlatform.futureFeatures}</p>
-            <div className="grid gap-5 sm:gap-8 lg:grid-cols-[1fr_0.82fr] lg:items-center">
-              <div>
-                <h2 className="mt-4 font-display text-3xl tracking-[-0.05em] sm:text-4xl">
-                  See how SquareCampus would run your workflows.
-                </h2>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-[color:var(--muted-foreground)]">
-                  Bring one workflow you want to run better. Follow its records, ownership, approvals
-                  and AEGIS insight through a guided demonstration.
-                </p>
-              </div>
-              <div className="grid gap-3">
-                <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
-                <ButtonLink
-                  href="/pricing/"
-                  label="Calculate your price"
-                  variant="secondary"
-                />
-              </div>
+        <SectionShell className="bh-close">
+          <Reveal>
+            <h2>Bring one workflow to your demo.</h2>
+            <div className="bh-actions">
+              <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
+              <ButtonLink href="/pricing/" label="Calculate your price" variant="secondary" />
             </div>
+            <p className="type-support">{corePlatform.futureFeatures}</p>
           </Reveal>
         </SectionShell>
       </main>
