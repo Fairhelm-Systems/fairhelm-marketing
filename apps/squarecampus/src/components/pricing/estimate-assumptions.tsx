@@ -15,9 +15,7 @@ function AssumptionCopy({ fixed }: { fixed: FixedEstimate }) {
   return (
     <div className="pricing-assumptions">
       <p className="pricing-assumptions-intro">
-        {fixed.monthlyIncludedMilliAic > 0
-          ? `AIC uses a shared institution-wide pool of ${formatAic(fixed.monthlyIncludedMilliAic)} AIC each month. Included credits expire monthly.`
-          : "This plan includes no monthly AIC; AIC is bought as prepaid credits."}{" "}
+        {pricingPolicy.aegis.qualifier} Authorised staff share {formatAic(fixed.monthlyIncludedMilliAic)} AIC each month. Included credits expire monthly.{" "}
         Purchased AIC carries forward. Validity and cancellation terms are on your order form.
       </p>
       <ul>

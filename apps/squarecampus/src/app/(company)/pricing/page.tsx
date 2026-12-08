@@ -13,6 +13,7 @@ import {
   corePlatform,
   communicationAllowance,
   aicCommercial,
+  monthlyAic,
   dataEventsApi,
   dataPortability,
   foundingProgramme,
@@ -141,26 +142,12 @@ export default function PricingPage() {
               separate per-staff licence charge. AIC usage varies with the operation.
             </p>
             <dl>
-              <div>
-                <dt>Starter monthly pool</dt>
-                <dd>None included; buy prepaid AIC</dd>
-              </div>
-              <div>
-                <dt>Growth monthly pool</dt>
-                <dd>
-                  {(pricingPolicy.plans.pro.monthlyIncludedMilliAic / 1000).toLocaleString("en-IN")}{" "}
-                  AIC/month
-                </dd>
-              </div>
-              <div>
-                <dt>Enterprise monthly pool</dt>
-                <dd>
-                  {(pricingPolicy.plans.enterprise.monthlyIncludedMilliAic / 1000).toLocaleString(
-                    "en-IN"
-                  )}{" "}
-                  AIC/month
-                </dd>
-              </div>
+              {planIds.map(plan => (
+                <div key={plan}>
+                  <dt>{pricingPolicy.plans[plan].name} monthly pool</dt>
+                  <dd>{monthlyAic(plan)} AIC/month</dd>
+                </div>
+              ))}
               <div>
                 <dt>Minimum prepaid purchase</dt>
                 <dd>

@@ -202,6 +202,13 @@ export function PricingStudio() {
                   );
                 })}
               </ToggleGroup>
+              <div className="pricing-included-aegis">
+                <div aria-live="polite" aria-atomic="true">
+                  <strong>{formatAic(pricingPolicy.plans[selectedPlan].monthlyIncludedMilliAic)} AIC / month</strong>{" "}
+                  <span>Shared by authorised staff on {planName} upon release and activation.</span>
+                </div>
+                <a href="#aegis-entitlements">Compare AEGIS access</a>
+              </div>
             </FieldSet>
             <FieldSet>
               <FieldLegend>Prepaid commitment</FieldLegend>

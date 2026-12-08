@@ -91,9 +91,9 @@ test("term reference applies prepaid licence and counts annual and one-time add-
 
 test("6,720 pricing combinations match an independent paise oracle", () => {
   const rateCards = {
-    starter: { rates: [17500, 15000, 11000], sso: 250000, api: 250000, fiveYear: 30 },
-    pro: { rates: [22500, 19000, 15000], sso: 250000, api: 500000, fiveYear: 30 },
-    enterprise: { rates: [35000, 25000, 20000], sso: 0, api: 1000000, fiveYear: 35 },
+    starter: { rates: [17500, 15000, 11000], monthlyMilliAic: 300000, sso: 250000, api: 250000, fiveYear: 30 },
+    pro: { rates: [22500, 19000, 15000], monthlyMilliAic: 1500000, sso: 250000, api: 500000, fiveYear: 30 },
+    enterprise: { rates: [35000, 25000, 20000], monthlyMilliAic: 4000000, sso: 0, api: 1000000, fiveYear: 35 },
   } as const;
   const plans = ["starter", "pro", "enterprise"] as const;
   const taxes = [null, 0, 1800] as const;
@@ -187,6 +187,7 @@ test("6,720 pricing combinations match an independent paise oracle", () => {
                     aic: aic.credits,
                   });
 
+                  assert.equal(fixed.monthlyIncludedMilliAic, card.monthlyMilliAic, context);
                   assert.equal(fixed.annualLicencePaise, Number(annual), context);
                   assert.deepEqual(
                     fixed.slabs.map((slab) => slab.students),

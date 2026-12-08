@@ -1,6 +1,6 @@
 # Marketing Claims Register
 
-Last updated: 2026-11-09 (public rates, Growth display name, all-plan feature eligibility and explicit draft usage policies). The current commercial source is
+Last updated: 2026-12-08 (founder-approved Starter AIC and universal AEGIS eligibility). The current commercial source is
 `src/content/commercial.ts`; dated earlier decisions below are superseded where
 explicitly identified by this alignment pass.
 
@@ -14,13 +14,13 @@ Every security, infrastructure, AI, rollout, customer, and compliance claim that
 - **REMOVE** — removed from the site in this change; must not return (enforced by
   `scripts/check-claims.sh`, which runs on every build).
 
-## Current pricing policy, 9 November 2026
+## Current pricing policy, 8 December 2026
 
 The owner’s Pricing Studio brief supersedes the proposal-only rate-card decision and earlier plan-exclusive feature positioning. The canonical public schedule is `packages/squarecampus-content/src/pricing-policy.json`. Growth is the display name of the stable `pro` identifier.
 
 Every generally available feature has equal plan eligibility, including multi-campus operations, governance, analytics, integrations and AEGIS. Optional Entra SSO integration/maintenance and combined Android/iOS branding follow the same published terms on all plans. Security and authorisation checks retain their independent purpose. Availability qualifications continue to exclude preview or unimplemented functionality.
 
-The Growth 1,500 and Enterprise 4,000 AIC figures are confirmed tenant-wide monthly pools. Starter includes no AIC. AIC denomination, retail top-ups, expiry, WhatsApp category weights, quantitative depth entitlements, business tax configuration and white-label publisher/store/maintenance scope remain unresolved. Missing tariffs never imply free usage.
+The Growth 1,500 and Enterprise 4,000 AIC figures are confirmed tenant-wide monthly pools. Starter’s founder-approved pool is 300 AIC. All plans may buy prepaid AIC at the same graduated rates. Purchased validity follows the institution’s contract. Exact workflow tariffs, WhatsApp category weights and white-label store/maintenance scope require confirmation. Missing tariffs never imply free usage.
 
 This checkout contains marketing source and calculation references. Product feature enforcement and the billing ledger must be reviewed in their owning product repository before publishing the revised commercial promise. Pure arithmetic tests establish no production entitlement or wallet behaviour. The dated historical entries below are superseded where they conflict with this section. See `docs/pricing-studio.md` for the complete calculation and integration contract.
 
@@ -397,7 +397,7 @@ Policy `2026-11-09.5` applies eligibility in the shared estimator and automatic 
 
 ### Catalogue v3 AIC revision, 9 November 2026
 
-The owner supplied the commercial catalogue v3 Markdown and JSON as an incremental AIC update. Six fixed prepaid packs now cover 1,000 through 2,50,000 AIC, with unit rates from ₹5 to ₹1 and a minimum ₹5,000 purchase. The ₹1 rate is specific to the ₹2,50,000 bulk pack. All packs have equal plan eligibility. Monthly included credits expire, purchased credits carry, and the inherited 0/150/250 institution-wide allocation remains explicitly conditional.
+The owner supplied the commercial catalogue v3 Markdown and JSON as an incremental AIC update. Six fixed prepaid packs now cover 1,000 through 2,50,000 AIC, with unit rates from ₹5 to ₹1 and a minimum ₹5,000 purchase. The ₹1 rate is specific to the ₹2,50,000 bulk pack. All packs have equal plan eligibility. Monthly included credits expire, purchased credits carry, and the initially conditional allocations were superseded by the approved monthly pools on December 8.
 
 Customer debiting now uses accepted, versioned operation tariffs, with the supported 10-AIC cap. Provider cost telemetry is separate. The exact workflow tariff map, purchased validity/cancellation terms and actual checkout status remain unconfigured. Public UI creates estimates and hypothetical pack suggestions. It activates no purchases.
 
@@ -420,7 +420,7 @@ The owner approved monthly shared communication credits of enrolled students × 
 The AEGIS walkthrough uses authored sample records and policies. Its three operation tariffs remain unapproved and appear as quote placeholders. A separate conditional 2-AIC example explains that one accepted quote covers the complete operation. The walkthrough performs local calculations and preserves the access, scope, policy and single-charge boundaries.
 
 
-The final owner direction removes all monthly AIC burn forecasting from the marketing calculator. Prepaid AIC is a once-only quantity purchase. Growth’s institution-wide monthly included pool is 1,500 AIC and Enterprise’s is 4,000 AIC (raised from 2,500 on 2026-11-10). These quantities are confirmed. Starter includes no monthly AIC. Purchased validity and cancellation terms remain separately defined, with purchased carry-forward preserved.
+The final owner direction removes all monthly AIC burn forecasting from the marketing calculator. Prepaid AIC is a once-only quantity purchase. Growth’s institution-wide monthly included pool is 1,500 AIC and Enterprise’s is 4,000 AIC (raised from 2,500 on 2026-11-10). These quantities are confirmed. The December 8 decision sets Starter at 300 monthly AIC. Purchased validity and cancellation terms remain separately defined, with purchased carry-forward preserved.
 
 ### 2026-11-10 Enterprise packaging and renewal terms
 
@@ -454,3 +454,7 @@ Every plan includes fee-payment setup using the institution’s own Razorpay acc
 ### 10 November 2026 included Enterprise dashboards
 
 The owner superseded the separately quoted custom AEGIS dashboard treatment. Institution-specific custom AEGIS dashboards are included in Enterprise under policy `2026-11-10.3`. Requirements and delivery scope are agreed during onboarding. AEGIS analysis draws from the institution’s AIC wallet. No dashboard count, unlimited-development entitlement or new delivery deadline is asserted. Standard reporting and analytics remain eligible on every plan.
+
+## AEGIS plan eligibility · 2026-12-08
+
+The founder approved 300 monthly AIC for Starter. Growth and Enterprise retain their approved pools. Every plan includes read-only AEGIS upon general release and activation within the agreed scope. All plans use the same safeguards and graduated prepaid rates. Only Enterprise includes institution-specific dashboards scoped at onboarding. Proactive intelligence is future scope. Tenant release requires readiness approval. Platform Admin development does not establish tenant availability or expand anyone’s authority.

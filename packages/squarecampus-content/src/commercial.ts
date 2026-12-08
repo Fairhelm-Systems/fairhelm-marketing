@@ -30,7 +30,15 @@ export const mobileAppPublishing =
 
 export type PlanId = "starter" | "pro" | "enterprise";
 
+export const monthlyAic = (plan: PlanId) =>
+  (pricingPolicy.plans[plan].monthlyIncludedMilliAic / 1000).toLocaleString("en-IN");
+
 export const aicCommercial = {
+  headline: "AEGIS. Intelligence for every institution.",
+  eligibility: "Every SquareCampus plan includes access to governed institutional intelligence, with monthly AI Credits suited to different levels of usage.",
+  release: pricingPolicy.aegis.qualifier,
+  trust: "The same permissions, tenant boundaries, source traceability and audit safeguards apply to every SquareCampus plan.",
+  exhaustion: "Your included AEGIS credits have been used. Purchase additional AIC or explore a plan with a larger monthly allowance.",
   purchases: `Choose any whole prepaid quantity from ${pricingPolicy.aic.minimumPurchaseCredits.toLocaleString("en-IN")} AIC for ${money(pricingPolicy.aic.minimumPurchaseCredits * pricingPolicy.aic.volumeBands[0].unitPricePaise)}, plus GST. Each purchase uses graduated rates, from ${money(pricingPolicy.aic.volumeBands[0].unitPricePaise)}/AIC for the first 5,000 to ${money(pricingPolicy.aic.volumeBands[5].unitPricePaise)}/AIC above 2,50,000. Only credits inside a band receive its rate. Every plan uses the same purchase rates.`,
   wallet: "Included AIC expires at each monthly cycle boundary. Unused purchased AIC carries forward. Included credits are used first. All authorized staff share the institution's balance. Purchased-AIC validity and cancellation terms are on your order form.",
   operations: `One accepted analytical objective receives a scoped, versioned quote before execution. Routine operations use approximately ${pricingPolicy.aic.routineOperationMilliAic.minimum / 1000}–${pricingPolicy.aic.routineOperationMilliAic.maximum / 1000} AIC and supported complex operations use at most ${pricingPolicy.aic.maximumOperationMilliAic / 1000} AIC. Charts, tables, the summary and first render belong to that operation. Exact workflow tariffs are confirmed before execution. Access denial, platform failure and reopening an existing result have no AIC charge.`,
@@ -294,7 +302,7 @@ export const planHierarchy = [
     summary:
       "Every generally available feature, multi-campus operations, implementation and support, with the lowest annual subscription.",
     suitedFor:
-      "A lower fixed commitment, with prepaid usage as you need it.",
+      "Explore everyday operational questions with a shared monthly AI Credit allowance.",
   },
   {
     id: "pro",
@@ -640,6 +648,27 @@ function sharedRow(label: string, value: string): MatrixRow {
   return { label, starter: value, pro: value, enterprise: value };
 }
 
+function eligibilityRow(label: string, eligible: readonly string[], included: string): MatrixRow {
+  const value = (plan: PlanId) => eligible.includes(plan) ? included : "Not offered";
+  return { label, starter: value("starter"), pro: value("pro"), enterprise: value("enterprise") };
+}
+
+export const aegisComparisonRows: readonly MatrixRow[] = [
+  {
+    label: "Included AEGIS AI Credits each month",
+    starter: `${monthlyAic("starter")} AIC`,
+    pro: `${monthlyAic("pro")} AIC`,
+    enterprise: `${monthlyAic("enterprise")} AIC`,
+  },
+  ...pricingPolicy.aegis.standardCapabilities.map((label) =>
+    eligibilityRow(label, pricingPolicy.featureAccess.eligiblePlans, "Included")
+  ),
+  ...pricingPolicy.aegis.meteredCapabilities.map((label) => ({ label, ...pricingPolicy.aegis.includedCapacity })),
+  ...pricingPolicy.aegis.futureCapabilities.map((label) => sharedRow(label, "Planned for the future")),
+  eligibilityRow("Buy more AI Credits", pricingPolicy.aic.eligiblePlans, "Available"),
+  eligibilityRow("Custom AEGIS dashboards", pricingPolicy.includedServices.customAegisDashboardPlans, commercialScope.customAegisDashboards),
+];
+
 export const planComparisonRows: readonly MatrixRow[] = [
   {
     label: "Authorized data and audit exports",
@@ -696,18 +725,7 @@ export const planComparisonRows: readonly MatrixRow[] = [
     pro: `${pricingPolicy.communication.monthlyCreditsPerStudent.pro} shared credits per enrolled student each month`,
     enterprise: `${pricingPolicy.communication.monthlyCreditsPerStudent.enterprise} shared credits per enrolled student each month`,
   },
-  {
-    label: "Included AEGIS AI Credits each month",
-    starter: `None included. Prepaid AIC starts at ${pricingPolicy.aic.minimumPurchaseCredits.toLocaleString("en-IN")} AIC.`,
-    pro: `${pricingPolicy.plans.pro.monthlyIncludedMilliAic / 1000} AIC in a shared monthly tenant pool`,
-    enterprise: `${pricingPolicy.plans.enterprise.monthlyIncludedMilliAic / 1000} AIC in a shared monthly tenant pool`,
-  },
-  {
-    label: "Custom AEGIS dashboards",
-    starter: "Not offered",
-    pro: "Not offered",
-    enterprise: commercialScope.customAegisDashboards,
-  },
+  ...aegisComparisonRows,
   { label: "Best-effort data migration", starter: "Separately scoped and quoted", pro: "Included against usable source exports", enterprise: "Included against usable source exports" },
   {
     label: "Tally-ready accounting export setup",

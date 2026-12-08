@@ -344,6 +344,7 @@ export function estimateEnquiryMessage(state: StudioState) {
     `Prepaid platform licence: ${prepaid.years} years, ${prepaid.discountPercent}% discount, ${formatInr(prepaid.prepaidPaise)} upfront before GST. Additional students may result in a separately payable annual adjustment, subject to approval and agreement.`,
     `Please review my SquareCampus pricing estimate (${pricingPolicy.version}).`,
     `${pricingPolicy.plans[selected.plan].name} for ${selected.fixed.students} enrolled students.`,
+    `Shared monthly allowance: ${formatAic(selected.fixed.monthlyIncludedMilliAic)} AIC. ${pricingPolicy.aegis.qualifier}`,
     `Annual licence ${formatInr(selected.fixed.annualLicencePaise)}.`,
     `Entra SSO ${state.inputs.sso ? "selected" : "not selected"}. White-label apps ${state.inputs.whiteLabel ? (state.inputs.brandingAlreadyPurchased ? "previously purchased" : "new setup selected") : "not selected"}.`,
     ...(state.inputs.dataEventsApi

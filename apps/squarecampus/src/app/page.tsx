@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { Metadata } from "next";
+import { aicCommercial } from "@/content/commercial";
 import { AegisIntelligenceVisual } from "@/components/site/aegis-intelligence-visual";
 import { AvailabilityNote } from "@/components/site/availability-note";
 import { FoundingPartnerSection } from "@/components/site/founding-partner-section";
@@ -660,8 +661,8 @@ export default function Home() {
         <SectionShell
           mobileDisclosure="AEGIS intelligence"
           compactBody
-          title="AEGIS. Intelligence within your controls."
-          body="Ask leadership questions of your institutional records, within your role's permissions. AEGIS is read-only. Your teams decide what happens next."
+          title={aicCommercial.headline}
+          body={`${aicCommercial.eligibility} ${aicCommercial.release}`}
         >
           <Reveal className="surface-panel-strong rounded-[2rem] p-8 lg:p-10">
             <div className="grid gap-10 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
@@ -675,7 +676,7 @@ export default function Home() {
                 </h2>
                 <p className="mt-4 max-w-2xl text-base leading-7 text-[color:var(--muted-foreground)]">
                   Leaders ask in plain language. AEGIS answers from the school&rsquo;s own records,
-                  respects their permissions and logs every question for review.
+                  respects their permissions and logs every question for review. AEGIS is read-only.
                 </p>
                 <div className="mt-6 grid gap-3">
                   {[
@@ -689,7 +690,7 @@ export default function Home() {
                     },
                     {
                       icon: Radar,
-                      text: "Signals and anomalies surfaced across finance, academics, and operations",
+                      text: "Questions can span finance, academics and operations",
                     },
                   ].map((item) => (
                     <div
@@ -701,8 +702,9 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-6">
-                  <ButtonLink href="/aegis" label="Meet AEGIS" variant="secondary" />
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <ButtonLink href="/aegis/" label="Explore AEGIS" variant="secondary" />
+                  <ButtonLink href="/pricing/#aegis-entitlements" label="Compare plans" variant="secondary" />
                 </div>
               </div>
               <AegisIntelligenceVisual className="lg:-mr-2" />

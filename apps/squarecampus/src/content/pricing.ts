@@ -5,6 +5,7 @@
 import {
   commercialScope,
   aicCommercial,
+  monthlyAic,
   corePlatform,
   dataEventsApi,
   dataPortability,
@@ -18,10 +19,9 @@ import {
   securityBaseline,
 } from "./commercial";
 import { pricingPolicy } from "@fairhelm/squarecampus-content/pricing";
+import { aegisFaqs } from "./faq";
 import { company } from "./company";
 
-const aicPerMonth = (plan: PlanId) =>
-  (pricingPolicy.plans[plan].monthlyIncludedMilliAic / 1000).toLocaleString("en-IN");
 const creditsPerStudent = pricingPolicy.communication.monthlyCreditsPerStudent;
 const apiRpm = pricingPolicy.dataEventsApi.slidingWindows;
 
@@ -143,6 +143,7 @@ export const pricingFaqCategories = {
  * data cannot drift apart.
  */
 export const pricingFaqs = [
+  ...aegisFaqs.map(item => ({ ...item, category: "plans" as const })),
   {
     category: "services",
     question: "Are custom AEGIS dashboards included?",
@@ -212,7 +213,7 @@ export const pricingFaqs = [
   {
     category: "plans",
     question: "What does Enterprise add beyond ordinary ERP modules?",
-    answer: `Nothing is locked behind Enterprise: every plan has the same generally available features, including governance, analytics and multi-campus operations. Enterprise adds a larger included AIC pool (${aicPerMonth("enterprise")} against ${aicPerMonth("pro")} AIC a month on Growth), more shared communication credits (${creditsPerStudent.enterprise} against ${creditsPerStudent.pro} per student a month), white-label Android and iOS apps and Entra SSO included in the licence, included institution-specific custom AEGIS dashboards, and a higher Data & Events API limit (${apiRpm.enterprise.requests.toLocaleString("en-IN")} against ${apiRpm.pro.requests.toLocaleString("en-IN")} requests per minute). Migration is included in Growth too. Custom services remain separately scoped. ${dataPortability}`,
+    answer: `Nothing is locked behind Enterprise: every plan has the same generally available features, including governance, analytics and multi-campus operations. Enterprise adds a larger included AIC pool (${monthlyAic("enterprise")} against ${monthlyAic("pro")} AIC a month on Growth), more shared communication credits (${creditsPerStudent.enterprise} against ${creditsPerStudent.pro} per student a month), white-label Android and iOS apps and Entra SSO included in the licence, included institution-specific custom AEGIS dashboards, and a higher Data & Events API limit (${apiRpm.enterprise.requests.toLocaleString("en-IN")} against ${apiRpm.pro.requests.toLocaleString("en-IN")} requests per minute). Migration is included in Growth too. Custom services remain separately scoped. ${dataPortability}`,
   },
   {
     category: "plans",

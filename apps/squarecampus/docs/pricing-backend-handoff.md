@@ -1,5 +1,5 @@
 ---
-policy_version: "2026-11-10.3"
+policy_version: "2026-12-08.1"
 as_of: "2026-11-10"
 currency: INR
 billing_period: annual
@@ -9,7 +9,7 @@ canonical_policy: packages/squarecampus-content/src/pricing-policy.json
 
 # SquareCampus backend pricing handoff
 
-Import policy `2026-11-10.3` as a versioned record. Store its version on every quote, purchase and subscription. The tables below use the canonical JSON field names and stable plan IDs. Earlier pricing briefs are historical references. The linked policy and current commercial facts define this handoff. [Canonical policy](../../../packages/squarecampus-content/src/pricing-policy.json) [Commercial facts](../../../packages/squarecampus-content/src/commercial.ts)
+Import policy `2026-12-08.1` as a versioned record. Store its version on every quote, purchase and subscription. The tables below use the canonical JSON field names and stable plan IDs. Earlier pricing briefs are historical references. The linked policy and current commercial facts define this handoff. [Canonical policy](../../../packages/squarecampus-content/src/pricing-policy.json) [Commercial facts](../../../packages/squarecampus-content/src/commercial.ts)
 
 ## 1. Units and plan identity
 
@@ -97,11 +97,11 @@ Count each recipient and each billable SMS segment. Included balances reset at t
 
 | Plan ID | Included AIC/month | `monthlyIncludedMilliAic` | Approval |
 | --- | --- | --- | --- |
-| `starter` | 0 | 0 | Proposed |
+| `starter` | 300 | 300000 | Confirmed |
 | `pro` | 1500 | 1500000 | Confirmed |
 | `enterprise` | 4000 | 4000000 | Confirmed |
 
-These are shared tenant-wide monthly pools. `staffMultiplierEnabled = false`. Included AIC expires monthly and is consumed before purchased AIC. Purchased AIC carries forward. The legacy global `aic.allowancesApproved` flag is false while Starter’s allocation is proposed. The accompanying `allowanceStatus` identifies the confirmed Growth and Enterprise pools. Preserve these per-plan approval states during ingestion.
+These are shared tenant-wide monthly pools. `staffMultiplierEnabled = false`. Included AIC expires monthly and is consumed before purchased AIC. Purchased AIC carries forward. All three allowances have founder approval. Development starts in Platform Admin. Tenant application-shell activation requires readiness approval within the agreed deployment scope. Plan eligibility cannot grant platform-admin authority or bypass tenant permissions.
 
 A prepaid purchase is a **one-time whole-AIC quantity** available on every plan. Zero represents an omitted purchase. A selected purchase has a minimum of **1000 AIC**. Its charge is independent of a monthly burn forecast or assumed consumption schedule. Renewal excludes an automatic repeat purchase.
 

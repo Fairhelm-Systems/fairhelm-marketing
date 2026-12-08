@@ -18,7 +18,7 @@ import { ButtonLink } from "@fairhelm/ui/components/button-link";
 import { MotionFigure } from "@/components/site/motion-figure";
 import { Reveal } from "@fairhelm/ui/components/reveal";
 import { SectionShell } from "@fairhelm/ui/components/section-shell";
-import { availability } from "@/content/commercial";
+import { aicCommercial, availability, monthlyAic, planHierarchy } from "@/content/commercial";
 import { motionAssets } from "@/content/motion-assets";
 import { ctaLabels, siteCtas } from "@/content/site-content";
 import { AEGIS_PLAIN_DEFINITION, aegisBoundaries } from "@/content/what-is-squarecampus";
@@ -43,6 +43,12 @@ export const metadata: Metadata = createPageMetadata({
  * stops. This is the designed behaviour, labelled as such on the page; it is
  * not a transcript of a live system.
  */
+const aegisPositioning = {
+  starter: "Explore everyday operational questions and trace each answer to its sources.",
+  pro: "Make analytical questions part of daily workflows with a larger monthly allowance.",
+  enterprise: "Scale analysis across the institution with higher capacity and included custom AEGIS dashboards scoped during onboarding.",
+};
+
 const exampleQuestions = [
   {
     role: "Principal",
@@ -107,7 +113,7 @@ const eraComparison = [
   {
     legacy: "A term-end review finds an exception with no clearly recorded owner.",
     aegis:
-      "Attendance, fee, academic, and communication exceptions are flagged against thresholds the institution sets.",
+      "Ask which attendance, fee or academic records meet a threshold and trace each result to its source.",
   },
   {
     legacy: "A circulated export separates student records from their access controls.",
@@ -126,7 +132,7 @@ const structuredData = {
     createWebPageSchema({
       name: "AEGIS: AI for School Operations",
       description:
-        "AEGIS is SquareCampus' governed intelligence layer for school leaders: role-aware answers, exception detection, and audit-ready decision support.",
+        "AEGIS is SquareCampus' governed intelligence layer for school leaders: read-only, role-aware answers for every plan upon general release and institutional activation.",
       url: `${SEO_CONFIG.baseUrl}/aegis`,
     }),
     createBreadcrumbSchema([
@@ -151,7 +157,7 @@ export default function AegisPage() {
               Ask AEGIS. Don&rsquo;t chase reports.
             </h1>
             <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-              Ask your records. Review the evidence. Your team decides what happens next.
+              Ask your records. Review the evidence. Your team decides what happens next. {aicCommercial.release}
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
@@ -178,6 +184,24 @@ export default function AegisPage() {
 <ResponsiveDisclosure label="See an AEGIS answer" className="hero-visual-disclosure">          <Reveal immediate delay={120}>
             <AegisConsole />
           </Reveal></ResponsiveDisclosure>
+        </div>
+      </SectionShell>
+
+      <SectionShell id="plan-access" title={aicCommercial.headline} body={aicCommercial.eligibility}>
+        <p className="type-support">{aicCommercial.release} {aicCommercial.trust}</p>
+        <div className="my-6 grid gap-4 md:grid-cols-3">
+          {planHierarchy.map(plan => (
+            <article key={plan.id} className="surface-panel rounded-[1.6rem] p-6">
+              <h3 className="type-card-title">{plan.name}</h3>
+              <p className="my-2 font-medium">{monthlyAic(plan.id)} AIC per month</p>
+              <p className="type-support">{aegisPositioning[plan.id]}</p>
+            </article>
+          ))}
+        </div>
+        <p className="type-support">Start with questions about attendance, fees or academic performance. Authorised staff share the monthly pool. Buy prepaid credits at the same rates on any plan, or choose a larger allowance as your usage grows.</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <ButtonLink href="/pricing/#pricing-studio" label="Compare plans" variant="secondary" />
+          <ButtonLink href="/pricing/#aic-packs" label="Explore prepaid AIC" variant="secondary" />
         </div>
       </SectionShell>
 

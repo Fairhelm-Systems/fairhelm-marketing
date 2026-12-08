@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-10.3",
+  "version": "2026-12-08.1",
   "currency": "INR",
   "billingPeriod": "annual",
   "deployment": "standard_managed_cloud",
@@ -32,15 +32,18 @@
   "plans": {
     "starter": {
       "name": "Starter",
-      "monthlyIncludedMilliAic": 0
+      "monthlyIncludedMilliAic": 300000,
+      "allowanceStatus": "approved"
     },
     "pro": {
       "name": "Growth",
-      "monthlyIncludedMilliAic": 1500000
+      "monthlyIncludedMilliAic": 1500000,
+      "allowanceStatus": "approved"
     },
     "enterprise": {
       "name": "Enterprise",
-      "monthlyIncludedMilliAic": 4000000
+      "monthlyIncludedMilliAic": 4000000,
+      "allowanceStatus": "approved"
     }
   },
   "addOns": {
@@ -115,8 +118,8 @@
   },
   "aic": {
     "allocationMode": "tenant_monthly_pool",
-    "allowancesApproved": false,
-    "allowanceStatus": "growth_enterprise_monthly_pools_confirmed_starter_zero_proposed",
+    "allowancesApproved": true,
+    "allowanceStatus": "all_monthly_pools_confirmed",
     "staffMultiplierEnabled": false,
     "includedRollover": false,
     "purchasedExpiryPolicy": null,
@@ -165,7 +168,9 @@
         "upTo": null,
         "unitPricePaise": 100
       }
-    ]
+    ],
+    "automaticPaidOverageByDefault": false,
+    "automaticOverageRequiresOptInAndSpendCap": true
   },
   "tax": {
     "basisPoints": 1800,
@@ -261,5 +266,32 @@
     },
     "scope": "platform_licence_only",
     "enrolmentReconciliation": "proposed_subject_to_approval"
+  },
+  "aegis": {
+    "releaseStatus": "pending_general_release_and_institution_activation",
+    "qualifier": "Available upon general release and activation within the institution's agreed deployment scope.",
+    "operatingMode": "read_only",
+    "standardCapabilities": [
+      "Ask AEGIS inside SquareCampus",
+      "Get help with the records you’re viewing",
+      "Ask everyday questions about your school",
+      "See source records you have permission to view",
+      "Keep your school’s data separate and track who asked each question",
+      "Get answers without changing school records"
+    ],
+    "meteredCapabilities": [
+      "Analyse trends in your school’s records",
+      "Ask questions across areas such as attendance and fees",
+      "Create detailed tables, charts and summaries",
+      "Work through questions that take several steps"
+    ],
+    "includedCapacity": {
+      "starter": "Uses the Starter allowance",
+      "pro": "Uses the larger Growth allowance",
+      "enterprise": "Uses the largest allowance"
+    },
+    "futureCapabilities": [
+      "Get insights without asking a question"
+    ]
   }
 }

@@ -27,7 +27,7 @@ All packs have equal plan eligibility and support repeated purchases. Pricing ap
 
 Selected prepaid packs add once to the purchase-year amount. The fixed subscription and comparable renewal remain separate. At 1,200 students on Enterprise with SSO, included branding and one 10,000-AIC pack, the fixed purchase-year subtotal is ₹4,00,000, the amount with the selected pack is ₹4,45,000 and comparable renewal is ₹4,00,000. These figures exclude GST and other usage.
 
-The monthly projection consumes included grants first, expires unused included amounts and carries purchased balance. Its public assumptions are constant declared demand for 12 months, zero opening purchased balance before selected packs, and no purchased expiry within the horizon. The inherited 0/150/250 flat plan grants are explicitly conditional. Manual packs fund the projection before further pack purchases are suggested, preventing duplicate purchase cost.
+The monthly projection consumes included grants first, expires unused included amounts and carries purchased balance. Its public assumptions are constant declared demand for 12 months, zero opening purchased balance before selected packs, and no purchased expiry within the horizon. Forecasts now use the approved monthly pools in the canonical policy. Manual packs fund the projection before further pack purchases are suggested, preventing duplicate purchase cost.
 
 The forecast suggests a minimum-cost pack cover purchased upfront. That schedule is a planning assumption and supplies no purchasing consent. An authenticated implementation must substitute verified balances, lot validity and the approved billing-cycle anchor.
 
@@ -37,7 +37,7 @@ All pack sizes are multiples of 1,000 AIC. For a smaller size d and largest size
 
 The cover compares spend, then unused credits, then purchase count and stable catalogue order. It does not use a greedy largest-pack approximation. Tests compare the result against an independent full-range dynamic program, including needs beyond the bounded table.
 
-Worked examples include 1,001 AIC for ₹10,000, 6,000 for ₹25,000, 9,000 for ₹30,000, and 2,50,001 for ₹2,55,000. At 1,000 students and 400 AIC/month, annual AIC purchase suggestions are ₹20,000/₹15,000/₹10,000. Resulting subscription-plus-AIC spending is ₹1,95,000/₹2,40,000/₹3,60,000, so Starter wins that scenario.
+Worked examples include 1,001 AIC for ₹10,000, 6,000 for ₹25,000, 9,000 for ₹30,000, and 2,50,001 for ₹2,55,000. Under the December 8 policy at 1,000 students and 400 AIC/month, the annual additional purchase is ₹6,000 on Starter and zero on Growth and Enterprise. Subscription plus AIC before GST totals ₹1,81,000, ₹2,25,000 and ₹3,50,000 respectively.
 
 ## Quoted operation charges
 
@@ -48,7 +48,7 @@ Worked examples include 1,001 AIC for ₹10,000, 6,000 for ₹25,000, 9,000 for 
 ## Unresolved configuration
 
 - Exact workflow-to-tariff map and operation tariff version.
-- Final interpretation of the inherited flat included allocations and Starter's zero grant (now stated publicly as no included AIC).
+- Monthly allocations were subsequently approved for all three plans in policy 2026-12-08.1.
 - Purchased-credit validity, cancellation, refunds and transfers.
 - Actual checkout release status and purchasing integration.
 - Internal model/operation budgets, approved Foundry deployment allowlist and measured quality routing.

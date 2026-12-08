@@ -1,4 +1,5 @@
 import {
+  aegisComparisonRows,
   enterpriseBeyondModules,
   corePlatform,
   fit,
@@ -167,7 +168,7 @@ test("the GST FAQ names the invoicing entity and its GSTIN", () => {
 });
 
 test("future standard features share every plan's licence without feature-based repricing", () => {
-  assert.equal(pricingPolicy.version, "2026-11-10.3");
+  assert.equal(pricingPolicy.version, "2026-12-08.1");
   assert.deepEqual(pricingPolicy.featureAccess.eligiblePlans, ["starter", "pro", "enterprise"]);
   assert.equal(pricingPolicy.featureAccess.futureFeaturesIncluded, true);
   assert.equal(pricingPolicy.featureAccess.featureAdditionSurchargePaise, 0);
@@ -208,4 +209,18 @@ test("custom AEGIS dashboards are an included Enterprise service", () => {
   assert.equal(row.enterprise, commercialScope.customAegisDashboards);
   assert.equal(pricingFaqs.find((faq) => faq.question === "Are custom AEGIS dashboards included?")?.answer, row.enterprise);
   assert.doesNotMatch(planHierarchy[2].summary, /optional custom|scoped and quoted/);
+});
+
+test("AEGIS eligibility applies across plans while tenant release and future scope remain explicit", () => {
+  assert.equal(pricingPolicy.aegis.operatingMode, "read_only");
+  assert.equal(pricingPolicy.aegis.releaseStatus, "pending_general_release_and_institution_activation");
+  assert.equal(aegisComparisonRows.length, 14);
+  for (const plan of planHierarchy) {
+    assert.equal(pricingPolicy.plans[plan.id].allowanceStatus, "approved");
+    assert.ok(pricingPolicy.aic.eligiblePlans.includes(plan.id));
+    for (const label of pricingPolicy.aegis.standardCapabilities) {
+      assert.equal(aegisComparisonRows.find(row => row.label === label)?.[plan.id], "Included");
+    }
+    assert.equal(aegisComparisonRows.find(row => row.label === "Get insights without asking a question")?.[plan.id], "Planned for the future");
+  }
 });

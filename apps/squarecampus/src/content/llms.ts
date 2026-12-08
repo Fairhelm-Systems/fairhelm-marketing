@@ -22,6 +22,7 @@ import { blogUrl } from "@fairhelm/config/urls";
 import { blogPosts } from "./blog/posts";
 import {
   availability,
+  aicCommercial,
   corePlatform,
   dataEventsApi,
   dataPortability,
@@ -201,7 +202,7 @@ export const llmsSections: LlmsSection[] = [
       {
         path: "/aegis",
         title: "AEGIS",
-        description: `${AEGIS_DEFINITION} Boundaries: ${aegisBoundaries.map((b) => b.split(" — ")[0].toLowerCase()).join(", ")}`,
+        description: `${AEGIS_DEFINITION} ${aicCommercial.eligibility} ${aicCommercial.release} Boundaries: ${aegisBoundaries.map((b) => b.split(" — ")[0].toLowerCase()).join(", ")}`,
       },
     ],
   },

@@ -1,5 +1,6 @@
 import {
   corePlatform,
+  aicCommercial,
   dataEventsApi,
   dataPortability,
   foundingProgramme,
@@ -28,7 +29,35 @@ export const faqCategories: Array<{ id: FaqCategoryId | "all"; name: string }> =
   { id: "pricing", name: "Pricing & support" },
 ];
 
+export const aegisFaqs = [
+  {
+    question: "Is AEGIS included in Starter?",
+    answer: `Yes. ${aicCommercial.release} Authorised staff share the institution’s monthly AI Credits and can ask questions within their existing permissions.`,
+  },
+  {
+    question: "Do I need to upgrade when my included AI Credits are exhausted?",
+    answer: `No. Every plan can buy prepaid AIC at the same published rates. ${aicCommercial.exhaustion} Conversation history and existing results remain available. Core school operations continue. Paid automatic overage requires opt-in and a spend cap.`,
+  },
+  {
+    question: "Does Starter receive lower-quality AI answers?",
+    answer: `No. All plans follow the same accuracy and source-grounding standards. ${aicCommercial.trust} Plans differ in included capacity and separately defined services.`,
+  },
+  {
+    question: "What happens to unused monthly AI Credits?",
+    answer: aicCommercial.wallet,
+  },
+  {
+    question: "Does AEGIS change institutional records?",
+    answer: "No. AEGIS provides governed, read-only analysis. Authorised people make decisions and carry out operational actions.",
+  },
+  {
+    question: "Is AEGIS available immediately after purchasing SquareCampus?",
+    answer: `Purchase establishes plan eligibility. ${aicCommercial.release}`,
+  },
+];
+
 export const faqs: FaqItem[] = [
+  ...aegisFaqs.map(item => ({ ...item, category: "pricing" as const })),
   {
     question: "Will new standard features increase my price?",
     answer: corePlatform.futureFeatures,

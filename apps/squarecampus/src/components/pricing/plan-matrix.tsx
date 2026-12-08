@@ -1,7 +1,12 @@
 import { RetentionPointer } from "@/components/pricing/retention-pointer";
 import { ComparisonRow } from "@fairhelm/ui/components/marketing";
 
-import { corePlatform, planComparisonRows } from "@/content/commercial";
+import {
+  aegisComparisonRows,
+  aicCommercial,
+  corePlatform,
+  planComparisonRows,
+} from "@/content/commercial";
 import { plans } from "@/content/pricing";
 
 /**
@@ -12,7 +17,39 @@ import { plans } from "@/content/pricing";
  * available at every width, alongside the stacked plan bands.
  */
 
-const planName = (id: string) => plans.find((plan) => plan.id === id)?.name ?? id;
+function ComparisonRows({ rows }: { rows: typeof planComparisonRows }) {
+  return (
+    <tbody>
+      {rows.map((row) =>
+        row.starter === row.pro && row.pro === row.enterprise ? (
+          <tr key={row.label} className="border-t border-(--line)">
+            <th scope="row" className="py-4 pr-6 align-top text-sm font-medium">
+              {row.label}
+            </th>
+            <td
+              colSpan={3}
+              data-label="Every plan"
+              className="py-4 align-top text-sm leading-6 text-muted-foreground"
+            >
+              <span className="hidden sm:inline">Every plan: </span>
+              {row.starter}
+            </td>
+          </tr>
+        ) : (
+          <ComparisonRow
+            key={row.label}
+            label={row.label}
+            values={plans.map((plan) => ({
+              key: plan.id,
+              content: row[plan.id],
+              label: plan.name,
+            }))}
+          />
+        )
+      )}
+    </tbody>
+  );
+}
 
 export function PlanMatrix() {
   return (
@@ -48,22 +85,48 @@ export function PlanMatrix() {
               ))}
             </tr>
           </thead>
-          <tbody>
-            {planComparisonRows.map((row) => (
-              <ComparisonRow
-                key={row.label}
-                label={row.label}
-                values={[
-                  { key: "starter", content: row.starter, label: planName("starter") },
-                  { key: "pro", content: row.pro, label: planName("pro") },
-                  { key: "enterprise", content: row.enterprise, label: planName("enterprise") },
-                ]}
-              />
-            ))}
-          </tbody>
+          <ComparisonRows
+            rows={planComparisonRows.filter((row) => !aegisComparisonRows.includes(row))}
+          />
         </table>
       </section>
 
+      <section
+        id="aegis-entitlements"
+        aria-labelledby="aegis-entitlement-heading"
+        className="surface-panel mt-8 rounded-[var(--radius-panel-lg)] p-5 sm:overflow-x-auto sm:p-6 lg:p-8"
+      >
+        <h3 id="aegis-entitlement-heading" className="type-card-title">
+          What can my school do with AEGIS?
+        </h3>
+        <p className="type-support my-4 max-w-prose">
+          Every plan includes AEGIS. Staff share the monthly AI Credits shown below. You can buy more credits on any plan. {aicCommercial.release}
+        </p>
+        <table
+          aria-labelledby="aegis-entitlement-heading"
+          className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]"
+        >
+          <thead>
+            <tr>
+              <th scope="col">What staff can do</th>
+              {plans.map((plan) => (
+                <th scope="col" key={plan.id}>
+                  {plan.name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <ComparisonRows rows={aegisComparisonRows} />
+        </table>
+        <div className="mt-5 flex flex-wrap gap-4">
+          <a href="#pricing-studio" className="underline underline-offset-4">
+            Return to calculator
+          </a>
+          <a href="#aic-packs" className="underline underline-offset-4">
+            Explore prepaid AIC
+          </a>
+        </div>
+      </section>
       <div className="pricing-plan-notes">
         <section aria-labelledby="pricing-plan-scope-heading">
           <h4 id="pricing-plan-scope-heading">Plan scope</h4>

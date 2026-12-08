@@ -4,7 +4,7 @@ The owner’s Pricing Studio brief dated 9 November 2026 supplies the annual rat
 
 ## Commercial source and stable identifiers
 
-The canonical public policy is `packages/squarecampus-content/src/pricing-policy.json`, version `2026-11-10.2`. The browser and static `/pricing-policy.json` response import the same file. Amounts use integer paise. `pricing-fixtures.json` supplies shared golden examples for a future Java implementation. The Data & Events API v2 delta is documented in `data-events-api.md` and supersedes the earlier API addendum. The owner's subsequent calculator maximum is 50,00,000 students. Version .4 adds approved plan-specific API fees, 60-second sliding-window limits and owner-confirmed activation readiness.
+The canonical public policy is `packages/squarecampus-content/src/pricing-policy.json`, version `2026-12-08.1`. The browser and static `/pricing-policy.json` response import the same file. Amounts use integer paise. `pricing-fixtures.json` supplies shared golden examples for a future Java implementation. The Data & Events API v2 delta is documented in `data-events-api.md` and supersedes the earlier API addendum. The owner's subsequent calculator maximum is 50,00,000 students. Version .4 adds approved plan-specific API fees, 60-second sliding-window limits and owner-confirmed activation readiness.
 
 The public plan names are Starter, Growth and Enterprise. The stable identifiers remain `starter`, `pro` and `enterprise`. Historical `pro` records need no migration for this display-name change.
 
@@ -32,8 +32,8 @@ Standard apps for staff, parents and students have no additional app licence fee
 
 | Field | Implementation treatment |
 | --- | --- |
-| Growth 1,500 / Enterprise 4,000 monthly AIC | Confirmed flat tenant pools. Starter includes none |
-| Starter zero included AIC | Proposed default, with generally available AEGIS eligibility and future paid usage |
+| Growth 1,500 / Enterprise 4,000 monthly AIC | Confirmed flat tenant pools. Starter includes 300 AIC |
+| Starter 300 included AIC | Founder-approved tenant pool, subject to general release and activation |
 | Per-staff multiplication | Disabled |
 | Customer operation tariff map | Unconfigured, a versioned accepted quote is required |
 | Purchased AIC | Custom whole-credit quantities from 1,000 AIC, using graduated catalogue `2026-11-09.v4` |
@@ -71,7 +71,7 @@ Missing WhatsApp weights return an incomplete result. A positive unpriced quanti
 
 ### AEGIS AI Credit allocation and consumption
 
-Catalogue `2026-11-09.v4` replaces the fixed packs with customer-chosen whole-credit quantities, starting at 1,000 AIC. Each purchase is priced progressively. The first 5,000 AIC cost ₹5 each, the next 5,000 ₹4 each, credits 10,001–50,000 ₹3 each, 50,001–1,00,000 ₹2 each, 1,00,001–2,50,000 ₹1.50 each and subsequent credits ₹1 each. Only credits inside a band receive its rate. A 10,000-AIC purchase costs ₹45,000 before GST. The inherited flat monthly pools are 0, 150 and 250 AIC on Starter, Growth and Enterprise. Their allocation interpretation remains a working policy. Included credits expire each monthly cycle and purchased credits carry forward. No staff multiplier or annual pregrant is introduced.
+Catalogue `2026-11-09.v4` replaces the fixed packs with customer-chosen whole-credit quantities, starting at 1,000 AIC. Each purchase is priced progressively. The first 5,000 AIC cost ₹5 each, the next 5,000 ₹4 each, credits 10,001–50,000 ₹3 each, 50,001–1,00,000 ₹2 each, 1,00,001–2,50,000 ₹1.50 each and subsequent credits ₹1 each. Only credits inside a band receive its rate. A 10,000-AIC purchase costs ₹45,000 before GST. The inherited flat monthly pools are 300, 1,500 and 4,000 AIC on Starter, Growth and Enterprise. All three monthly pools are approved. Included credits expire each monthly cycle and purchased credits carry forward. No staff multiplier or annual pregrant is introduced.
 
 `aic-packs.ts` owns graduated purchase arithmetic and monthly forecasts. A chosen prepaid quantity contributes once to the purchase-year estimate and funds its forecast. A separate hypothetical purchase covers any remaining deficit, rounded upward to whole credits and the minimum purchase. Renewal does not automatically repeat either purchase. The forecast assumes unchanged monthly demand, zero opening paid balance before chosen credits and no purchased expiry within the planning horizon.
 
@@ -264,7 +264,7 @@ The standalone published student-rate table is removed. The public versioned pri
 
 The monthly AIC burn input, top-up forecast, monthly projection and forecast assumptions are removed from the pricing page. An AIC purchase is solely the selected whole prepaid quantity, charged once using the existing graduated bands and minimum of 1,000. Saved monthly-burn fields are ignored with a recovery notice and excluded from new shared estimates. The analytical walkthroughs remain.
 
-Growth includes a shared tenant-wide pool of 1,500 AIC per month and Enterprise 4,000 AIC per month (raised from 2,500 on 2026-11-10). Starter includes no AIC and the public page says so. Included grants expire monthly and purchased balances carry forward. The policy-wide all-allowances-approved flag remains false while Starter’s grant is proposed, with the status explicitly identifying the confirmed Growth and Enterprise pools.
+Growth includes a shared tenant-wide pool of 1,500 AIC per month and Enterprise 4,000 AIC per month (raised from 2,500 on 2026-11-10). Starter includes 300 AIC per month under the December 8 decision. Included grants expire monthly and purchased balances carry forward. All three pools are approved.
 
 The standalone student-rate table and its former component are removed. The public policy remains linked, active student slabs stay on the estimate, and the existing pricing anchors are preserved. Communication grants remain 3/6/9 credits per enrolled student for Starter/Growth/Enterprise.
 

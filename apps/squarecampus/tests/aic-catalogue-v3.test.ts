@@ -166,11 +166,11 @@ test("the 400-AIC forecast compares actual graduated costs and keeps the cost-on
   const result = recommendPlan(1000, noAddOns, { monthlyMilliAic: 400000 });
   assert.deepEqual(
     result.candidates.map((candidate) => candidate.aic?.annualPaise),
-    [2400000, 0, 0]
+    [600000, 0, 0]
   );
   assert.deepEqual(
     result.candidates.map((candidate) => candidate.firstYearExpectedPaise),
-    [19900000, 22500000, 35000000]
+    [18100000, 22500000, 35000000]
   );
   assert.equal(result.plan, "starter");
   assert.equal(result.status, "conditional_usage_forecast");

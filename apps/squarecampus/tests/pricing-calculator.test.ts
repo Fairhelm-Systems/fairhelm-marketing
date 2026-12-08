@@ -275,8 +275,10 @@ test("no entered workload gets the lowest subscription without a best-fit claim"
   }
 });
 
-test("AIC forecasts use working flat pools while unknown communication tariffs stay incomplete", () => {
+test("AIC forecasts use approved shared pools while unknown communication tariffs stay incomplete", () => {
   assert.equal(pricingPolicy.aic.staffMultiplierEnabled, false);
+  assert.equal(pricingPolicy.aic.allowancesApproved, true);
+  assert.equal(pricingPolicy.plans.starter.monthlyIncludedMilliAic, 300000);
   assert.equal(pricingPolicy.plans.pro.monthlyIncludedMilliAic, 1500000);
   assert.equal(pricingPolicy.plans.enterprise.monthlyIncludedMilliAic, 4000000);
   assert.equal(projectAic("pro", 200000).annualPaise, 0);
@@ -296,14 +298,14 @@ test("AIC forecasts use working flat pools while unknown communication tariffs s
 test("graduated AIC economics produce honest winners and preserve the lower-commitment tie break", () => {
   for (const [demand, winner] of [
     [0, "starter"],
-    [100000, "pro"],
+    [100000, "starter"],
     [400000, "pro"],
   ] as const) {
     const result = recommendPlan(100, noAddOns, { monthlyMilliAic: demand });
     assert.equal(result.plan, winner);
     assert.equal(result.status, "conditional_usage_forecast");
   }
-  const tie = recommendPlan(100, noAddOns, { monthlyMilliAic: 1000 });
+  const tie = recommendPlan(100, noAddOns, { monthlyMilliAic: 301000 });
   assert.equal(tie.candidates[0].firstYearExpectedPaise, tie.candidates[1].firstYearExpectedPaise);
   assert.equal(tie.plan, "starter");
 });
@@ -497,7 +499,7 @@ test("customer charges come from accepted quotes independently of internal spend
 });
 
 test("Enterprise packaging quotes use a new policy version", () => {
-  assert.equal(pricingPolicy.version, "2026-11-10.3");
+  assert.equal(pricingPolicy.version, "2026-12-08.1");
   assert.throws(
     () => calculateFixedEstimate("enterprise", 1200, noAddOns, "2026-11-10.1"),
     /Unsupported pricing version/

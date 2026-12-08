@@ -1674,7 +1674,9 @@ nav[aria-label="Table of contents"] a:nth-child(n + 13) {
     padding-block: 0.75rem;
   }
   .pricing-mobile-summary a {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
   .pricing-mobile-summary strong {
     font-size: 1.625rem;
@@ -1775,13 +1777,12 @@ nav[aria-label="Table of contents"] a:nth-child(n + 13) {
     white-space: nowrap;
   }
   .pricing-mobile-summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     padding-block: 0.5rem;
   }
   .pricing-mobile-summary span:nth-of-type(2) {
-    grid-column: 1 / -1;
     font-size: 0.8125rem;
   }
   .pricing-usage-inputs {
@@ -2927,4 +2928,36 @@ nav[aria-label="Table of contents"] a:nth-child(n + 13) {
 }
 .pricing-page .pricing-estimate .pricing-original-price {
   color: var(--surface-inverse-muted);
+}
+
+.pricing-included-aegis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-inline-start: 2px solid var(--teal);
+  padding-inline-start: 0.875rem;
+}
+.pricing-included-aegis strong,
+.pricing-included-aegis span {
+  display: block;
+}
+.pricing-included-aegis strong {
+  font-variant-numeric: tabular-nums;
+}
+.pricing-included-aegis span,
+.pricing-included-aegis a {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.pricing-included-aegis span {
+  color: var(--muted-foreground);
+}
+.pricing-included-aegis a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

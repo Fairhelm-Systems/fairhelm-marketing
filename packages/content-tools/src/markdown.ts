@@ -312,7 +312,13 @@ class MarkdownBuilder {
     if (this.table) {
       const t = this.table;
       if (tag === "th" || tag === "td") {
-        if (t.row && t.cell) t.row.push(t.cell.join("").replace(/\s+/g, " ").trim());
+        if (t.row && t.cell) {
+          const value = t.cell.join("").replace(/\s+/g, " ").trim();
+          // Markdown has no colspan. Repeat the shared value under each covered heading.
+          const requested = Number(attrs.colspan ?? 1);
+          const span = Number.isInteger(requested) && requested >= 1 && requested <= 1000 ? requested : 1;
+          for (let column = 0; column < span; column++) t.row.push(value);
+        }
         t.cell = null;
       } else if (tag === "tr") {
         if (t.row?.length) t.rows.push(t.row);

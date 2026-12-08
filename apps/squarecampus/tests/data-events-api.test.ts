@@ -89,7 +89,7 @@ const unconfiguredApi: DataEventsApiPricing = {
 };
 
 test("the public API policy keeps price, limits and release state explicit", () => {
-  assert.equal(pricingPolicy.version, "2026-11-10.3");
+  assert.equal(pricingPolicy.version, "2026-12-08.1");
   assert.deepEqual(publicDataEventsApiPricing.annualDataEventsApiPaise, {
     starter: 250000,
     pro: 500000,
@@ -249,7 +249,7 @@ test("plan-specific API fees participate in graduated AIC total-cost recommendat
   const result = recommendPlan(100, selectedApi, { monthlyMilliAic: 100000 });
   assert.equal(result.plan, "starter");
   assert.equal(result.status, "conditional_usage_forecast");
-  assert.equal(result.candidates[0].firstYearExpectedPaise, 2600000);
+  assert.equal(result.candidates[0].firstYearExpectedPaise, 2000000);
   assert.equal(result.candidates[1].firstYearExpectedPaise, 2750000);
 });
 

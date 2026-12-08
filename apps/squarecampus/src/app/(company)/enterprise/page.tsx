@@ -23,6 +23,8 @@ import { Reveal } from "@fairhelm/ui/components/reveal";
 import { SectionShell } from "@fairhelm/ui/components/section-shell";
 import {
   commercialScope,
+  aicCommercial,
+  monthlyAic,
   corePlatform,
   dataPortability,
   enterpriseBeyondModules,
@@ -34,7 +36,7 @@ import { enterpriseForSmallerInstitutions } from "@/content/pricing";
 import { createPageMetadata } from "@/lib/seo";
 
 const description =
-  "SquareCampus Enterprise includes 4,000 monthly AEGIS AI Credits, white-label Android and iOS setup, optional Entra SSO and larger communication allowances. Every plan shares the same standard features.";
+  `SquareCampus Enterprise includes ${monthlyAic("enterprise")} monthly AEGIS AI Credits, white-label Android and iOS setup, optional Entra SSO and larger communication allowances. Every plan shares the same standard features.`;
 
 export const metadata: Metadata = createPageMetadata({
   title: "SquareCampus Enterprise | Institutional Governance",
@@ -55,7 +57,7 @@ export default function EnterprisePage() {
           <Reveal immediate className="space-y-6">
             <h1 className="type-display">More room for AEGIS.</h1>
             <p className="type-body measure text-[color:var(--muted-foreground)]">
-              Enterprise includes larger monthly pools, branded apps and optional Entra SSO.
+              Every plan includes AEGIS. Enterprise adds a larger monthly pool and institution-specific dashboards scoped during onboarding. {aicCommercial.release}
             </p>
             <CTAGroup>
               <ButtonLink href="/contact/" label="Discuss Enterprise" variant="cta" />
