@@ -14,12 +14,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SyntheticDataNote } from "@/components/site/synthetic-data-note";
 import { heroVocabulary } from "@/content/background";
 import { aicCommercial, corePlatform, deploymentSummary, product } from "@/content/commercial";
-import {
-  CANONICAL_PROMISE,
-  homepagePainIds,
-  operationalPains,
-  RECORD_VS_DECISION,
-} from "@/content/operational-pains";
+import { homepagePainIds, operationalPains } from "@/content/operational-pains";
 import { ctaLabels, siteCtas } from "@/content/site-content";
 import { workflows } from "@/content/workflows";
 import { createAlternates, SEO_CONFIG } from "@/lib/seo";
@@ -263,16 +258,8 @@ export default function Home() {
               );
             })}
           </div>
-          <div className="bh-decision">
-            <blockquote>{RECORD_VS_DECISION}</blockquote>
-            <div>
-              <p>{CANONICAL_PROMISE}</p>
-              <ButtonLink
-                href="/what-is-squarecampus"
-                label="What is SquareCampus?"
-                variant="link"
-              />
-            </div>
+          <div className="mt-6">
+            <ButtonLink href="/what-is-squarecampus" label="What is SquareCampus?" variant="link" />
           </div>
         </SectionShell>
         <SectionShell title="The whole institution, in view.">

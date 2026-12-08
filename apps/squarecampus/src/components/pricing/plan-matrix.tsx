@@ -5,6 +5,7 @@ import {
   aegisComparisonRows,
   aicCommercial,
   corePlatform,
+  monthlyAic,
   planComparisonRows,
 } from "@/content/commercial";
 import { plans } from "@/content/pricing";
@@ -54,79 +55,82 @@ function ComparisonRows({ rows }: { rows: typeof planComparisonRows }) {
 export function PlanMatrix() {
   return (
     <div id="model" className="mt-8">
-      <h3 className="type-card-title mb-4">Actual inclusions, side by side.</h3>
-      {/* The plan cards above already summarise each plan; on a phone the
-          full matrix is one tap away (MobileExpand) instead of a long wall. */}
-
-      <section
-        aria-label="Plan comparison, scroll horizontally on smaller screens"
-        className="surface-panel rounded-[var(--radius-panel-lg)] p-5 sm:overflow-x-auto sm:p-6 lg:p-8"
-      >
-        {/* On phones each dimension restacks as one block listing the three
-              plans (.compare-stack); from sm up it is the full table. */}
-        <table className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]">
-          <caption className="sr-only">
-            SquareCampus plan comparison across operational scope, visibility, accountability,
-            structure, integrations, intelligence, deployment and support. Annual rates and
-            progressive student slabs are public. Optional services and additional usage are
-            separate.
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-[15rem] pb-5 pr-6 align-bottom">
-                <span>Included scope</span>
-              </th>
-              {plans.map((plan) => (
-                <th key={plan.id} scope="col" className="pb-5 pr-6 align-bottom last:pr-0">
-                  <span className="mt-2 block font-display text-xl tracking-[-0.04em] text-[color:var(--foreground)]">
-                    {plan.name}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <ComparisonRows
-            rows={planComparisonRows.filter((row) => !aegisComparisonRows.includes(row))}
-          />
-        </table>
-      </section>
-
-      <section
-        id="aegis-entitlements"
-        aria-labelledby="aegis-entitlement-heading"
-        className="surface-panel mt-8 rounded-[var(--radius-panel-lg)] p-5 sm:overflow-x-auto sm:p-6 lg:p-8"
-      >
-        <h3 id="aegis-entitlement-heading" className="type-card-title">
-          What can my school do with AEGIS?
-        </h3>
-        <p className="type-support my-4 max-w-prose">
-          Every plan includes AEGIS. Staff share the monthly AI Credits shown below. You can buy more credits on any plan. {aicCommercial.release}
-        </p>
-        <table
-          aria-labelledby="aegis-entitlement-heading"
-          className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]"
+      <details className="pricing-compare-sheet" data-md-include>
+        <summary>
+          <span className="type-card-title">Compare plan inclusions</span>
+          <span className="type-support">Operations, deployment and support</span>
+        </summary>
+        <section
+          className="pricing-compare-content"
+          aria-label="Plan comparison, scroll horizontally on smaller screens"
         >
-          <thead>
-            <tr>
-              <th scope="col">What staff can do</th>
-              {plans.map((plan) => (
-                <th scope="col" key={plan.id}>
-                  {plan.name}
+          <table className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]">
+            <caption className="sr-only">
+              SquareCampus plan comparison across operational scope, visibility, accountability,
+              structure, integrations, intelligence, deployment and support. Annual rates and
+              progressive student slabs are public. Optional services and additional usage are
+              separate.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" className="w-[15rem] pb-5 pr-6 align-bottom">
+                  <span>Included scope</span>
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <ComparisonRows rows={aegisComparisonRows} />
-        </table>
-        <div className="mt-5 flex flex-wrap gap-4">
-          <a href="#pricing-studio" className="underline underline-offset-4">
-            Return to calculator
-          </a>
-          <a href="#aic-packs" className="underline underline-offset-4">
-            Explore prepaid AIC
-          </a>
+                {plans.map((plan) => (
+                  <th key={plan.id} scope="col" className="pb-5 pr-6 align-bottom last:pr-0">
+                    <span className="mt-2 block font-display text-xl tracking-[-0.04em] text-[color:var(--foreground)]">
+                      {plan.name}
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <ComparisonRows
+              rows={planComparisonRows.filter((row) => !aegisComparisonRows.includes(row))}
+            />
+          </table>
+        </section>
+      </details>
+      <details className="pricing-compare-sheet" data-md-include>
+        <summary id="aegis-entitlements">
+          <span id="aegis-entitlement-heading" className="type-card-title">
+            Compare AEGIS allowances
+          </span>
+          <span className="type-support">
+            {plans.map((plan) => `${plan.name} ${monthlyAic(plan.id)}`).join(" · ")} AIC per month
+          </span>
+        </summary>
+        <div className="pricing-compare-content">
+          <p className="type-support my-4 max-w-prose">
+            Every plan includes AEGIS. Staff share the monthly AI Credits shown below. You can buy
+            more credits on any plan. {aicCommercial.release}
+          </p>
+          <table
+            aria-labelledby="aegis-entitlement-heading"
+            className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]"
+          >
+            <thead>
+              <tr>
+                <th scope="col">What staff can do</th>
+                {plans.map((plan) => (
+                  <th scope="col" key={plan.id}>
+                    {plan.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <ComparisonRows rows={aegisComparisonRows} />
+          </table>
+          <div className="mt-5 flex flex-wrap gap-4">
+            <a href="#pricing-studio" className="underline underline-offset-4">
+              Return to calculator
+            </a>
+            <a href="#aic-packs" className="underline underline-offset-4">
+              Explore prepaid AIC
+            </a>
+          </div>
         </div>
-      </section>
+      </details>
       <div className="pricing-plan-notes">
         <section aria-labelledby="pricing-plan-scope-heading">
           <h4 id="pricing-plan-scope-heading">Plan scope</h4>

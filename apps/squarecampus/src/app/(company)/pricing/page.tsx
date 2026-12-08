@@ -65,7 +65,6 @@ export default function PricingPage() {
         <PricingStudio />
       </SectionShell>
       <SectionShell
-        mobileDisclosure="Plan inclusions"
         id="enterprise-adds"
         title="Same access. Clear allowances."
       >

@@ -2,8 +2,7 @@
 
 import { Check, ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import { AicMotionArtwork } from "@/components/pricing/aic-motion-artwork";
-import { MotionPoster } from "@/components/site/motion-poster";
-import { motionAssets } from "@/content/motion-assets";
+import { formatInr } from "@/lib/pricing-estimate";
 import { aicScenarioSummaries } from "@/content/aic-walkthrough";
 import dynamic from "next/dynamic";
 import { useEffect, useReducer, useState } from "react";
@@ -508,6 +507,20 @@ function WalkthroughPlayer({ initialScenario }: { initialScenario: AicScenarioId
   );
 }
 
+function ExamplePreview({ scenario }: { scenario: AicScenario }) {
+  const result = calculateScenario(scenario);
+  const label = scenario.id === "fee-reconciliation"
+    ? "Outstanding across campuses"
+    : scenario.id === "attendance-check" ? "Students below threshold" : "Cohorts matching both conditions";
+  return (
+    <span className="aic-example-preview">
+      <span className="aic-example-sample">Sample result</span>
+      <strong>{result.totalPaise === undefined ? result.matchedIds.length : formatInr(result.totalPaise)}</strong>
+      <span>{label}</span>
+    </span>
+  );
+}
+
 export function AicWalkthrough() {
   const [open, setOpen] = useState(false);
   const [enhanced, setEnhanced] = useState(false);
@@ -536,11 +549,7 @@ export function AicWalkthrough() {
               setOpen(true);
             }}
           >
-            <MotionPoster
-              asset={motionAssets[`aic-${scenario.id}`]}
-              alt=""
-              className="aic-example-poster"
-            />
+            <ExamplePreview scenario={scenario} />
             <span className="aic-example-card-copy">
               <span className="aic-example-card-title">{scenario.label}</span>
               <span className="aic-example-card-summary">{aicScenarioSummaries[scenario.id]}</span>

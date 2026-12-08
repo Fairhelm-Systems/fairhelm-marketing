@@ -184,7 +184,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-4 border-t border-[color:var(--line)] pt-6 text-sm text-[color:var(--muted-foreground)] sm:flex-row sm:items-start sm:justify-between">
           <div className="hidden space-y-1 sm:block">
-            <p className="text-xs text-[color:var(--muted-foreground)]">Built with ❤️ in Bharath</p>
+            <p className="text-xs text-[color:var(--muted-foreground)]">Built with ❤️ in Bharat</p>
             <p>For institutions that cannot afford operational drift.</p>
           </div>
           <SourceLink />

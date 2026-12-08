@@ -48,7 +48,7 @@ export default function Hello() {
           </span>
         ))}
         <p className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-white/40">
-          SquareCampus · Built with ❤️ in Bharath
+          SquareCampus · Built with ❤️ in Bharat
         </p>
       </div>
     </main>

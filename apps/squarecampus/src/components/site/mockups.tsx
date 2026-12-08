@@ -1,6 +1,5 @@
 "use client";
 
-import { Network } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
@@ -196,36 +195,25 @@ const overlapScene = "mx-auto max-w-[60rem] md:mb-8 lg:mb-16";
 
 export function PlatformMockupRow() {
   return (
-    <AnimatedScene className={overlapScene}>
-      <LaptopFrame
-        title="Daily operations"
-        screenAsset={motionAssets["platform-operations-screen"]}
-        screenAlt="The SquareCampus daily operations console: fee follow-up drifting past its reminder window with an owner assigned, admissions waiting on document verification, attendance below the policy threshold escalated, and a concession request awaiting trust sign-off."
-        motionRole="primary"
-        priority
-      />
-      <PhoneFrame
-        title="Teacher workspace"
-        screenAsset={motionAssets["phone-attendance-screen"]}
-        screenAlt="A teacher marking the morning register on a phone, with a third absence in the week raised as an exception that routes to a named owner."
-        className={phoneOverlap}
-        motionRole="secondary"
-      />
-      {/* Accent card: overlaps the deck's left end the way the phone overlaps
-          the right, hanging below the base so the screen stays uncovered. */}
-      <div
-        className="surface-panel-strong pointer-events-none absolute -bottom-16 -left-2 hidden max-w-[14rem] rounded-[1.4rem] p-4 lg:block xl:-left-6"
-        data-scene-accent
-      >
-        <div className="flex items-center gap-2 text-sm text-foreground">
-          <Network className="size-4 text-(--brand)" />
-          Shared data model
-        </div>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Every surface reads and writes the same institutional record.
-        </p>
+    <div className="mx-auto max-w-6xl">
+      <div className="grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.28fr)]">
+        <LaptopFrame
+          title="Daily operations"
+          screenAsset={motionAssets["platform-operations-screen"]}
+          screenAlt="The SquareCampus daily operations console: fee follow-up drifting past its reminder window with an owner assigned, admissions waiting on document verification, attendance below the policy threshold escalated, and a concession request awaiting trust sign-off."
+          priority
+        />
+        <PhoneFrame
+          title="Teacher workspace"
+          screenAsset={motionAssets["phone-attendance-screen"]}
+          screenAlt="A teacher marking the morning register on a phone, with a third absence in the week raised as an exception that routes to a named owner."
+          className="mx-auto max-w-[14rem]"
+        />
       </div>
-    </AnimatedScene>
+      <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+        The teacher’s register and the operations desk share one attendance record.
+      </p>
+    </div>
   );
 }
 
