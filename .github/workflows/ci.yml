@@ -147,7 +147,7 @@ jobs:
           app-id: ${{ vars.MARKETING_GH_DISPATCH_APP_ID }}
           private-key: ${{ secrets.MARKETING_GH_DISPATCH_APP_PRIVATE_KEY }}
           owner: Fairhelm-Systems-Pvt-Ltd
-          repositories: square_campus.deployment
+          repositories: square_campus.backend
           permission-actions: write
       - name: Dispatch the protected marketing promotion
         if: vars.MARKETING_PROMOTION_DISPATCH_ENABLED == 'true'
@@ -157,5 +157,5 @@ jobs:
         run: |
           set -eu
           gh workflow run azure-marketing-promotion.yml \
-            --repo Fairhelm-Systems-Pvt-Ltd/square_campus.deployment --ref main \
+            --repo Fairhelm-Systems-Pvt-Ltd/square_campus.backend --ref main \
             -f run_id="$GITHUB_RUN_ID"
