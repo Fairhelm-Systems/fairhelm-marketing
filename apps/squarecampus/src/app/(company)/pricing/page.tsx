@@ -23,6 +23,8 @@ import {
 import { formatInr } from "@/lib/pricing-estimate";
 
 export default function PricingPage() {
+  const starterAic = pricingPolicy.plans.starter.monthlyIncludedMilliAic / 1000;
+  const aicUnitPricePaise = pricingPolicy.aic.volumeBands[0].unitPricePaise;
   const emailExamples = planIds
     .map((plan) => {
       const emails =
@@ -38,10 +40,8 @@ export default function PricingPage() {
       <SectionShell className="pricing-hero">
         <div className="pricing-hero-grid">
           <div>
-            <h1>
-              <span className="pricing-title-phrase">Your school.</span>{" "}
-              <span className="pricing-title-phrase">One annual price.</span>
-            </h1>
+            <h1>The Enterprise School OS</h1>
+            <p>Always-on AI agents, guided setup and rules your school configures.</p>
             <p>Your annual subscription in INR. See the price before the demo.</p>
           </div>
           <div className="pricing-hero-actions">
@@ -49,10 +49,8 @@ export default function PricingPage() {
             <ButtonLink href="/demo/" label="Book a demo" variant="secondary" />
           </div>
           <div className="pricing-promise">
+            <p className="type-support">{corePlatform.promise}</p>
             <InfoPopover id="pricing-feature-access" label={corePlatform.accessLabel}>
-              <p>
-                <strong>{corePlatform.promise}</strong>
-              </p>
               <p>{corePlatform.included}</p>
               <p>{corePlatform.futureFeatures}</p>
               <p>{dataEventsApi.qualification}</p>
@@ -61,10 +59,36 @@ export default function PricingPage() {
           </div>
         </div>
       </SectionShell>
+      <SectionShell id="pilot" className="pricing-evaluation">
+        <article className="pricing-evaluation-card">
+          <FlaskConical aria-hidden className="pricing-evaluation-icon" />
+          <h2 className="type-section-title">{launchPilot.headline}</h2>
+          <p>{launchPilot.summary}</p>
+          <details data-md-include>
+            <summary>Launch pilot scope and terms</summary>
+            <p>{launchPilot.eligibility}</p>
+            {[
+              launchPilot.geography,
+              launchPilot.scope,
+              launchPilot.boundaries,
+              launchPilot.pricing,
+            ].map((fact) => (
+              <p key={fact}>{fact}</p>
+            ))}
+          </details>
+          <ButtonLink
+            href={launchPilot.enquiryHref}
+            label="Start a pilot"
+            variant="cta"
+            className="pricing-evaluation-action"
+          />
+        </article>
+      </SectionShell>
       <SectionShell className="pricing-studio-section">
         <PricingStudio />
       </SectionShell>
       <SectionShell
+        mobileDisclosure="Plan inclusions"
         id="enterprise-adds"
         title="Same access. Clear allowances."
       >
@@ -110,8 +134,8 @@ export default function PricingPage() {
                 <dd>1 credit</dd>
               </div>
               <div>
-                <dt>Three recipient emails</dt>
-                <dd>1 credit</dd>
+                <dt>Email</dt>
+                <dd>1 communication credit per recipient</dd>
               </div>
               <div>
                 <dt>WhatsApp</dt>
@@ -122,9 +146,9 @@ export default function PricingPage() {
               <summary>Recipient counts and shared usage</summary>
               <p>
                 A long or Unicode SMS may use several billable segments per recipient. At 1,000
-                students, the monthly pool can fund recipient emails of {emailExamples} when used
-                entirely for email. SMS and email draw from that same pool. WhatsApp is priced by
-                category and destination and confirmed on your order form.
+                students, monthly email capacity is {emailExamples} when the entire pool is used for
+                email. SMS and email draw from that same pool. WhatsApp is priced by category and
+                destination and confirmed on your order form.
               </p>
               <p>
                 Central SquareCampus email transport uses platform sender configuration. It needs no
@@ -136,26 +160,27 @@ export default function PricingPage() {
           </article>
           <article>
             <h3>AEGIS AI Credits (AIC)</h3>
+            <p>Prepaid AIC costs {formatInr(aicUnitPricePaise)} per AIC on every plan.</p>
             <p>
               Authorised staff share a tenant-wide AI consumption pool. Staff accounts have no
               separate per-staff licence charge. AIC usage varies with the operation.
             </p>
             <dl>
-              {planIds.map(plan => (
+              {planIds.map((plan) => (
                 <div key={plan}>
                   <dt>{pricingPolicy.plans[plan].name} monthly pool</dt>
-                  <dd>{monthlyAic(plan)} AIC/month</dd>
+                  <dd>
+                    {plan === "starter"
+                      ? `${monthlyAic(plan)} AIC/month, worth ${formatInr(starterAic * aicUnitPricePaise)}`
+                      : `${monthlyAic(plan)} AIC/month`}
+                  </dd>
                 </div>
               ))}
               <div>
                 <dt>Minimum prepaid purchase</dt>
                 <dd>
                   {pricingPolicy.aic.minimumPurchaseCredits.toLocaleString("en-IN")} AIC for{" "}
-                  {formatInr(
-                    pricingPolicy.aic.minimumPurchaseCredits *
-                      pricingPolicy.aic.volumeBands[0].unitPricePaise
-                  )}{" "}
-                  + GST
+                  {formatInr(pricingPolicy.aic.minimumPurchaseCredits * aicUnitPricePaise)} + GST
                 </dd>
               </div>
             </dl>
@@ -175,34 +200,10 @@ export default function PricingPage() {
       </SectionShell>
       <SectionShell
         mobileDisclosure="Institutional pilots"
-        id="pilot"
         title="Evaluate with an agreed scope."
         className="pricing-evaluation"
       >
         <div className="pricing-evaluation-grid">
-          <article className="pricing-evaluation-card">
-            <FlaskConical aria-hidden className="pricing-evaluation-icon" />
-            <h3>{launchPilot.name}</h3>
-            <p>{launchPilot.summary}</p>
-            <p>{launchPilot.eligibility}</p>
-            <details data-md-include>
-              <summary>Launch pilot scope and terms</summary>
-              {[
-                launchPilot.geography,
-                launchPilot.scope,
-                launchPilot.boundaries,
-                launchPilot.pricing,
-              ].map((fact) => (
-                <p key={fact}>{fact}</p>
-              ))}
-            </details>
-            <ButtonLink
-              href={launchPilot.enquiryHref}
-              label="Request launch-pilot review"
-              variant="secondary"
-              className="pricing-evaluation-action"
-            />
-          </article>
           <article id="founding" className="pricing-evaluation-card">
             <Rocket aria-hidden className="pricing-evaluation-icon" />
             <h3>{foundingProgramme.name}</h3>

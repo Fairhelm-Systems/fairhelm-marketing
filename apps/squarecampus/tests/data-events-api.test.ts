@@ -12,7 +12,7 @@ import {
   taxPaise,
   type DataEventsApiPricing,
 } from "@fairhelm/squarecampus-content/pricing";
-import { dataEventsApi, planComparisonRows } from "../src/content/commercial";
+import { dataEventsApi } from "../src/content/commercial";
 import PricingPage from "../src/app/(company)/pricing/page";
 import {
   decodeEstimate,
@@ -89,7 +89,7 @@ const unconfiguredApi: DataEventsApiPricing = {
 };
 
 test("the public API policy keeps price, limits and release state explicit", () => {
-  assert.equal(pricingPolicy.version, "2026-12-08.1");
+  assert.equal(pricingPolicy.version, "2026-12-10.1");
   assert.deepEqual(publicDataEventsApiPricing.annualDataEventsApiPaise, {
     starter: 250000,
     pro: 500000,
@@ -245,7 +245,7 @@ test("approved sliding-minute boundaries select the lowest-priced suitable plan"
   }
 });
 
-test("plan-specific API fees participate in graduated AIC total-cost recommendations", () => {
+test("plan-specific API fees participate in AIC total-cost recommendations", () => {
   const result = recommendPlan(100, selectedApi, { monthlyMilliAic: 100000 });
   assert.equal(result.plan, "starter");
   assert.equal(result.status, "conditional_usage_forecast");
@@ -536,16 +536,9 @@ test("public copy preserves exports and first-party independence with equal cata
   assert.equal(pricingPolicy.dataEventsApi.nativeClientsRequireApiAddOn, false);
   assert.match(dataEventsApi.identity, /not a prerequisite/);
   assert.match(dataEventsApi.throughput, /no API overage charge/);
-  for (const label of [
-    "Supported API resources and events",
-    "Authorized data and audit exports",
-    "Native workflows and first-party apps",
-  ]) {
-    const row = planComparisonRows.find((candidate) => candidate.label === label);
-    assert.ok(row);
-    assert.equal(row.starter, row.pro);
-    assert.equal(row.pro, row.enterprise);
-  }
+  assert.match(dataEventsApi.overview, /Plans share supported resources and events/);
+  assert.match(dataEventsApi.exports, /included on every plan/);
+  assert.match(dataEventsApi.nativeWorkflows, /operate independently of the external API add-on/);
   const html = renderToStaticMarkup(createElement(PricingPage));
   assert.match(html, /One School OS\. Open by design\./);
   assert.match(html, /Data &amp; Events API/);

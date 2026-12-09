@@ -21,71 +21,21 @@ import {
 } from "../src/lib/pricing-estimate";
 import { assert, suite, test } from "./harness";
 
-suite("graduated prepaid AIC pricing");
+suite("prepaid AIC pricing");
 
-test("graduated AIC uses the approved six rates and preserves the minimum purchase", () => {
-  assert.equal(aicCatalogueVersion, "2026-11-09.v4");
+test("prepaid AIC costs ₹0.30 at every quantity and preserves the minimum purchase", () => {
+  assert.equal(aicCatalogueVersion, "2026-12-10.v5");
   assert.equal(pricingPolicy.aic.minimumPurchaseCredits, 1000);
-  assert.deepEqual(
-    aicVolumeBands.map((band) => [band.upTo, band.unitPricePaise]),
-    [
-      [5000, 500],
-      [10000, 400],
-      [50000, 300],
-      [100000, 200],
-      [250000, 150],
-      [null, 100],
-    ]
-  );
-  for (const [credits, paise] of [
-    [0, 0],
-    [1000, 500000],
-    [5000, 2500000],
-    [5001, 2500400],
-    [10000, 4500000],
-    [10001, 4500300],
-    [50000, 16500000],
-    [50001, 16500200],
-    [100000, 26500000],
-    [100001, 26500150],
-    [250000, 49000000],
-    [250001, 49000100],
-  ]) {
+  assert.deepEqual(aicVolumeBands, [{ upTo: null, unitPricePaise: 30 }]);
+  for (const credits of [0, 1000, 5000, 5001, 10000, 50000, 250001, 300000]) {
     const result = calculateAicPurchase(credits);
-    assert.equal(result.totalPaise, paise);
+    assert.equal(result.totalPaise, credits * 30);
     assert.equal(result.totalMilliAic, credits * 1000);
-    assert.equal(
-      result.lines.reduce((sum, line) => sum + line.credits, 0),
-      credits
-    );
-    assert.equal(
-      result.lines.reduce((sum, line) => sum + line.totalPaise, 0),
-      paise
-    );
+    assert.equal(result.lines.reduce((sum, line) => sum + line.credits, 0), credits);
+    assert.equal(result.lines.reduce((sum, line) => sum + line.totalPaise, 0), credits * 30);
   }
   assert.equal(pricingPolicy.aic.purchasedBalanceCarriesForward, true);
   assert.equal(pricingPolicy.aic.purchasedExpiryPolicy, null);
-});
-
-test("every additional AIC increases the price by its marginal band rate without price cliffs", () => {
-  let previous = calculateAicPurchase(1000).totalPaise;
-  for (let credits = 1001; credits <= 300000; credits++) {
-    const rate =
-      credits <= 5000
-        ? 500
-        : credits <= 10000
-          ? 400
-          : credits <= 50000
-            ? 300
-            : credits <= 100000
-              ? 200
-              : credits <= 250000
-                ? 150
-                : 100;
-    const current = calculateAicPurchase(credits).totalPaise;
-    assert.equal(current - previous, rate);
-    previous = current;
-  }
 });
 
 test("aggregate grant headroom rejects extreme purchases before rendering and preserves the safe boundary", () => {
@@ -162,15 +112,15 @@ test("monthly included grants expire while paid balances carry and are consumed 
   assert.equal(acrossReset.months[1].availableAtStartMilliAic, 1050000);
 });
 
-test("the 400-AIC forecast compares actual graduated costs and keeps the cost-only winner", () => {
+test("the 400-AIC forecast compares actual prepaid costs and keeps the cost-only winner", () => {
   const result = recommendPlan(1000, noAddOns, { monthlyMilliAic: 400000 });
   assert.deepEqual(
     result.candidates.map((candidate) => candidate.aic?.annualPaise),
-    [600000, 0, 0]
+    [36000, 0, 0]
   );
   assert.deepEqual(
     result.candidates.map((candidate) => candidate.firstYearExpectedPaise),
-    [18100000, 22500000, 35000000]
+    [17536000, 22500000, 35000000]
   );
   assert.equal(result.plan, "starter");
   assert.equal(result.status, "conditional_usage_forecast");
@@ -187,7 +137,7 @@ test("custom prepaid purchases count once, fund demand, and do not repeat at ren
     10000
   );
   assert.equal(fixed.firstYearFixedPaise, 40000000);
-  assert.equal(fixed.purchaseYearWithPrepaidPaise, 44500000);
+  assert.equal(fixed.purchaseYearWithPrepaidPaise, 40300000);
   assert.equal(fixed.renewalFixedPaise, 40000000);
   const forecast = recommendPlan(
     1200,
@@ -199,11 +149,11 @@ test("custom prepaid purchases count once, fund demand, and do not repeat at ren
     10000
   ).candidates[2].aic?.forecast;
   assert.equal(forecast?.additionalPurchasePaise, 0);
-  assert.equal(forecast?.totalPurchasePaise, 4500000);
+  assert.equal(forecast?.totalPurchasePaise, 300000);
   assert.equal(forecast?.closingPurchasedMilliAic, 10000000);
 });
 
-test("GST is charged on the graduated purchase once and Enterprise SSO stays optional at the same price", () => {
+test("GST is charged on the prepaid purchase once and Enterprise SSO stays optional at the same price", () => {
   const state = {
     ...initialStudioState,
     plan: "enterprise" as const,
@@ -215,9 +165,9 @@ test("GST is charged on the graduated purchase once and Enterprise SSO stays opt
     },
   };
   const quote = getStudioEstimate(state).selected?.fixed;
-  assert.equal(quote?.purchaseYearWithPrepaidPaise, 44500000);
-  assert.equal(quote?.firstYearTaxPaise, 8010000);
-  assert.equal(quote?.firstYearIncludingTaxPaise, 52510000);
+  assert.equal(quote?.purchaseYearWithPrepaidPaise, 40300000);
+  assert.equal(quote?.firstYearTaxPaise, 7254000);
+  assert.equal(quote?.firstYearIncludingTaxPaise, 47554000);
   assert.equal(quote?.renewalIncludingTaxPaise, 47200000);
   const withoutSso = getStudioEstimate({ ...state, inputs: { ...state.inputs, sso: false } })
     .selected?.fixed;
@@ -232,7 +182,7 @@ test("GST is charged on the graduated purchase once and Enterprise SSO stays opt
   }
 });
 
-test("custom quantities share safely and legacy pack links migrate to current volume pricing", () => {
+test("custom quantities share safely and legacy pack links migrate to current prepaid pricing", () => {
   const state = {
     ...initialStudioState,
     inputs: { ...initialStudioState.inputs, prepaidAicCredits: "12345" },
@@ -252,7 +202,7 @@ test("custom quantities share safely and legacy pack links migrate to current vo
   assert.equal(restored.state?.inputs.prepaidAicCredits, "20000");
   assert.equal(
     restored.state && getStudioEstimate(restored.state).selected?.fixed.prepaidAic.totalPaise,
-    7500000
+    600000
   );
   old.set("prepaidAicCredits", "1000");
   assert.equal(decodeEstimate(old).state?.inputs.prepaidAicCredits, "0");

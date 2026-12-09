@@ -17,6 +17,7 @@
  */
 
 import { company } from "./company";
+import { formatInr } from "./format-inr";
 import pricingPolicy from "./pricing-policy.json";
 
 const money = (paise: number) => new Intl.NumberFormat("en-IN", {
@@ -39,7 +40,8 @@ export const aicCommercial = {
   release: pricingPolicy.aegis.qualifier,
   trust: "The same permissions, tenant boundaries, source traceability and audit safeguards apply to every SquareCampus plan.",
   exhaustion: "Your included AEGIS credits have been used. Purchase additional AIC or explore a plan with a larger monthly allowance.",
-  purchases: `Choose any whole prepaid quantity from ${pricingPolicy.aic.minimumPurchaseCredits.toLocaleString("en-IN")} AIC for ${money(pricingPolicy.aic.minimumPurchaseCredits * pricingPolicy.aic.volumeBands[0].unitPricePaise)}, plus GST. Each purchase uses graduated rates, from ${money(pricingPolicy.aic.volumeBands[0].unitPricePaise)}/AIC for the first 5,000 to ${money(pricingPolicy.aic.volumeBands[5].unitPricePaise)}/AIC above 2,50,000. Only credits inside a band receive its rate. Every plan uses the same purchase rates.`,
+  purchases: `Choose any whole prepaid quantity from ${pricingPolicy.aic.minimumPurchaseCredits.toLocaleString("en-IN")} AIC at ${formatInr(pricingPolicy.aic.volumeBands[0].unitPricePaise)} per AIC on any plan, plus GST.`,
+  agents: "Always-on agents surface insights without asking. An attendance watcher flags exceptions, a 07:45 principal briefing highlights what needs attention, and admission-offer follow-ups flag offers awaiting a response.",
   wallet: "Included AIC expires at each monthly cycle boundary. Unused purchased AIC carries forward. Included credits are used first. All authorized staff share the institution's balance. Purchased-AIC validity and cancellation terms are on your order form.",
   operations: `One accepted analytical objective receives a scoped, versioned quote before execution. Routine operations use approximately ${pricingPolicy.aic.routineOperationMilliAic.minimum / 1000}–${pricingPolicy.aic.routineOperationMilliAic.maximum / 1000} AIC and supported complex operations use at most ${pricingPolicy.aic.maximumOperationMilliAic / 1000} AIC. Charts, tables, the summary and first render belong to that operation. Exact workflow tariffs are confirmed before execution. Access denial, platform failure and reopening an existing result have no AIC charge.`,
 } as const;
@@ -49,8 +51,8 @@ const futureFeatureInclusion =
 
 /** Packaging policy, not a claim that every planned module has shipped. */
 export const corePlatform = {
-  accessLabel: "Every core feature, every plan",
-  promise: "No module or feature is gated behind a plan.",
+  accessLabel: "No tiers. No module paywalls.",
+  promise: "Every module on every plan. Plans differ only in allowances and services.",
   futureFeatures: futureFeatureInclusion,
   included:
     "Every generally available core SquareCampus module is accessible on every plan. Choose your included capacity, AI allowance and service depth. Entra SSO is optional on every plan and included in the Enterprise price. White-label apps start with Growth and are included in Enterprise. Metered usage and optional services are charged separately.",
@@ -80,7 +82,7 @@ export const dataEventsApi = {
     `Optional annual add-on, available on every plan. ${apiPricingSummary} RPM counts requests in a rolling ${apiWindows.starter.windowSeconds}-second window. Plans share supported resources and events. Exports and first-party apps are independent. Throttling incurs no API overage. SSO is optional.`,
   optionalServicesNotice,
   qualification:
-    `${optionalServicesNotice} Data & Events API starts at ${money(apiAnnualPrices.starter)}/year on every plan. Optional Entra SSO is included in Enterprise and chargeable on Starter and Growth. White-label apps start with Growth.`,
+    `${optionalServicesNotice} Data & Events API is a paid add-on on every plan, from ${money(apiAnnualPrices.starter)}/year on Starter. Optional Entra SSO is included in Enterprise and chargeable on Starter and Growth. White-label apps start with Growth.`,
   summary:
     "Export your records without an additional export fee. Connect external systems through the Data & Events API, with an annual institutional fee based on your plan and the same supported resources and events across Starter, Growth and Enterprise.",
   catalogue:
@@ -103,13 +105,16 @@ export const securityBaseline =
 export const dataPortability =
   "The institution owns its institutional data in every plan. Authorized self-service exports of supported datasets and retained audit records are included independently of the external API add-on. Export scope, available formats, access arrangements and assistance are confirmed for the deployment; retention and deletion follow the agreement, the DPA and applicable obligations. Export formats and timing are established before commitment.";
 
+const pilotDays = 90;
+
 export const launchPilot = {
   name: "Selected Institutional Launch Pilot",
-  days: 90,
+  days: pilotDays,
+  headline: "Pilot: everything, including AEGIS. Use it, then decide.",
   href: "/pricing/#pilot",
   enquiryHref: "/contact/",
   summary:
-    "Eligible, approved launch institutions may join a 90-day complimentary pilot. The platform subscription, standard onboarding and reasonable operational support are included for the agreed pilot scope.",
+    `Eligible institutions can try every module, including AEGIS, in a ${pilotDays}-day complimentary pilot with guided setup and standard operational support.`,
   eligibility:
     "Participation requires institutional approval and an agreed scope; submitting an enquiry does not activate a pilot. This is a selected launch programme, not an unrestricted global free trial.",
   geography:
@@ -117,7 +122,7 @@ export const launchPilot = {
   boundaries:
     "Messaging, AI, storage, integrations and external-service consumption have defined boundaries agreed before activation. Custom development, bespoke integrations and unrestricted engineering support are not included. Any separately chargeable work or consumption must be agreed in writing.",
   pricing:
-    "Subscription pricing is communicated before pilot activation, with a commercial review before the 90-day pilot expires. At completion, the institution chooses to subscribe or discontinue.",
+    `Subscription pricing is communicated before pilot activation, with a commercial review before the ${pilotDays}-day pilot expires. At completion, the institution chooses to subscribe or discontinue.`,
   scope:
     "Modules, workflows, deployment coverage, institutional counterparts and documented success criteria are agreed before activation.",
   separation:
@@ -644,88 +649,19 @@ type MatrixRow = {
   enterprise: string;
 };
 
-function sharedRow(label: string, value: string): MatrixRow {
-  return { label, starter: value, pro: value, enterprise: value };
-}
-
-function eligibilityRow(label: string, eligible: readonly string[], included: string): MatrixRow {
-  const value = (plan: PlanId) => eligible.includes(plan) ? included : "Not offered";
-  return { label, starter: value("starter"), pro: value("pro"), enterprise: value("enterprise") };
-}
-
-export const aegisComparisonRows: readonly MatrixRow[] = [
-  {
-    label: "Included AEGIS AI Credits each month",
-    starter: `${monthlyAic("starter")} AIC`,
-    pro: `${monthlyAic("pro")} AIC`,
-    enterprise: `${monthlyAic("enterprise")} AIC`,
-  },
-  ...pricingPolicy.aegis.standardCapabilities.map((label) =>
-    eligibilityRow(label, pricingPolicy.featureAccess.eligiblePlans, "Included")
-  ),
-  ...pricingPolicy.aegis.meteredCapabilities.map((label) => ({ label, ...pricingPolicy.aegis.includedCapacity })),
-  ...pricingPolicy.aegis.futureCapabilities.map((label) => sharedRow(label, "Planned for the future")),
-  eligibilityRow("Buy more AI Credits", pricingPolicy.aic.eligiblePlans, "Available"),
-  eligibilityRow("Custom AEGIS dashboards", pricingPolicy.includedServices.customAegisDashboardPlans, commercialScope.customAegisDashboards),
-];
+const planValues = (label: string, value: (plan: PlanId) => string): MatrixRow => ({
+  label,
+  starter: value("starter"),
+  pro: value("pro"),
+  enterprise: value("enterprise"),
+});
 
 export const planComparisonRows: readonly MatrixRow[] = [
-  {
-    label: "Authorized data and audit exports",
-    starter: "Included, independently of the external API add-on",
-    pro: "Included, independently of the external API add-on",
-    enterprise: "Included, independently of the external API add-on",
-  },
-  {
-    label: "Data & Events API",
-    starter: `${money(apiAnnualPrices.starter)}/year, optional`,
-    pro: `${money(apiAnnualPrices.pro)}/year, optional`,
-    enterprise: `${money(apiAnnualPrices.enterprise)}/year, optional`,
-  },
-  {
-    label: "Supported API resources and events",
-    starter: "Same supported catalogue, subject to authorization and release",
-    pro: "Same supported catalogue, subject to authorization and release",
-    enterprise: "Same supported catalogue, subject to authorization and release",
-  },
-  {
-    label: "External API sliding-window throughput",
-    starter: `${apiWindows.starter.requests.toLocaleString("en-IN")} requests per rolling ${apiWindows.starter.windowSeconds}-second window`,
-    pro: `${apiWindows.pro.requests.toLocaleString("en-IN")} requests per rolling ${apiWindows.pro.windowSeconds}-second window`,
-    enterprise: `${apiWindows.enterprise.requests.toLocaleString("en-IN")} requests per rolling ${apiWindows.enterprise.windowSeconds}-second window`,
-  },
-  {
-    label: "Native workflows and first-party apps",
-    starter: "Standard and white-label apps require no external API add-on",
-    pro: "Standard and white-label apps require no external API add-on",
-    enterprise: "Standard and white-label apps require no external API add-on",
-  },
-  sharedRow("Operational scope", "Every generally available module and feature"),
-  sharedRow("Institutional structure", "Multi-campus operations and institutional governance"),
-  sharedRow("Analytics and workflows", "Same generally available analytics, reports and workflow capabilities"),
-  {
-    label: "Sign-in and identity",
-    starter: `Optional Entra SSO ${money(pricingPolicy.addOns.entraSsoAnnualPaise.starter)}/year. Bring your own Microsoft licences.`,
-    pro: `Optional Entra SSO ${money(pricingPolicy.addOns.entraSsoAnnualPaise.pro)}/year. Bring your own Microsoft licences.`,
-    enterprise: "Optional Entra SSO included in the licence. Enterprise costs the same with or without activation. Bring your own Microsoft licences.",
-  },
-  {
-    label: "White-label Android and iOS apps",
-    starter: "Available from Growth",
-    pro: `${money(pricingPolicy.addOns.whiteLabelAndroidAndIosOncePaise)} once, combined`,
-    enterprise: "Included in the licence",
-  },
-  sharedRow("Mobile apps", "Standard apps for staff, parents and students; no additional app licence fee"),
-  sharedRow("Staff accounts", "No separate per-staff licence charge; role permissions apply"),
-  sharedRow("Baseline security", securityBaseline),
-  sharedRow("Institution-owned data and supported exports", "Documented for every deployment"),
-  {
-    label: "SMS, WhatsApp and email allowances",
-    starter: `${pricingPolicy.communication.monthlyCreditsPerStudent.starter} shared credits per enrolled student each month`,
-    pro: `${pricingPolicy.communication.monthlyCreditsPerStudent.pro} shared credits per enrolled student each month`,
-    enterprise: `${pricingPolicy.communication.monthlyCreditsPerStudent.enterprise} shared credits per enrolled student each month`,
-  },
-  ...aegisComparisonRows,
+  planValues("Included AEGIS AI Credits each month", (plan) => `${monthlyAic(plan)} AIC`),
+  planValues("Prepaid AI Credits", () => `${formatInr(pricingPolicy.aic.volumeBands[0].unitPricePaise)} per AIC`),
+  planValues("Communication credits", (plan) =>
+    `${pricingPolicy.communication.monthlyCreditsPerStudent[plan]} shared credits per enrolled student each month`
+  ),
   { label: "Best-effort data migration", starter: "Separately scoped and quoted", pro: "Included against usable source exports", enterprise: "Included against usable source exports" },
   {
     label: "Tally-ready accounting export setup",
@@ -733,8 +669,24 @@ export const planComparisonRows: readonly MatrixRow[] = [
     pro: "Included. Ledger and voucher mapping plus a sample import at onboarding",
     enterprise: "Included. Ledger and voucher mapping plus a sample import at onboarding",
   },
-  sharedRow("Indian fee operations", "Term plans, instalments, concessions, partial payments and GST-aware receipts for taxable components"),
-  sharedRow("Razorpay fee payments", "Use your own Razorpay account. Setup included. Direct bank settlement and gateway charges under your agreement"),
-  sharedRow("Implementation and support", "Standard implementation and support included; custom SLA separately quoted"),
-  sharedRow("Standard deployment", "Managed cloud on Microsoft Azure in India"),
+  {
+    label: "White-label Android and iOS apps",
+    starter: "Not included",
+    pro: `${money(pricingPolicy.addOns.whiteLabelAndroidAndIosOncePaise)} once, combined`,
+    enterprise: "Included in the licence",
+  },
+  planValues("Microsoft Entra SSO", (plan) =>
+    pricingPolicy.addOns.entraSsoAnnualPaise[plan]
+      ? `Optional, ${money(pricingPolicy.addOns.entraSsoAnnualPaise[plan])}/year`
+      : "Included in the licence. Optional activation"
+  ),
+  planValues("Custom AEGIS dashboards", (plan) =>
+    (pricingPolicy.includedServices.customAegisDashboardPlans as readonly PlanId[]).includes(plan)
+      ? commercialScope.customAegisDashboards
+      : "Not included"
+  ),
+  planValues("Data & Events API", (plan) => `${money(apiAnnualPrices[plan])}/year, optional`),
+  planValues("External API sliding-window throughput", (plan) =>
+    `${apiWindows[plan].requests.toLocaleString("en-IN")} requests per rolling ${apiWindows[plan].windowSeconds}-second window`
+  ),
 ];

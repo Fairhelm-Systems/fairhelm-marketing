@@ -84,9 +84,10 @@ const fixture: ReadonlyArray<{ question: string; expect: string[] }> = [
     question: "What does the selected complimentary pilot include?",
     expect: [
       "90-day complimentary pilot",
-      "standard onboarding",
-      "reasonable operational support",
-      "subscribe or discontinue",
+      "guided setup",
+      "standard operational support",
+      "commercial review before the 90-day pilot expires",
+      "chooses to subscribe or discontinue",
     ],
   },
   {

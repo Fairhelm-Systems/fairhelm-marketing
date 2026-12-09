@@ -99,7 +99,7 @@ test("6,720 pricing combinations match an independent paise oracle", () => {
   const taxes = [null, 0, 1800] as const;
   const aicPurchases = [
     { credits: 0, paise: BigInt(0) },
-    { credits: 5001, paise: BigInt(2500400) },
+    { credits: 5001, paise: BigInt(150030) },
   ];
   const round = (amount: bigint, divisor: bigint) => (amount + divisor / BigInt(2)) / divisor;
   let cases = 0;

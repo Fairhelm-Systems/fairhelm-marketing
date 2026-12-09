@@ -41,7 +41,7 @@ export function EnterpriseValue() {
   const rows = [
     {
       label: "Extra AEGIS AI Credits",
-      detail: `${extraAic.toLocaleString("en-IN")} AIC across 12 monthly grants, valued as one prepaid purchase at published bands`,
+      detail: `${extraAic.toLocaleString("en-IN")} AIC across 12 monthly grants, valued at the prepaid rate`,
       paise: aicPaise,
     },
     {

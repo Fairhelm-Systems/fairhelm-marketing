@@ -44,29 +44,28 @@ test("plan summaries use labelled allowances and keep full inclusions in the mat
 });
 
 test("comparison preserves equal core, security, ownership and consumption disclosure", () => {
-  for (const label of [
-    "Operational scope",
-    "Baseline security",
-    "Institution-owned data and supported exports",
-  ]) {
-    const row = planComparisonRows.find((item) => item.label === label);
-    assert.ok(row, label);
-    assert.equal(row.starter, row.pro, label);
-    assert.equal(row.pro, row.enterprise, label);
-  }
   const allowances = planComparisonRows.find(
-    (row) => row.label === "SMS, WhatsApp and email allowances"
+    (row) => row.label === "Communication credits"
   );
   assert.ok(allowances);
   assert.match(allowances.starter, /^3 shared credits/);
   assert.match(allowances.pro, /^6 shared credits/);
   assert.match(allowances.enterprise, /^9 shared credits/);
-  const campuses = planComparisonRows.find((row) => row.label === "Institutional structure");
-  assert.ok(campuses);
-  for (const plan of plans) assert.match(campuses[plan.id], /Multi-campus operations/);
   const html = renderToStaticMarkup(createElement(PlanMatrix));
   assert.doesNotMatch(html, /hidden md:block|Single campus|Single or growing campus/);
   assert.match(html, /<caption/);
+  const moduleGroup = html.match(/<tbody aria-labelledby="pricing-modules">(.*?)<\/tbody>/)?.[1];
+  assert.ok(moduleGroup);
+  const rows = [...moduleGroup.matchAll(/<th scope="row"[^>]*>([^<]+)<\/th>(.*?)<\/tr>/g)];
+  for (const label of ["Admission management", "Attendance management", "Fee management",
+    "Exams and results", "Parent communication", "Multi-campus management", "AEGIS"]) {
+    assert.ok(rows.some((row) => row[1] === label), label);
+  }
+  for (const [, label, cells] of rows) {
+    assert.equal([...cells.matchAll(/<td /g)].length, 3, label);
+    assert.equal([...cells.matchAll(/✓/g)].length, 3, label);
+  }
+  assert.match(html, /Allowances &amp; services/);
   assert.match(html, /scope="col"/);
   assert.match(html, /scope="row"/);
   assert.match(html, /aria-label="Plan comparison, scroll horizontally on smaller screens"/);
@@ -96,15 +95,15 @@ test("launch and founding programmes retain separate costs, durations and outcom
   assert.equal(commercialProgrammes.length, 3);
   assert.equal(launchPilot.days, 90);
   assert.match(launchPilot.summary, /90-day complimentary pilot/);
-  assert.match(launchPilot.summary, /standard onboarding and reasonable operational support/);
+  assert.match(launchPilot.summary, /guided setup and standard operational support/);
   assert.match(launchPilot.eligibility, /approval and an agreed scope/);
   for (const term of ["Messaging", "AI", "storage", "integrations", "external-service"]) {
     assert.ok(launchPilot.boundaries.includes(term), term);
   }
   assert.match(launchPilot.scope, /documented success criteria/);
   assert.match(launchPilot.pricing, /before pilot activation/);
-  assert.match(launchPilot.pricing, /review before.*expires/);
-  assert.match(launchPilot.pricing, /subscribe or discontinue/);
+  assert.match(launchPilot.pricing, /commercial review before the 90-day pilot expires/);
+  assert.match(launchPilot.pricing, /chooses to subscribe or discontinue/);
   assert.match(launchPilot.geography, /Kotdwara and surrounding areas/);
   assert.match(launchPilot.separation, /does not confer founding status/);
   assert.equal(foundingProgramme.pilot.window, "through 31 March 2027");
@@ -151,7 +150,7 @@ test("Enterprise value distinguishes first-time branding from recurring allowanc
   const html = renderToStaticMarkup(createElement(EnterpriseValue));
   assert.match(html, /First-year included value at list rates/);
   assert.match(html, /Recurring included value at list rates/);
-  for (const amount of ["₹1,37,000", "₹1,43,300", "₹1,18,300"])
+  for (const amount of ["₹1,37,000", "₹47,300", "₹22,300"])
     assert.ok(html.includes(amount), amount);
   assert.match(html, /optional Data.*Events API/);
   assert.match(html, /4,000/);

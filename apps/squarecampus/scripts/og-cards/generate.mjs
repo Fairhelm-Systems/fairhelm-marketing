@@ -303,9 +303,9 @@ export const CARDS = {
   },
   pricing: {
     label: "PRICING",
-    headline: "Your school. Your scale. Your price.",
+    headline: "The Enterprise School OS",
     subhead:
-      "Public annual INR rates and progressive student slabs. Every generally available feature is accessible on every plan. Calculate your subscription online.",
+      "Every module on every plan. Compare allowances and services, and calculate annual pricing in INR.",
     path: "pricing",
   },
   "what-is-squarecampus": {

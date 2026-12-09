@@ -1,56 +1,18 @@
-import { RetentionPointer } from "@/components/pricing/retention-pointer";
+import { pricingPolicy } from "@fairhelm/squarecampus-content/pricing";
 import { ComparisonRow } from "@fairhelm/ui/components/marketing";
-
-import {
-  aegisComparisonRows,
-  aicCommercial,
-  corePlatform,
-  monthlyAic,
-  planComparisonRows,
-} from "@/content/commercial";
+import { RetentionPointer } from "@/components/pricing/retention-pointer";
+import { aicCommercial, corePlatform, planComparisonRows } from "@/content/commercial";
 import { plans } from "@/content/pricing";
+import { workflows } from "@/content/workflows";
 
-/**
- * At-a-glance comparison for procurement readers.
- *
- * A real <table> with row headers and column headers, so the relationship
- * between a dimension and a plan survives screen-reader navigation. It is
- * available at every width, alongside the stacked plan bands.
- */
-
-function ComparisonRows({ rows }: { rows: typeof planComparisonRows }) {
-  return (
-    <tbody>
-      {rows.map((row) =>
-        row.starter === row.pro && row.pro === row.enterprise ? (
-          <tr key={row.label} className="border-t border-(--line)">
-            <th scope="row" className="py-4 pr-6 align-top text-sm font-medium">
-              {row.label}
-            </th>
-            <td
-              colSpan={3}
-              data-label="Every plan"
-              className="py-4 align-top text-sm leading-6 text-muted-foreground"
-            >
-              <span className="hidden sm:inline">Every plan: </span>
-              {row.starter}
-            </td>
-          </tr>
-        ) : (
-          <ComparisonRow
-            key={row.label}
-            label={row.label}
-            values={plans.map((plan) => ({
-              key: plan.id,
-              content: row[plan.id],
-              label: plan.name,
-            }))}
-          />
-        )
-      )}
-    </tbody>
-  );
-}
+const modules = [
+  ...workflows.map(({ linkLabel }) => linkLabel),
+  "Governance and approvals",
+  "Analytics and reporting",
+  "Authorised data and audit exports",
+  "Standard mobile apps",
+  "AEGIS",
+];
 
 export function PlanMatrix() {
   return (
@@ -58,18 +20,15 @@ export function PlanMatrix() {
       <details className="pricing-compare-sheet" data-md-include>
         <summary>
           <span className="type-card-title">Compare plan inclusions</span>
-          <span className="type-support">Operations, deployment and support</span>
+          <span className="type-support">Modules, allowances and services</span>
         </summary>
         <section
           className="pricing-compare-content"
           aria-label="Plan comparison, scroll horizontally on smaller screens"
         >
-          <table className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]">
+          <table className="compare-stack w-full border-collapse sm:table-fixed text-left sm:min-w-[46rem]">
             <caption className="sr-only">
-              SquareCampus plan comparison across operational scope, visibility, accountability,
-              structure, integrations, intelligence, deployment and support. Annual rates and
-              progressive student slabs are public. Optional services and additional usage are
-              separate.
+              SquareCampus modules, allowances and services by plan.
             </caption>
             <thead>
               <tr>
@@ -85,60 +44,75 @@ export function PlanMatrix() {
                 ))}
               </tr>
             </thead>
-            <ComparisonRows
-              rows={planComparisonRows.filter((row) => !aegisComparisonRows.includes(row))}
-            />
+            <tbody aria-labelledby="pricing-modules">
+              <tr>
+                <th id="pricing-modules" scope="rowgroup" colSpan={4} className="py-3 text-lg">
+                  Modules
+                </th>
+              </tr>
+              {modules.map((label) => (
+                <ComparisonRow
+                  key={label}
+                  label={label}
+                  values={plans.map((plan) => ({
+                    key: plan.id,
+                    label: plan.name,
+                    content: (
+                      <>
+                        <span aria-hidden="true">✓</span>
+                        <span className="sr-only">Included</span>
+                      </>
+                    ),
+                  }))}
+                />
+              ))}
+            </tbody>
+            <tbody aria-labelledby="pricing-allowances">
+              <tr>
+                <th id="pricing-allowances" scope="rowgroup" colSpan={4} className="py-3 text-lg">
+                  Allowances &amp; services
+                </th>
+              </tr>
+              {planComparisonRows.map((row) => (
+                <ComparisonRow
+                  key={row.label}
+                  label={row.label}
+                  values={plans.map((plan) => ({
+                    key: plan.id,
+                    label: plan.name,
+                    content: row[plan.id],
+                  }))}
+                />
+              ))}
+            </tbody>
           </table>
         </section>
       </details>
-      <details className="pricing-compare-sheet" data-md-include>
-        <summary id="aegis-entitlements">
-          <span id="aegis-entitlement-heading" className="type-card-title">
-            Compare AEGIS allowances
-          </span>
-          <span className="type-support">
-            {plans.map((plan) => `${plan.name} ${monthlyAic(plan.id)}`).join(" · ")} AIC per month
-          </span>
-        </summary>
-        <div className="pricing-compare-content">
-          <p className="type-support my-4 max-w-prose">
-            Every plan includes AEGIS. Staff share the monthly AI Credits shown below. You can buy
-            more credits on any plan. {aicCommercial.release}
+      <div id="aegis-entitlements" className="pricing-plan-notes">
+        <section aria-labelledby="aegis-entitlement-heading">
+          <h4 id="aegis-entitlement-heading">AEGIS · {aicCommercial.release}</h4>
+          <p className="type-support">{aicCommercial.agents}</p>
+          <p className="type-support">
+            {aicCommercial.trust} Staff share a monthly AI Credit pool and can buy more credits on
+            any plan.
           </p>
-          <table
-            aria-labelledby="aegis-entitlement-heading"
-            className="compare-stack w-full border-collapse text-left sm:min-w-[46rem]"
-          >
-            <thead>
-              <tr>
-                <th scope="col">What staff can do</th>
-                {plans.map((plan) => (
-                  <th scope="col" key={plan.id}>
-                    {plan.name}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <ComparisonRows rows={aegisComparisonRows} />
-          </table>
-          <div className="mt-5 flex flex-wrap gap-4">
-            <a href="#pricing-studio" className="underline underline-offset-4">
-              Return to calculator
-            </a>
-            <a href="#aic-packs" className="underline underline-offset-4">
-              Explore prepaid AIC
-            </a>
-          </div>
-        </div>
-      </details>
-      <div className="pricing-plan-notes">
+          <details data-md-include>
+            <summary>What staff can do with AEGIS</summary>
+            <ul className="type-support list-disc pl-5">
+              {[
+                ...pricingPolicy.aegis.standardCapabilities,
+                ...pricingPolicy.aegis.meteredCapabilities,
+              ].map((capability) => (
+                <li key={capability}>{capability}</li>
+              ))}
+            </ul>
+          </details>
+        </section>
         <section aria-labelledby="pricing-plan-scope-heading">
           <h4 id="pricing-plan-scope-heading">Plan scope</h4>
           <p className="type-support">{corePlatform.multiCampus}</p>
           <p className="type-support">{corePlatform.availability}</p>
-        </section>
-        <section aria-labelledby="pricing-plan-retention-heading">
-          <h4 id="pricing-plan-retention-heading">Shared usage and retention</h4>
+          <h4 className="mt-4">Shared usage and retention</h4>
           <p className="type-support">
             AIC allowances are tenant-wide monthly pools shared by all authorised staff.
           </p>

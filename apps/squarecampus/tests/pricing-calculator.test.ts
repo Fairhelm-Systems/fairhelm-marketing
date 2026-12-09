@@ -41,14 +41,21 @@ test("the public policy response and frontend use identical canonical values", a
 
 test("pricing HTML serves real rates, equal feature access and a single accessible control tree", () => {
   const html = renderToStaticMarkup(createElement(PricingPage));
-  assert.match(html, /Your school\./);
-  assert.match(html, /No module or feature is gated behind a plan/);
+  assert.match(html, /The Enterprise School OS/);
+  assert.match(html, /Every module on every plan\. Plans differ only in allowances and services\./);
+  assert.match(html, /No tiers\. No module paywalls\./);
+  assert.match(html, /Pilot: everything, including AEGIS\. Use it, then decide\./);
+  assert.match(html, /90-day complimentary pilot/);
+  assert.match(html, /commercial review before the 90-day pilot expires/);
+  assert.match(html.replaceAll("<!-- -->", ""), /300 AIC\/month, worth ₹90/);
+  assert.match(html, /1 communication credit per recipient/);
+  assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\bERPs?\b|upon (general )?release/);
   assert.doesNotMatch(html, /Automatically recommend a plan/);
   for (const amount of ["₹2,05,000", "₹2,63,000", "₹4,00,000"]) assert.ok(html.includes(amount));
   assert.doesNotMatch(html, /The published student rates/);
   assert.equal(html.split('id="live-estimate"').length - 1, 1);
   assert.equal(html.split('id="pricing-students"').length - 1, 1);
-  assert.match(html, /staff, parents and students/);
+  assert.match(html, /Standard mobile apps/);
   assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\bPro\b/);
   assert.doesNotMatch(html, /<form\b/);
   assert.match(html, /pricing-policy\.json/);
@@ -223,11 +230,11 @@ const month = (recipientEmails: number) => ({
   whatsappRecipientMessages: {},
 });
 
-test("communication recipient emails use exact subcredits and share the student grant", () => {
-  assert.equal(communicationDemandSubcredits(month(1)), 1);
-  assert.equal(communicationDemandSubcredits(month(3)), 3);
-  assert.equal(projectCommunication(1000, [month(9000)]).totalPaise, 0);
-  assert.equal(projectCommunication(1000, [month(9001)]).totalPaise, 25);
+test("each email recipient uses one full communication credit from the student grant", () => {
+  assert.equal(communicationDemandSubcredits(month(1)), 3);
+  assert.equal(communicationDemandSubcredits(month(3)), 9);
+  assert.equal(projectCommunication(1000, [month(3000)]).totalPaise, 0);
+  assert.equal(projectCommunication(1000, [month(3001)]).totalPaise, 25);
 });
 
 test("mixed communication uses approved category weights and recipient SMS segments", () => {
@@ -241,7 +248,7 @@ test("mixed communication uses approved category weights and recipient SMS segme
       },
       { test_category: 3 }
     ),
-    1500
+    3300
   );
   assert.equal(communicationDemandSubcredits({ ...month(0), smsRecipientSegments: 200 }), 600);
   assert.equal(
@@ -256,14 +263,15 @@ test("mixed communication uses approved category weights and recipient SMS segme
 });
 
 test("monthly grants expire while leftover purchased subcredits survive subsequent months", () => {
-  const quote = projectCommunication(100, [month(901), month(901), month(901)]);
+  const usage = { ...month(300), whatsappRecipientMessages: { test_category: 1 } };
+  const quote = projectCommunication(100, [usage, usage, usage], { test_category: 1 });
   assert.equal(quote.totalPaise, 25);
   assert.deepEqual(
     quote.months.map((row) => row?.closingPurchasedSubcredits),
     [2, 1, 0]
   );
-  assert.equal(projectCommunication(100, [month(0), month(903)]).totalPaise, 25);
-  assert.equal(projectCommunication(100, [month(902)], {}, 2).totalPaise, 0);
+  assert.equal(projectCommunication(100, [month(0), month(301)]).totalPaise, 25);
+  assert.equal(projectCommunication(100, [usage], { test_category: 1 }, 2).totalPaise, 0);
 });
 
 test("no entered workload gets the lowest subscription without a best-fit claim", () => {
@@ -295,17 +303,18 @@ test("AIC forecasts use approved shared pools while unknown communication tariff
   );
 });
 
-test("graduated AIC economics produce honest winners and preserve the lower-commitment tie break", () => {
+test("AIC and communication usage can change the cheapest plan and preserve the tie break", () => {
+  const communication = month(612);
   for (const [demand, winner] of [
     [0, "starter"],
-    [100000, "starter"],
-    [400000, "pro"],
+    [400000, "starter"],
+    [1500000, "pro"],
   ] as const) {
-    const result = recommendPlan(100, noAddOns, { monthlyMilliAic: demand });
+    const result = recommendPlan(102, noAddOns, { monthlyMilliAic: demand, communication });
     assert.equal(result.plan, winner);
     assert.equal(result.status, "conditional_usage_forecast");
   }
-  const tie = recommendPlan(100, noAddOns, { monthlyMilliAic: 301000 });
+  const tie = recommendPlan(102, noAddOns, { monthlyMilliAic: 1461666, communication });
   assert.equal(tie.candidates[0].firstYearExpectedPaise, tie.candidates[1].firstYearExpectedPaise);
   assert.equal(tie.plan, "starter");
 });
@@ -499,7 +508,7 @@ test("customer charges come from accepted quotes independently of internal spend
 });
 
 test("Enterprise packaging quotes use a new policy version", () => {
-  assert.equal(pricingPolicy.version, "2026-12-08.1");
+  assert.equal(pricingPolicy.version, "2026-12-10.1");
   assert.throws(
     () => calculateFixedEstimate("enterprise", 1200, noAddOns, "2026-11-10.1"),
     /Unsupported pricing version/

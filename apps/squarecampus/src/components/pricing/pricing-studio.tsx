@@ -205,9 +205,9 @@ export function PricingStudio() {
               <div className="pricing-included-aegis">
                 <div aria-live="polite" aria-atomic="true">
                   <strong>{formatAic(pricingPolicy.plans[selectedPlan].monthlyIncludedMilliAic)} AIC / month</strong>{" "}
-                  <span>Shared by authorised staff on {planName} upon release and activation.</span>
+                  <span>{pricingPolicy.aegis.qualifier} · Shared by authorised staff on {planName}.</span>
                 </div>
-                <a href="#aegis-entitlements">Compare AEGIS access</a>
+                <a href="#aegis-entitlements">Explore AEGIS access</a>
               </div>
             </FieldSet>
             <FieldSet>
@@ -373,7 +373,7 @@ export function PricingStudio() {
                 id="pricing-emails"
                 label="Recipient emails each month"
                 value={state.inputs.recipientEmails}
-                hint="Count recipients. Sending one email to 300 recipients counts as 300 recipient emails."
+                hint="1 communication credit per recipient. Sending one email to 300 recipients uses 300 credits."
                 error={estimate.errors.recipientEmails}
                 onChange={(recipientEmails) => setInputs({ recipientEmails })}
               />

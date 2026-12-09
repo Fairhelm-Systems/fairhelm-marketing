@@ -1,5 +1,5 @@
 import {
-  aegisComparisonRows,
+  aicCommercial,
   enterpriseBeyondModules,
   corePlatform,
   fit,
@@ -56,11 +56,7 @@ test("stable plan identifiers expose Growth and equal generally available featur
   );
   assert.match(planHierarchy[2].summary, /governance/i);
   assert.equal(planHierarchy[1].name, "Growth");
-  assert.match(corePlatform.promise, /No module or feature is gated/);
-  const core = planComparisonRows.find((row) => row.label === "Operational scope");
-  assert.ok(core);
-  assert.equal(core.starter, core.pro);
-  assert.equal(core.pro, core.enterprise);
+  assert.equal(corePlatform.promise, "Every module on every plan. Plans differ only in allowances and services.");
   assert.ok(enterpriseBeyondModules.length >= 5);
   assert.match(corePlatform.differentiation, /same generally available/);
 });
@@ -168,7 +164,7 @@ test("the GST FAQ names the invoicing entity and its GSTIN", () => {
 });
 
 test("future standard features share every plan's licence without feature-based repricing", () => {
-  assert.equal(pricingPolicy.version, "2026-12-08.1");
+  assert.equal(pricingPolicy.version, "2026-12-10.1");
   assert.deepEqual(pricingPolicy.featureAccess.eligiblePlans, ["starter", "pro", "enterprise"]);
   assert.equal(pricingPolicy.featureAccess.futureFeaturesIncluded, true);
   assert.equal(pricingPolicy.featureAccess.featureAdditionSurchargePaise, 0);
@@ -211,16 +207,15 @@ test("custom AEGIS dashboards are an included Enterprise service", () => {
   assert.doesNotMatch(planHierarchy[2].summary, /optional custom|scoped and quoted/);
 });
 
-test("AEGIS eligibility applies across plans while tenant release and future scope remain explicit", () => {
+test("AEGIS retains governed access across plans and advertises pilot agent coverage", () => {
   assert.equal(pricingPolicy.aegis.operatingMode, "read_only");
   assert.equal(pricingPolicy.aegis.releaseStatus, "pending_general_release_and_institution_activation");
-  assert.equal(aegisComparisonRows.length, 14);
+  assert.equal(aicCommercial.release, "Live in your pilot");
+  assert.match(aicCommercial.agents, /attendance watcher.*07:45 principal briefing.*admission-offer follow-ups/);
+  assert.deepEqual(pricingPolicy.aegis.futureCapabilities, []);
   for (const plan of planHierarchy) {
     assert.equal(pricingPolicy.plans[plan.id].allowanceStatus, "approved");
     assert.ok(pricingPolicy.aic.eligiblePlans.includes(plan.id));
-    for (const label of pricingPolicy.aegis.standardCapabilities) {
-      assert.equal(aegisComparisonRows.find(row => row.label === label)?.[plan.id], "Included");
-    }
-    assert.equal(aegisComparisonRows.find(row => row.label === "Get insights without asking a question")?.[plan.id], "Planned for the future");
+    assert.ok(pricingPolicy.featureAccess.eligiblePlans.includes(plan.id));
   }
 });

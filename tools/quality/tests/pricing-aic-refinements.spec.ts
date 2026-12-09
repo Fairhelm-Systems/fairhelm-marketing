@@ -40,11 +40,9 @@ test("default Starter exposes all service choices and current pricing navigation
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   });
   await page.screenshot({ path: info.outputPath("default-starter-full.png"), fullPage: true });
-  const clip = await page.locator(".pricing-workbench").evaluate((element) => {
-    const { x, y, width, height } = element.getBoundingClientRect();
-    return { x: x + scrollX, y: y + scrollY, width, height };
+  await page.locator(".pricing-workbench").screenshot({
+    path: info.outputPath("default-starter-workbench.png"),
   });
-  await page.screenshot({ path: info.outputPath("default-starter-workbench.png"), clip });
   for (const card of await cards.all()) await expect(card).toBeVisible();
   const navigation = page.locator("header");
   if ((page.viewportSize()?.width ?? 0) < 1024) {
@@ -86,7 +84,7 @@ test("prepaid checkbox opens a minimum-1000 purchase and clears it safely", asyn
   );
   await input.press("Enter");
   await expect(page.locator("#pricing-prepaid-aic")).toHaveText("1,000");
-  await expect(page.getByTestId("aic-purchase-price")).toContainText("₹5,000");
+  await expect(page.getByTestId("aic-purchase-price")).toContainText("₹300");
   await expect(page.getByRole("button", { name: "Copy estimate link", exact: true })).toBeEnabled();
   await purchase.uncheck();
   await expect(page.locator("#pricing-prepaid-aic")).toHaveCount(0);
@@ -348,15 +346,15 @@ test("Enterprise includes branding and presents conditional first-year and recur
   await expect(page.getByTestId("first-year-total")).toHaveText("₹4,00,000");
   if ((page.viewportSize()?.width ?? 0) < 640)
     await page.getByText("Plan inclusions", { exact: true }).click();
-  await expect(page.getByTestId("enterprise-first-year-value")).toHaveText("₹1,43,300");
-  await expect(page.getByTestId("enterprise-recurring-value")).toHaveText("₹1,18,300");
+  await expect(page.getByTestId("enterprise-first-year-value")).toHaveText("₹47,300");
+  await expect(page.getByTestId("enterprise-recurring-value")).toHaveText("₹22,300");
   const contrast = await page.locator(".enterprise-value").evaluate((element) => ({
     surface: getComputedStyle(element).color,
     label: getComputedStyle(element.querySelector("dt")!).color,
   }));
   expect(contrast.label).toBe(contrast.surface);
-  await page.getByRole("button", { name: "Every core feature, every plan", exact: true }).click();
-  const promise = page.getByRole("dialog", { name: "Every core feature, every plan", exact: true });
+  await page.getByRole("button", { name: "No tiers. No module paywalls.", exact: true }).click();
+  const promise = page.getByRole("dialog", { name: "No tiers. No module paywalls.", exact: true });
   await expect(promise).toContainText("PTM when released");
   await expect(promise).toContainText("no extra feature fee");
   await page.keyboard.press("Escape");
@@ -385,6 +383,7 @@ test("plan summaries separate selection from included SSO and align their facts"
   if ((page.viewportSize()?.width ?? 0) < 640)
     await page.getByText("Plan inclusions", { exact: true }).click();
   const matrix = page.locator("#model");
+  await matrix.getByText("Compare plan inclusions", { exact: true }).click();
   const dashboard = matrix.getByRole("row").filter({ hasText: "Custom AEGIS dashboards" });
   await expect(dashboard).toContainText("included in Enterprise");
   await expect(dashboard).not.toContainText("scoped and quoted");

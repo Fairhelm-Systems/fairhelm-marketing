@@ -9,14 +9,14 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "SquareCampus Pricing | Annual INR Plans & Calculator",
+  title: "SquareCampus Pricing | Enterprise School OS",
   description:
-    "Calculate SquareCampus pricing in INR. Compare annual Starter, Growth and Enterprise subscriptions, progressive student rates, shared features and optional services.",
+    "Calculate annual pricing in INR for SquareCampus, the Enterprise School OS. Every plan includes every module. Compare allowances and optional services.",
   path: "/pricing",
   ogImage: "https://squarecampus.com/og/pricing.png",
-  ogTitle: "Your school. Your scale. Your price. | SquareCampus",
+  ogTitle: "The Enterprise School OS | SquareCampus Pricing",
   ogDescription:
-    "Public annual INR rates, progressive student slabs and a live estimate. Every generally available feature is eligible on every plan. Additional usage and GST are separate.",
+    "Compare annual INR allowances and services for the Enterprise School OS. Every plan includes every module. Additional usage and GST are separate.",
 });
 
 /**
@@ -33,9 +33,9 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     createWebPageSchema({
-      name: "SquareCampus Pricing | Annual INR Plans & Calculator",
+      name: "SquareCampus Pricing | Enterprise School OS",
       description:
-        "Public annual INR pricing for Starter, Growth and Enterprise. A deterministic calculator applies progressive student slabs and separates recurring services, one-time branding, GST and additional usage.",
+        "Public annual INR pricing for the SquareCampus Enterprise School OS. A deterministic calculator applies progressive student slabs and separates recurring services, one-time branding, GST and additional usage.",
       url: `${SEO_CONFIG.baseUrl}/pricing`,
     }),
     createBreadcrumbSchema([

@@ -197,8 +197,8 @@ for (const route of CRITICAL) {
             );
           if (node.description !== product.shortDescription)
             fail(`${route}: product schema description differs from the canonical definition`);
-          if (node.disambiguatingDescription !== product.notAnErp)
-            fail(`${route}: product schema ERP disambiguation differs from the canonical answer`);
+          if (node.disambiguatingDescription !== product.categoryRelationship)
+            fail(`${route}: product schema description differs from the canonical category relationship`);
         }
         if (
           node["@type"] === "WebPage" &&
@@ -277,6 +277,9 @@ for (const route of CRITICAL) {
     }
   }
   if (route === "/pricing") {
+    const pageLabels = [...text.matchAll(/\b(?:content|alt|aria-label)="([^"]*)"/g)].map((match) => match[1]);
+    if (/\bERPs?\b/i.test([visibleText, ...pageLabels, ...blocks.map((block) => block[1])].join(" ")))
+      fail("/pricing: use Enterprise School OS in page copy, accessible labels and structured data");
     if (/<form\b/i.test(html)) fail("/pricing: enquiry forms belong on dedicated enquiry pages");
     if (html.includes("Enterprise control is not reserved for large institutions."))
       fail("/pricing: Enterprise fit section belongs on /enterprise/");

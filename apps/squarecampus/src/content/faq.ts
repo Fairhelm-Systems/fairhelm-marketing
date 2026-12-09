@@ -32,7 +32,7 @@ export const faqCategories: Array<{ id: FaqCategoryId | "all"; name: string }> =
 export const aegisFaqs = [
   {
     question: "Is AEGIS included in Starter?",
-    answer: `Yes. ${aicCommercial.release} Authorised staff share the institution’s monthly AI Credits and can ask questions within their existing permissions.`,
+    answer: `Yes. ${aicCommercial.release}. Authorised staff share the institution’s monthly AI Credits and can ask questions within their existing permissions.`,
   },
   {
     question: "Do I need to upgrade when my included AI Credits are exhausted?",
@@ -52,7 +52,7 @@ export const aegisFaqs = [
   },
   {
     question: "Is AEGIS available immediately after purchasing SquareCampus?",
-    answer: `Purchase establishes plan eligibility. ${aicCommercial.release}`,
+    answer: `Purchase establishes plan eligibility. ${aicCommercial.release}.`,
   },
 ];
 

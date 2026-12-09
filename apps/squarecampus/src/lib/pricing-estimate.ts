@@ -357,7 +357,7 @@ export function estimateEnquiryMessage(state: StudioState) {
     `${selected.fixed.complete ? "Purchase-year fixed subtotal" : "Known purchase-year subtotal"} ${formatInr(selected.fixed.firstYearFixedPaise)}. Comparable renewal subtotal ${formatInr(selected.fixed.renewalFixedPaise)}.`,
     ...(selected.fixed.prepaidAic.credits > 0
       ? [
-          `Selected prepaid AIC ${selected.fixed.prepaidAic.credits.toLocaleString("en-IN")} credits for ${formatInr(selected.fixed.prepaidAic.totalPaise)} once, using graduated volume bands. Purchase-year amount including these credits ${formatInr(selected.fixed.purchaseYearWithPrepaidPaise)}. Renewal does not buy them again.`,
+          `Selected prepaid AIC ${selected.fixed.prepaidAic.credits.toLocaleString("en-IN")} credits for ${formatInr(selected.fixed.prepaidAic.totalPaise)} once, at the published rate per AIC. Purchase-year amount including these credits ${formatInr(selected.fixed.purchaseYearWithPrepaidPaise)}. Renewal does not buy them again.`,
         ]
       : []),
     ...(state.inputs.dataEventsApi && selected.apiCapacity.status !== "fits"

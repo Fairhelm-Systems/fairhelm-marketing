@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-08.1",
+  "version": "2026-12-10.1",
   "currency": "INR",
   "billingPeriod": "annual",
   "deployment": "standard_managed_cloud",
@@ -110,7 +110,7 @@
     },
     "subcreditsPerCredit": 3,
     "smsRecipientSegmentSubcredits": 3,
-    "recipientEmailSubcredits": 1,
+    "recipientEmailSubcredits": 3,
     "purchasedCreditPaise": 25,
     "includedRollover": false,
     "purchasedBalanceCarriesForward": true,
@@ -123,7 +123,7 @@
     "staffMultiplierEnabled": false,
     "includedRollover": false,
     "purchasedExpiryPolicy": null,
-    "catalogueVersion": "2026-11-09.v4",
+    "catalogueVersion": "2026-12-10.v5",
     "eligiblePlans": [
       "starter",
       "pro",
@@ -141,32 +141,12 @@
     },
     "maximumOperationMilliAic": 10000,
     "customerChargeMethod": "accepted_versioned_operation_quote",
-    "purchasePricing": "graduated_per_purchase",
+    "purchasePricing": "flat_per_credit",
     "minimumPurchaseCredits": 1000,
     "volumeBands": [
       {
-        "upTo": 5000,
-        "unitPricePaise": 500
-      },
-      {
-        "upTo": 10000,
-        "unitPricePaise": 400
-      },
-      {
-        "upTo": 50000,
-        "unitPricePaise": 300
-      },
-      {
-        "upTo": 100000,
-        "unitPricePaise": 200
-      },
-      {
-        "upTo": 250000,
-        "unitPricePaise": 150
-      },
-      {
         "upTo": null,
-        "unitPricePaise": 100
+        "unitPricePaise": 30
       }
     ],
     "automaticPaidOverageByDefault": false,
@@ -269,7 +249,7 @@
   },
   "aegis": {
     "releaseStatus": "pending_general_release_and_institution_activation",
-    "qualifier": "Available upon general release and activation within the institution's agreed deployment scope.",
+    "qualifier": "Live in your pilot",
     "operatingMode": "read_only",
     "standardCapabilities": [
       "Ask AEGIS inside SquareCampus",
@@ -290,8 +270,6 @@
       "pro": "Uses the larger Growth allowance",
       "enterprise": "Uses the largest allowance"
     },
-    "futureCapabilities": [
-      "Get insights without asking a question"
-    ]
+    "futureCapabilities": []
   }
 }

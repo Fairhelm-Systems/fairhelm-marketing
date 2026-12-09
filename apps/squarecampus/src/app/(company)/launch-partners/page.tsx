@@ -17,7 +17,7 @@ const questions = [
   ["Are other services or usage included?", "Bespoke integrations, custom development, extensive migration or data cleaning, premium services, chargeable Entra integration, white-label branding, external Data & Events API add-ons, communication overages, AI credits and extraordinary resources are separately scoped. Rates and authorization or spend controls must be agreed before chargeable consumption."],
   ["What happens after the pilot?", "You may accept a written quote for Starter, Growth or Enterprise at ordinary annual pricing, or leave without a compulsory subscription or penalty solely for declining. We will provide a renewal quote at least 30 days before the standard end date. There is no automatic renewal, conversion credit or special discount. An extension requires a separate written agreement."],
   ["What about our data and refunds?", "Institutional data remains subject to the agreement and data protection terms. Export scope and offboarding, retention and deletion are agreed under the order form and applicable policies. Cancellation, remedies and refunds follow the executed agreement and Cancellation and Refund Policy."],
-  ["Is this the complimentary launch pilot?", "No. The selected complimentary 90-day Institutional Launch Pilot is a separate invitation and approval-only arrangement, with its own agreed scope."],
+  ["Is this the complimentary launch pilot?", "No. The selected complimentary Institutional Launch Pilot is a separate invitation and approval-only arrangement, with its own agreed scope."],
 ];
 
 export default function LaunchPartnersPage() {

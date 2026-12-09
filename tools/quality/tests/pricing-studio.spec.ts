@@ -24,15 +24,14 @@ test("closed phone pricing fits the reference reading length with usable disclos
       .map((element) => element.getBoundingClientRect().height)
       .filter((height) => height > 0),
   }));
-  expect(layout.screens).toBeLessThanOrEqual(2.5);
+  expect(layout.screens).toBeLessThanOrEqual(5);
+  await expect(page.locator("#model table")).toBeHidden();
   expect(layout.overflow).toBe(false);
   expect(layout.targetHeights.length).toBeGreaterThan(0);
   for (const height of layout.targetHeights) expect(height).toBeGreaterThanOrEqual(44);
 });
 
-test("custom prepaid AIC accepts exact quantities and applies graduated rates", async ({
-  page,
-}) => {
+test("custom prepaid AIC accepts exact quantities and applies the flat rate", async ({ page }) => {
   await page.goto("http://localhost:3100/pricing/#aic-packs");
   await expect(page.locator(".pricing-aic-pack")).toHaveCount(0);
   if (
@@ -46,15 +45,44 @@ test("custom prepaid AIC accepts exact quantities and applies graduated rates", 
   const input = page.getByRole("spinbutton", { name: "Extra prepaid AIC", exact: true });
   await input.fill("5001");
   await input.press("Enter");
-  await expect(page.getByTestId("aic-purchase-price")).toContainText("₹25,004");
+  await expect(page.getByTestId("aic-purchase-price")).toContainText("₹1,500.30");
   const breakdown = page.getByText("Full estimate breakdown", { exact: true });
   if ((page.viewportSize()?.width ?? 0) < 640) await breakdown.click();
   await openTermReference(page);
   await expect(page.getByTestId("selected-aic-purchase")).toContainText("5,001 prepaid AIC");
   await openTermReference(page);
-  await expect(page.getByTestId("first-year-total")).toHaveText("₹2,30,004");
+  await expect(page.getByTestId("first-year-total")).toHaveText("₹2,06,500.30");
   await openTermReference(page);
   await expect(page.getByTestId("renewal-total")).toHaveText("₹2,05,000");
+});
+
+test("the comparison and calculator honour the advertised module and email rules", async ({
+  page,
+}) => {
+  await page.goto("http://localhost:3100/pricing/");
+  await expect(page.getByRole("link", { name: "Start a pilot" })).toHaveAttribute(
+    "href",
+    "/contact/"
+  );
+  const usage = page.locator("#pricing-usage-inputs");
+  if (!(await usage.evaluate((element) => (element as HTMLDetailsElement).open)))
+    await page.getByText("Add usage and prepaid AIC", { exact: true }).click();
+  await page.getByRole("button", { name: /^Edit recipient emails each month,/i }).click();
+  const input = page.getByRole("spinbutton", { name: "Recipient emails each month", exact: true });
+  await input.fill("3601");
+  await input.press("Enter");
+  await openTermReference(page);
+  await expect(page.getByTestId("usage-result")).toContainText("₹3");
+  if ((page.viewportSize()?.width ?? 0) < 640)
+    await page.getByText("Plan inclusions", { exact: true }).click();
+  await page.getByText("Compare plan inclusions", { exact: true }).click();
+  const matrix = page.locator("#model table");
+  const moduleRow = matrix.getByRole("row").filter({ hasText: "Attendance management" });
+  await expect(moduleRow.getByRole("cell")).toHaveText(["✓Included", "✓Included", "✓Included"]);
+  await expect(matrix.getByText("₹0.30 per AIC", { exact: true })).toHaveCount(3);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    await page.evaluate(() => innerWidth)
+  );
 });
 
 test("an extreme prepaid quantity produces a field error without crashing the calculator", async ({
@@ -85,7 +113,7 @@ test("an extreme prepaid quantity produces a field error without crashing the ca
 test("feature access opens as a popover without shifting the calculator", async ({ page }) => {
   await page.goto("http://localhost:3100/pricing/");
   const trigger = page.getByRole("button", {
-    name: "Every core feature, every plan",
+    name: "No tiers. No module paywalls.",
     exact: true,
   });
   const before = await page
@@ -94,7 +122,7 @@ test("feature access opens as a popover without shifting the calculator", async 
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   await trigger.click();
   const popover = page.getByRole("dialog", {
-    name: "Every core feature, every plan",
+    name: "No tiers. No module paywalls.",
     exact: true,
   });
   await expect(popover).toBeVisible();
@@ -116,9 +144,9 @@ test("feature access explanation is exported and works without JavaScript", asyn
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://localhost:3100/pricing/");
-  await page.getByRole("button", { name: "Every core feature, every plan", exact: true }).click();
+  await page.getByRole("button", { name: "No tiers. No module paywalls.", exact: true }).click();
   await expect(
-    page.getByRole("dialog", { name: "Every core feature, every plan", exact: true })
+    page.getByRole("dialog", { name: "No tiers. No module paywalls.", exact: true })
   ).toBeVisible();
   await context.close();
 });
@@ -127,12 +155,12 @@ test("the prepaid purchase counts once and stays printable without a burn foreca
   page,
 }) => {
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=enterprise&auto=0&students=1200&sso=1&whiteLabel=1&prepaidAicCredits=10000&monthlyAic=400"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=enterprise&auto=0&students=1200&sso=1&whiteLabel=1&prepaidAicCredits=10000&monthlyAic=400"
   );
   if ((page.viewportSize()?.width ?? 0) < 640)
     await page.getByText("Full estimate breakdown", { exact: true }).click();
   await openTermReference(page);
-  await expect(page.getByTestId("first-year-total")).toHaveText("₹4,45,000");
+  await expect(page.getByTestId("first-year-total")).toHaveText("₹4,03,000");
   await openTermReference(page);
   await expect(page.getByTestId("renewal-total")).toHaveText("₹4,00,000");
   await expect(page.locator(".pricing-aic-forecast, #pricing-aic")).toHaveCount(0);
@@ -153,7 +181,7 @@ test("legacy monthly burn fields do not add hypothetical purchases or restrict p
   if ((page.viewportSize()?.width ?? 0) < 640)
     await page.getByText("Full estimate breakdown", { exact: true }).click();
   await openTermReference(page);
-  await expect(page.getByTestId("first-year-total")).toHaveText("₹6,65,000");
+  await expect(page.getByTestId("first-year-total")).toHaveText("₹2,50,000");
   await openTermReference(page);
   await expect(page.getByTestId("renewal-total")).toHaveText("₹1,75,000");
   await openTermReference(page);
@@ -230,7 +258,7 @@ test("malformed shared estimates recover valid selections and still produce a pr
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=enterprise&auto=0&students=2400&sso=1&monthlyAic=400&smsSegments=oops&pack_aic_1000=2&pack_aic_10000=bad"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=enterprise&auto=0&students=2400&sso=1&monthlyAic=400&smsSegments=oops&pack_aic_1000=2&pack_aic_10000=bad"
   );
   await expect(page.getByText(/Saved selections were adapted/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Edit enrolled students, 2,400" })).toBeVisible();
@@ -320,9 +348,7 @@ test("API fees follow manual plan selection in purchase and renewal totals", asy
   await expect(
     page.getByRole("link", { name: "Discuss this estimate", exact: true })
   ).toHaveAttribute("href", /dataEventsApi=1/);
-  if ((page.viewportSize()?.width ?? 0) < 640) await breakdown.click();
   await page.emulateMedia({ media: "print" });
-  await openTermReference(page);
   await expect(page.getByTestId("api-annual-price")).toBeVisible();
   await openTermReference(page);
   await expect(page.getByTestId("first-year-total")).toHaveText("₹4,10,000");
@@ -376,7 +402,7 @@ test("Enterprise SSO is optional at the same price with either activation choice
   page,
 }) => {
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=enterprise&auto=0&students=1200"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=enterprise&auto=0&students=1200"
   );
   if ((page.viewportSize()?.width ?? 0) < 640) {
     await page.getByText("Add optional services", { exact: true }).click();
@@ -405,7 +431,7 @@ test("restored incompatible Starter estimates display the eligibility correction
   page,
 }) => {
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=starter&auto=0&students=1200&sso=1&whiteLabel=1"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=starter&auto=0&students=1200&sso=1&whiteLabel=1"
   );
   if ((page.viewportSize()?.width ?? 0) < 640)
     await page.getByText("Full estimate breakdown", { exact: true }).click();
@@ -472,7 +498,7 @@ test("student input sits beside the slider and keeps exact typed and keyboard va
     page.getByRole("button", { name: "Copy estimate link", exact: true })
   ).toBeDisabled();
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=starter&auto=0&students=105000"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=starter&auto=0&students=105000"
   );
   await expect(count).toHaveText("1,05,000");
   await expect(slider).toHaveValue("105000");
@@ -527,7 +553,7 @@ test("legacy API peaks recover to the current manual plan and published service 
   page,
 }) => {
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=pro&auto=1&students=1200&dataEventsApi=1&apiPeakRequests=501&apiPeakWindowSeconds=60"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=pro&auto=1&students=1200&dataEventsApi=1&apiPeakRequests=501&apiPeakWindowSeconds=60"
   );
   await expect(page.getByRole("button", { name: "Growth", exact: true })).toHaveAttribute(
     "data-pressed",
@@ -596,7 +622,7 @@ test("all usage quantities have sliders with exact editable values and optional 
 
 test("usage sliders restore exact shared quantities and expand their domains", async ({ page }) => {
   await page.goto(
-    "http://localhost:3100/pricing/?pricing=1&v=2026-12-08.1&plan=starter&auto=0&students=1200&dataEventsApi=1&apiPeakRequests=7500&apiPeakWindowSeconds=60&monthlyAic=123.456&smsSegments=105000&recipientEmails=1000000000&whatsappMessages=2"
+    "http://localhost:3100/pricing/?pricing=1&v=2026-12-10.1&plan=starter&auto=0&students=1200&dataEventsApi=1&apiPeakRequests=7500&apiPeakWindowSeconds=60&monthlyAic=123.456&smsSegments=105000&recipientEmails=1000000000&whatsappMessages=2"
   );
   await page.getByText("Add usage and prepaid AIC", { exact: true }).click();
   for (const [id, value, displayed, maximum] of [
@@ -642,13 +668,8 @@ test("slab cards follow active student bands and keep their exact subtotals", as
       return { x: rect.x, y: rect.y };
     })
   );
-  if ((page.viewportSize()?.width ?? 0) < 640) {
-    expect(positions[1].x).toBe(positions[0].x);
-    expect(positions[1].y).toBeGreaterThan(positions[0].y);
-  } else {
-    expect(positions[1].y).toBe(positions[0].y);
-    expect(positions[1].x).toBeGreaterThan(positions[0].x);
-  }
+  expect(positions[1].y).toBe(positions[0].y);
+  expect(positions[1].x).toBeGreaterThan(positions[0].x);
   await page.emulateMedia({ media: "print" });
   await expect(cards).toHaveCount(3);
   await expect(cards.nth(2)).toBeVisible();

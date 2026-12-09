@@ -64,7 +64,7 @@ export const primaryNavigation: readonly (NavGroup | NavLink)[] = [
       { href: "/fee-management-software-for-schools", label: "Fee management" },
       { href: "/school-exam-management-software", label: "Exams & results" },
       { href: "/parent-communication-app-for-schools", label: "Parent communication" },
-      { href: "/school-erp-software", label: "School ERP" },
+      { href: "/school-erp-software", label: "School operations" },
       { href: "/multi-campus-school-management-software", label: "Multi-campus groups" },
       { href: "/school-management-system", label: "School management system" },
     ],
@@ -107,7 +107,7 @@ export const primaryNavigation: readonly (NavGroup | NavLink)[] = [
       {
         href: "/pricing/#aic-packs",
         label: "Prepaid AIC",
-        description: "Choose credits with volume discounts",
+        description: "Choose prepaid AI Credits",
       },
       {
         href: "/pricing/#aic-examples",
@@ -130,7 +130,7 @@ export const primaryNavigation: readonly (NavGroup | NavLink)[] = [
     label: "Resources",
     links: [
       { href: "/why-squarecampus", label: "Why SquareCampus" },
-      { href: "/compare", label: "Compare school ERPs" },
+      { href: "/compare", label: "Compare school software" },
       { href: "/faq", label: "FAQ" },
       { href: blogHref("/"), label: "Blog" },
       { href: "/launch-partners", label: "Founding pilot" },
@@ -169,7 +169,7 @@ export const footerGroups = [
   {
     title: "Solutions",
     links: [
-      { href: "/school-erp-software", label: "School ERP Software" },
+      { href: "/school-erp-software", label: "School operations software" },
       { href: "/fee-management-software-for-schools", label: "Fee Management" },
       { href: "/school-attendance-management-system", label: "Attendance" },
       { href: "/school-admission-management-software", label: "Admissions" },
@@ -195,7 +195,7 @@ export const footerGroups = [
       { href: siteCtas.pricingHref, label: "Pricing" },
       { href: siteCtas.launchPilotHref, label: "Selected Launch Pilot" },
       { href: siteCtas.whyDifferentHref, label: "Why SquareCampus" },
-      { href: "/compare", label: "Compare School ERPs" },
+      { href: "/compare", label: "Compare school software" },
       { href: "/faq", label: "FAQ" },
       { href: blogHref("/"), label: "Blog" },
     ],

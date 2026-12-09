@@ -212,8 +212,8 @@ export const pricingFaqs = [
   },
   {
     category: "plans",
-    question: "What does Enterprise add beyond ordinary ERP modules?",
-    answer: `Nothing is locked behind Enterprise: every plan has the same generally available features, including governance, analytics and multi-campus operations. Enterprise adds a larger included AIC pool (${monthlyAic("enterprise")} against ${monthlyAic("pro")} AIC a month on Growth), more shared communication credits (${creditsPerStudent.enterprise} against ${creditsPerStudent.pro} per student a month), white-label Android and iOS apps and Entra SSO included in the licence, included institution-specific custom AEGIS dashboards, and a higher Data & Events API limit (${apiRpm.enterprise.requests.toLocaleString("en-IN")} against ${apiRpm.pro.requests.toLocaleString("en-IN")} requests per minute). Migration is included in Growth too. Custom services remain separately scoped. ${dataPortability}`,
+    question: "What allowances and services does Enterprise add?",
+    answer: `${corePlatform.promise} Every plan includes governance, analytics and multi-campus operations. Enterprise adds a larger included AIC pool (${monthlyAic("enterprise")} against ${monthlyAic("pro")} AIC a month on Growth), more shared communication credits (${creditsPerStudent.enterprise} against ${creditsPerStudent.pro} per student a month), white-label Android and iOS apps and Entra SSO included in the licence, included institution-specific custom AEGIS dashboards, and a higher Data & Events API limit (${apiRpm.enterprise.requests.toLocaleString("en-IN")} against ${apiRpm.pro.requests.toLocaleString("en-IN")} requests per minute). Migration is included in Growth too. Custom services remain separately scoped. ${dataPortability}`,
   },
   {
     category: "plans",
@@ -222,9 +222,9 @@ export const pricingFaqs = [
   },
   {
     category: "pilots",
-    question: "Can we keep our existing ERP during the pilot?",
+    question: "Can we keep our existing school software during the pilot?",
     answer:
-      "Yes. A pilot covers one campus or one workflow bundle, and your ERP keeps running and stays authoritative. Replacing anything is a later decision, taken on evidence.",
+      "Yes. Your existing school software can keep running as the system of record during the pilot.",
   },
   {
     category: "pilots",
@@ -288,7 +288,7 @@ export const pricingFaqs = [
     category: "services",
     question: "Does purchased AIC repeat at renewal?",
     answer:
-      "Prepaid AIC is a separate purchase in the quantity you choose, priced using graduated volume bands. It enters the purchase-year estimate once. Renewal does not automatically buy credits again.",
+      "Prepaid AIC is a separate purchase in the quantity you choose, priced at the published rate per AIC. It enters the purchase-year estimate once. Renewal does not automatically buy credits again.",
   },
   {
     category: "plans",
@@ -304,7 +304,7 @@ export const pricingFaqs = [
   {
     category: "plans",
     question: "Do all plans include the core platform and multi-campus operations?",
-    answer: `Yes. ${corePlatform.promise} Plans differ only in included allowances and services, and campuses in the same billed institutional subscription count together for enrolment. ${corePlatform.availability}`,
+    answer: `Yes. ${corePlatform.promise} Campuses in the same billed institutional subscription count together for enrolment. ${corePlatform.availability}`,
   },
   {
     category: "security",
