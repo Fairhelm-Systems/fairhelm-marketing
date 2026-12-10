@@ -1,4 +1,3 @@
-import { blogHref } from "@fairhelm/config/urls";
 import {
   BookOpen,
   Building2,
@@ -49,7 +48,7 @@ const navIcons = {
   "/why-squarecampus": ShieldCheck,
   "/compare": GitCompareArrows,
   "/faq": CircleHelp,
-  [blogHref("/")]: BookOpen,
+  ["/blog/"]: BookOpen,
   "/launch-partners": Handshake,
   "/about": Building2,
   "/contact": Mail,

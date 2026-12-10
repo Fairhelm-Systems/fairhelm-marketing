@@ -124,11 +124,7 @@ export default function PlatformPage() {
           <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
             Every school workflow on one shared record.
           </h1>
-          <p className="mx-auto max-w-xl text-lg leading-8 text-muted-foreground">
-            <LeadIn>{"Enterprise School OS"}</LeadIn>
-            Admissions, attendance, fees, exams and parent communication run as connected workflows.
-            What staff do in one reaches the others without re-typing, and every step has an owner.
-          </p>
+          <p className="mx-auto max-w-xl text-lg leading-8 text-muted-foreground">The Enterprise School OS connects admissions, attendance, fees, examinations and parent communication through shared school records. Staff pick up the next step in the workflow with its history and permissions intact. Principals and trust leaders can review exceptions and approvals without assembling a separate report from each campus.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
             <ButtonLink href={siteCtas.rolloutHref} label="See rollout" variant="secondary" />

@@ -1,16 +1,16 @@
 import { getInsights } from "@fairhelm/fairhelm-content/insights";
 import { expect, test } from "bun:test";
 import { blogPosts } from "@fairhelm/squarecampus-content/blog/posts";
-import { BLOGS_ORIGIN } from "@fairhelm/config/urls";
+import { BLOGS_ORIGIN, SQUARECAMPUS_ORIGIN, squarecampusBlogPath } from "@fairhelm/config/urls";
 import sitemap from "../src/app/sitemap";
 import { GET } from "../src/app/feed.xml/route";
 import { generateMetadata, generateStaticParams } from "../src/app/[slug]/page";
 
-test("every published article has one canonical sitemap URL and feed item", async () => {
+test("SquareCampus articles are out of the Journal sitemap and the feed uses their new canonicals", async () => {
   const entries = sitemap();
   const feed = await GET().text();
   expect(new Set(entries.map((entry) => entry.url)).size).toBe(
-    blogPosts.length + getInsights().length + 3
+    getInsights().length + 1
   );
   expect(entries.every((entry) => entry.url.startsWith(`${BLOGS_ORIGIN}/`))).toBe(true);
   expect(
@@ -19,14 +19,13 @@ test("every published article has one canonical sitemap URL and feed item", asyn
       .sort()
   ).toEqual(blogPosts.map((p) => p.slug).sort());
   for (const post of blogPosts) {
-    const url = `${BLOGS_ORIGIN}/${post.slug}/`;
-    expect(entries.some((entry) => entry.url === url)).toBe(true);
+    const url = SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug);
+    expect(entries.some((entry) => entry.url === url)).toBe(false);
     expect(feed).toContain(`<link>${url}</link>`);
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: post.slug }) });
     expect(metadata.alternates?.canonical).toBe(url);
-    expect(metadata.openGraph?.url).toBe(url);
+    expect(metadata.robots).toEqual({ index: false, follow: true });
   }
-  expect(feed).not.toContain("https://squarecampus.com/blog/");
 });
 
 test("Fairhelm practice notes keep their dates, namespaces and discoverability", async () => {

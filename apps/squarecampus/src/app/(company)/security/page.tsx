@@ -69,12 +69,7 @@ export default function SecurityPage() {
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
               Security answers for the people who review school software.
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">
-              <LeadIn>{"Trust and security"}</LeadIn>
-              Access control, audit history, encryption, hosting, backups and how to report an issue
-              — stated plainly, with the evidence behind each one shared in writing during security
-              review.
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">SquareCampus uses role-based access, audit trails and encryption in transit and at rest to protect institutional records. The standard deployment runs on Microsoft Azure in India. Schools and trusts can request documentation for their review, including how access, backups, incident reporting and data handling are managed.</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
               <ButtonLink

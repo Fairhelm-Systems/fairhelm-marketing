@@ -1,3 +1,4 @@
+import { product } from "../src/content/commercial";
 import sitemap from "../src/app/sitemap";
 import { llmsLinks, llmsRoute, renderLlmsTxt } from "../src/content/llms";
 import { hasMarkdownAlternate } from "../src/content/markdown-alternates";
@@ -15,17 +16,20 @@ const sitemapRoutes = new Set(
 test("starts with the H1 and a one-paragraph blockquote summary", () => {
   assert.equal(lines[0], "# SquareCampus");
   assert.equal(lines[1], "");
-  assert.match(lines[2], /^> SquareCampus is an Enterprise School Operating System/);
+  assert.equal(lines[2], `> ${product.shortDescription}`);
+  assert.ok(lines.includes(`- Product: ${product.shortDescription}`));
 });
 
 test("has the agreed sections in order", () => {
   const headings = lines.filter((l) => l.startsWith("## "));
   assert.deepEqual(headings, [
+    "## Facts",
     "## Evaluate SquareCampus",
     "## Institutional requirements",
     "## Intelligence",
     "## Commercial programmes",
     "## Company and trust",
+    "## School workflow, regional and translated guides",
     "## Optional",
   ]);
 });
@@ -101,5 +105,5 @@ test("states the canonical facts an evaluator needs", () => {
 });
 
 test("stays intentionally small", () => {
-  assert.ok(doc.length < 20000, `llms.txt is ${doc.length} chars; keep it navigational`);
+  assert.ok(doc.length < 27000, `llms.txt is ${doc.length} chars; keep it navigational`);
 });

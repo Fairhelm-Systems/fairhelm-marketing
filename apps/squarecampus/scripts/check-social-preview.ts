@@ -149,17 +149,17 @@ for (const userAgent of userAgents) {
         assert.equal(meta.one("og:url"), `${SITE}${route.path}`);
       }
       if (route.path === "/") {
-        assert.ok(meta.head.includes("<title>SquareCampus | Enterprise School OS</title>"));
+        assert.ok(meta.head.includes("<title>SquareCampus | Enterprise School OS for Indian Schools &amp; Trusts</title>"));
         assert.equal(
           meta.one("description"),
           "Enterprise School OS, minus the enterprise pain. SquareCampus connects school operations, governance and accountability for Indian schools and trusts."
         );
-        assert.equal(meta.one("og:title"), "SquareCampus | Enterprise School OS");
+        assert.equal(meta.one("og:title"), "SquareCampus | Enterprise School OS for Indian Schools & Trusts");
         assert.equal(
           meta.one("og:description"),
           "Enterprise School OS, minus the enterprise pain. SquareCampus connects school operations, governance and accountability for Indian schools and trusts."
         );
-        assert.equal(meta.one("twitter:title"), "SquareCampus | Enterprise School OS");
+        assert.equal(meta.one("twitter:title"), "SquareCampus | Enterprise School OS for Indian Schools & Trusts");
         assert.equal(
           meta.one("twitter:description"),
           "Enterprise School OS, minus the enterprise pain. SquareCampus connects school operations, governance and accountability for Indian schools and trusts."

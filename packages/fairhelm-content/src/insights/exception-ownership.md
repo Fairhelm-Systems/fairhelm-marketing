@@ -1,6 +1,6 @@
 ---
 title: "Exception ownership: the dashboard field nobody adds"
-description: "A dashboard that shows what is wrong but not who owns fixing it is a report. Why exceptions need a named owner, an age and a next step, and how to design the surface so ownership survives staff changes."
+description: "A dashboard that shows what is wrong but not who owns fixing it is a report."
 date: "2026-09-04"
 cover: "/insights/exception-ownership.webp"
 category: "Decision systems"

@@ -1,3 +1,4 @@
+import { ComparisonLinks } from "@/components/site/comparison-links";
 import { DatabaseBackup, FlaskConical, Rocket, ShieldCheck } from "lucide-react";
 import { planIds, pricingPolicy } from "@fairhelm/squarecampus-content/pricing";
 import { ButtonLink } from "@fairhelm/ui/components/button-link";
@@ -7,7 +8,7 @@ import { EnterpriseValue } from "@/components/pricing/enterprise-value";
 import { AicWalkthrough } from "@/components/pricing/aic-walkthrough";
 import { PlanMatrix } from "@/components/pricing/plan-matrix";
 import { PricingFaqExplorer } from "@/components/pricing/pricing-faq-explorer";
-import { PricingStudio } from "@/components/pricing/pricing-studio";
+import { PricingStudio } from "@/components/pricing/load-pricing-studio";
 import { ScopedCostGrid } from "@/components/pricing/scoped-cost-grid";
 import {
   corePlatform,
@@ -41,7 +42,7 @@ export default function PricingPage() {
         <div className="pricing-hero-grid">
           <div>
             <h1>The Enterprise School OS</h1>
-            <p>Always-on AI agents, guided setup and rules your school configures.</p>
+            <p>Always-on AI agents, guided setup and rules your school configures. SquareCampus publishes annual INR rates that step down by student volume. Every plan includes every generally available module. Use the calculator to compare allowances, optional services and GST for your enrolment, or start by discussing a pilot.</p>
             <p>Your annual subscription in INR. See the price before the demo.</p>
           </div>
           <div className="pricing-hero-actions">
@@ -260,6 +261,7 @@ export default function PricingPage() {
           <ButtonLink href="/demo/" label="Book a demo" variant="cta" />
         </div>
       </SectionShell>
+      <ComparisonLinks generic />
     </main>
   );
 }

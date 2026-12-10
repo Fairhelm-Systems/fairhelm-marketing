@@ -8,12 +8,11 @@ import { SectionShell } from "@fairhelm/ui/components/section-shell";
 import { comparisons } from "@/content/comparisons";
 import { ctaLabels, siteCtas } from "@/content/site-content";
 import { createAlternates } from "@/lib/seo";
-import { LeadIn } from "@fairhelm/ui/components/marketing";
 
 export const metadata: Metadata = {
   title: "Compare School Management Systems",
   description:
-    "Honest, side-by-side comparisons of SquareCampus with Entab CampusCare, Fedena, Teachmint, and other school ERPs — plus a framework for evaluating any school management system for India.",
+    "Honest comparisons of SquareCampus with Entab CampusCare, Fedena and Teachmint, plus a framework to evaluate any school system in India.",
   alternates: createAlternates("/compare"),
   openGraph: {
     title: "Compare School Management Systems",
@@ -79,12 +78,7 @@ export default function CompareHubPage() {
           <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
             Evaluating school management systems? Start here.
           </h1>
-          <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-            <LeadIn>{"Compare"}</LeadIn>
-            Honest, side-by-side comparisons of SquareCampus with the school ERPs you&rsquo;re
-            likely weighing — including where each alternative is the better fit — plus a framework
-            for evaluating any of them.
-          </p>
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground">Compare SquareCampus with school management software based on the work your staff need to do. The guides use vendor materials and give each option a clear use case. Use the same admission, fee or attendance scenario in every demo, and ask each vendor to confirm scope and cost in writing.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
             <ButtonLink
@@ -147,6 +141,9 @@ export default function CompareHubPage() {
             <ButtonLink href="/why-squarecampus" label="Why SquareCampus" variant="secondary" />
           </div>
         </Reveal>
+      </SectionShell>
+      <SectionShell title="Compare school software by use case">
+        <ButtonLink href="/compare/best-school-management-software-india/" label="Open the buyer’s matrix" />
       </SectionShell>
     </main>
   );

@@ -26,6 +26,7 @@ const knownHosts = new Set([
   "fairhelmsystems.in",
   "www.fairhelmsystems.in",
   "blogs.fairhelmsystems.com",
+  "blog.squarecampus.com",
   "blog.fairhelmsystems.com",
 ]);
 const handler = loadEdgeHandler();

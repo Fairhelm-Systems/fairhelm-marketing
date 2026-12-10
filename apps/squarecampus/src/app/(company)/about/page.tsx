@@ -89,10 +89,7 @@ export default function AboutPage() {
             </h1>
             <p className="max-w-xl text-lg leading-8 text-muted-foreground">
               <LeadIn>{"About SquareCampus"}</LeadIn>
-              SquareCampus is an {product.category}, built by {company.legalNameDisplay} in
-              Bangalore. It connects admissions, academics, fees and communication on one record,
-              with a clear owner for every exception, for standalone schools, school groups and
-              education trusts.
+              {product.shortDescription}
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />

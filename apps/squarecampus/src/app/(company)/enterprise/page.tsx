@@ -36,7 +36,7 @@ import { enterpriseForSmallerInstitutions } from "@/content/pricing";
 import { createPageMetadata } from "@/lib/seo";
 
 const description =
-  `SquareCampus Enterprise includes ${monthlyAic("enterprise")} monthly AEGIS AI Credits, white-label Android and iOS setup, optional Entra SSO and larger communication allowances. Every plan shares the same standard features.`;
+  `SquareCampus Enterprise: ${monthlyAic("enterprise")} monthly AEGIS AI Credits, white-label apps, optional Entra SSO and larger communication allowances.`;
 
 export const metadata: Metadata = createPageMetadata({
   title: "SquareCampus Enterprise | Institutional Governance",
@@ -56,9 +56,7 @@ export default function EnterprisePage() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <Reveal immediate className="space-y-6">
             <h1 className="type-display">More room for AEGIS.</h1>
-            <p className="type-body measure text-[color:var(--muted-foreground)]">
-              Every plan includes AEGIS. Enterprise adds a larger monthly pool and institution-specific dashboards scoped during onboarding. {aicCommercial.release}
-            </p>
+            <p className="type-body measure text-[color:var(--muted-foreground)]">SquareCampus Enterprise includes every generally available module, plus larger monthly AI and communication allowances. It includes institution-specific AEGIS dashboards and white-label app setup, with Microsoft Entra SSO available for eligible institutions. Use the published rates and your student count to compare the annual cost across plans.</p>
             <CTAGroup>
               <ButtonLink href="/contact/" label="Discuss Enterprise" variant="cta" />
               <ButtonLink href="/pricing/#plans" label="Compare the plans" variant="secondary" />

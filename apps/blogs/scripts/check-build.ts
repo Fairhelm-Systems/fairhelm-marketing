@@ -28,37 +28,19 @@ assert.ok(!/href="https?:/.test(header), "Publication navigation uses local coll
 assert.ok(read("robots.txt").includes(`${BLOGS_ORIGIN}/sitemap.xml`));
 assert.ok(read("index.html").includes(`rel="canonical" href="${BLOGS_ORIGIN}/"`));
 assert.ok(read("index.html").includes('type="application/rss+xml"'));
-assert.equal((sitemap.match(/<loc>/g) || []).length, blogPosts.length + getInsights().length + 3);
-for (const path of ["fairhelm", "squarecampus"]) {
-  assert.ok(read(`${path}/index.html`).includes(`rel="canonical" href="${BLOGS_ORIGIN}/${path}/"`));
-  assert.ok(sitemap.includes(`<loc>${BLOGS_ORIGIN}/${path}/</loc>`));
-}
+assert.equal((sitemap.match(/<loc>/g) || []).length, getInsights().length + 1);
+assert.ok(sitemap.includes(`<loc>${BLOGS_ORIGIN}/fairhelm/</loc>`));
+assert.ok(!sitemap.includes(`<loc>${BLOGS_ORIGIN}/squarecampus/</loc>`));
+assert.ok(read("squarecampus/index.html").includes('rel="canonical" href="https://squarecampus.com/blog/"'));
 for (const post of blogPosts) {
-  const url = `${BLOGS_ORIGIN}/${post.slug}/`;
+  const url = `https://squarecampus.com/blog/${post.slug}/`;
   const html = read(`${post.slug}/index.html`);
-  assert.ok(html.includes(`rel="canonical" href="${url}"`), `canonical: ${post.slug}`);
-  assert.ok(html.includes(`property="og:url" content="${url}"`), `Open Graph: ${post.slug}`);
-  assert.ok(!html.includes('content="noindex'), `indexability: ${post.slug}`);
-  assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `one H1: ${post.slug}`);
-  assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+  assert.ok(html.includes(`rel="canonical" href="${url}"`));
+  assert.ok(html.includes('content="noindex'));
+  assert.ok(!sitemap.includes(`<loc>${BLOGS_ORIGIN}/${post.slug}/</loc>`));
   assert.ok(feed.includes(`<link>${url}</link>`));
-  const schemas = [
-    ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-  ].map((match) => JSON.parse(match[1]));
-  const nodes = schemas.flatMap((schema) => schema["@graph"] || [schema]);
-  const article = nodes.find((node) => node["@type"] === "BlogPosting");
-  assert.equal(article?.mainEntityOfPage, url);
-  assert.equal(article?.datePublished, post.date);
-  assert.equal(article?.publisher?.["@id"], "https://squarecampus.com/#org");
-  for (const image of [post.image, ...post.sections.map((section) => section.image)]) {
-    if (image?.src.startsWith("/"))
-      assert.ok(existsSync(resolve(out, image.src.slice(1))), `asset: ${image.src}`);
-  }
-  assert.ok(html.includes('href="https://squarecampus.com/'), `product CTA: ${post.slug}`);
+  assert.ok(read("llms.txt").includes(url));
 }
-console.log(
-  `Blog export verified: ${blogPosts.length} articles, canonicals, JSON-LD, assets, sitemap and RSS.`
-);
 for (const post of getInsights()) {
   const url = `${BLOGS_ORIGIN}${post.path}`;
   const html = read(`${post.path.slice(1)}index.html`);

@@ -13,11 +13,7 @@ export default function FAQPage() {
           <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
             The questions institutions actually ask.
           </h1>
-          <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-            <LeadIn>{"Frequently asked questions"}</LeadIn>
-            Getting started, modules, security, data ownership, pricing, and what support looks like
-            after go-live. If it isn&rsquo;t answered here, the demo covers it.
-          </p>
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground">These answers cover how SquareCampus fits an Indian school or trust, what implementation involves, and how institutions handle access, data ownership and support. Use the questions to prepare an evaluation with your school team. For student-volume rates, usage allowances and optional services, see the pricing calculator.</p>
         </Reveal>
       </SectionShell>
 

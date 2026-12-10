@@ -1,6 +1,7 @@
 import fixtures from "@fairhelm/squarecampus-content/pricing-fixtures.json";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { PricingStudio } from "../src/components/pricing/pricing-studio";
 import PricingPage from "../src/app/(company)/pricing/page";
 import { GET as getPublicPricingPolicy } from "../src/app/pricing-policy.json/route";
 import {
@@ -41,6 +42,7 @@ test("the public policy response and frontend use identical canonical values", a
 
 test("pricing HTML serves real rates, equal feature access and a single accessible control tree", () => {
   const html = renderToStaticMarkup(createElement(PricingPage));
+  const studio = renderToStaticMarkup(createElement(PricingStudio));
   assert.match(html, /The Enterprise School OS/);
   assert.match(html, /Every module on every plan\. Plans differ only in allowances and services\./);
   assert.match(html, /No tiers\. No module paywalls\./);
@@ -51,15 +53,15 @@ test("pricing HTML serves real rates, equal feature access and a single accessib
   assert.match(html, /1 communication credit per recipient/);
   assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\bERPs?\b|upon (general )?release/);
   assert.doesNotMatch(html, /Automatically recommend a plan/);
-  for (const amount of ["₹2,05,000", "₹2,63,000", "₹4,00,000"]) assert.ok(html.includes(amount));
+  for (const amount of ["₹2,05,000", "₹2,63,000", "₹4,00,000"]) assert.ok(studio.includes(amount), amount);
   assert.doesNotMatch(html, /The published student rates/);
-  assert.equal(html.split('id="live-estimate"').length - 1, 1);
-  assert.equal(html.split('id="pricing-students"').length - 1, 1);
+  assert.equal(studio.split('id="live-estimate"').length - 1, 1);
+  assert.equal(studio.split('id="pricing-students"').length - 1, 1);
   assert.match(html, /Standard mobile apps/);
   assert.doesNotMatch(html.replace(/<[^>]*>/g, " "), /\bPro\b/);
   assert.doesNotMatch(html, /<form\b/);
   assert.match(html, /pricing-policy\.json/);
-  assert.match(html, /<noscript>/);
+  assert.match(studio, /<noscript>/);
 });
 
 test("the canonical golden fixtures use the current policy version and exact integer paise", () => {

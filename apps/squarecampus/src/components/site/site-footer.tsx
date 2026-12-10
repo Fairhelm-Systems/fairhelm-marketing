@@ -1,3 +1,4 @@
+import { comparisons } from "@/content/comparisons";
 import { FooterBackground } from "@fairhelm/ui/backgrounds/footer-background";
 import { Mail, MapPin } from "lucide-react";
 import Link from "next/link";
@@ -93,6 +94,17 @@ function CompanyDisclosure() {
   );
 }
 
+const groups = [
+  ...footerGroups,
+  {
+    title: "Compare",
+    links: comparisons.map((comparison) => ({
+      href: `/compare/${comparison.slug}/`,
+      label: comparison.intentLabel,
+    })),
+  },
+];
+
 export function SiteFooter() {
   return (
     <footer className="squarecampus-footer relative overflow-hidden border-t border-[color:var(--line)] px-4 pb-10 pt-16 sm:px-6 lg:px-8 lg:pt-20">
@@ -147,7 +159,7 @@ export function SiteFooter() {
 
           <MobileExpand label="Explore all pages" title="All pages">
             <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-8 lg:gap-x-8">
-              {footerGroups.map((group) => (
+              {groups.map((group) => (
                 <div key={group.title}>
                   <p className="text-xs text-[color:var(--muted-foreground)]">{group.title}</p>
                   <ul className="mt-4 space-y-3">

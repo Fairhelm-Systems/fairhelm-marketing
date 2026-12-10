@@ -93,11 +93,11 @@ export const AEGIS_DEFINITION =
 
 /** The same definition in plain language, for first-time readers (audit SC-015). */
 export const AEGIS_PLAIN_DEFINITION =
-  "AEGIS is the AI assistant inside SquareCampus. School leaders ask questions in plain language and get answers from their own school records, limited to what their role can already see. It suggests follow-ups; it does not change anything.";
+  "School leaders ask AEGIS questions about records they are allowed to see. In your pilot, always-on agents also watch agreed records, notify assigned staff and propose follow-up. A staff member checks the evidence and approves any proposed change.";
 
 /** V1 boundaries. These are constraints, not roadmap promises. */
 export const aegisBoundaries = [
-  "Read-only — AEGIS answers questions, it does not act on the institution's behalf",
+  "Pilot agents watch records, notify assigned staff and propose follow-up for people to review",
   "RBAC-scoped — a person only ever sees what their role already permits",
   "Source-grounded — every answer points back to the records it came from",
   "Auditable — questions and answers are recorded like any other institutional action",
@@ -114,7 +114,7 @@ export const glossary = [
   {
     term: "Enterprise School Operating System (School OS)",
     definition:
-      "The connected backbone an institution runs on. It holds the records a school expects, and it also carries the workflows, ownership, approvals, exceptions and audit history that turn those records into accountable day-to-day operations. The distinction from an ERP is factual: every cycle has stages, an owner and a deadline; every exception is routed to a named desk; every override is recorded with a reason.",
+      "The connected backbone an institution runs on. It holds the records a school expects, and it also carries the workflows, ownership, approvals, exceptions and audit history that turn those records into accountable day-to-day operations. Each cycle has stages, an owner and a deadline; every exception is routed to a named desk; every override is recorded with a reason.",
   },
   {
     term: "Governance",
@@ -160,7 +160,7 @@ export const entityFaqs = [
     answer: product.positioningSupport,
   },
   {
-    question: "Is SquareCampus an ERP?",
+    question: "What does an Enterprise School OS do?",
     answer: `No. ${product.notAnErp} "School OS" describes how it is built: school cycles, ownership, exceptions, governance and leadership visibility share one institutional model.`,
   },
   {
@@ -181,10 +181,10 @@ export const entityFaqs = [
   {
     question: "Is AEGIS a chatbot?",
     answer:
-      "No. AEGIS is the governed intelligence layer inside SquareCampus. It produces permission-scoped, source-grounded and auditable operational answers from institutional context. It is read-only, constrained by the asker's existing role permissions, and does not take autonomous decisions.",
+      "AEGIS answers questions within the asker’s role. Its always-on agents are live in your pilot and can watch records, notify staff and propose follow-up. Authorised staff review the evidence and approve proposed changes.",
   },
   {
-    question: "Can SquareCampus replace our existing school ERP?",
+    question: "Can SquareCampus replace our existing school software?",
     answer:
       "Institutions commonly move to SquareCampus from a school ERP, a set of disconnected tools, or a mix of both. Migration scope, sequencing and how long the existing system runs alongside are agreed during discovery rather than assumed.",
   },

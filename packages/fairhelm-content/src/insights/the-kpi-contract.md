@@ -1,6 +1,7 @@
 ---
 title: "The KPI contract: definition, grain, owner, target, guardrail"
-description: "Most dashboard disputes are not about the chart. They are about an undefined metric. Five fields that turn a KPI into a contract people can act on, and how to write them before anyone opens a charting tool."
+seoTitle: "The KPI contract"
+description: "Most dashboard disputes are not about the chart."
 date: "2026-09-10"
 cover: "/insights/the-kpi-contract.webp"
 category: "Decision systems"

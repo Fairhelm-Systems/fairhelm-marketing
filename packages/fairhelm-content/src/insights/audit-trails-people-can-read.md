@@ -1,6 +1,6 @@
 ---
 title: "Designing audit trails people can actually read"
-description: "Most systems log everything and explain nothing. An audit trail is for a principal, a finance head or an auditor, not for a database. How to design one that answers who, what, when, why and under whose authority, in plain language."
+description: "Most systems log everything and explain nothing."
 date: "2026-08-18"
 cover: "/insights/audit-trails-people-can-read.webp"
 category: "Governance"

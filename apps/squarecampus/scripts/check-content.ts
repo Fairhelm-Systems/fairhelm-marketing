@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import { publishedSearchPages } from "../src/content/published-search-pages";
 /**
  * Structural content check ("doctor").
  *
@@ -63,7 +64,10 @@ for (const file of walkPages(APP_DIR)) {
   routes.set(`/${path}${path ? "/" : ""}`, { redirectStub });
 }
 for (const post of blogPosts) {
-  routes.set(`/blog/${post.slug}/`, { redirectStub: true });
+  routes.set(`/blog/${post.slug}/`, { redirectStub: false });
+}
+for (const page of publishedSearchPages) {
+  routes.set(page.path, { redirectStub: false });
 }
 for (const c of comparisons) {
   routes.set(`/compare/${c.slug}/`, { redirectStub: false });

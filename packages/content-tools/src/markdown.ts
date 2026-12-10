@@ -50,7 +50,6 @@ const SKIP = new Set([
   "source",
   "iframe",
   "canvas",
-  "header",
   "footer",
   "nav",
   "form",

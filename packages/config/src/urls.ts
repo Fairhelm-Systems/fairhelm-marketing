@@ -2,6 +2,10 @@ export const SQUARECAMPUS_ORIGIN = "https://squarecampus.com";
 export const FAIRHELM_ORIGIN = "https://fairhelmsystems.com";
 export const BLOGS_ORIGIN = "https://blogs.squarecampus.com";
 
+export function squarecampusBlogPath(slug = "") {
+  return slug ? `/blog/${slug}/` : "/blog/";
+}
+
 /** Canonicals always use the public host; navigation can target local previews. */
 export function blogUrl(path = "/"): string {
   const clean = path.replace(/^\/blog(?=\/|$)/, "") || "/";

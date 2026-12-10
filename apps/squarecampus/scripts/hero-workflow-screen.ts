@@ -35,9 +35,9 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
+  ROOT,
   "src",
   "components",
   "site",
@@ -219,7 +219,7 @@ function rail() {
   out += `<path d="M${RAIL} 0V${H}" stroke="var(--line)" stroke-width="2"/>`;
   // Brand mark: the real SquareCampus logo, embedded as a 104px WebP data
   // URI (~4.5 KB) so the screen stays a single self-contained string.
-  out += `<image href="data:image/webp;base64,${LOGO_WEBP_B64}" x="${cx - 28}" y="42" width="56" height="56"/>`;
+  out += `<image href="/images/marketing/hero-rail-logo.webp" x="${cx - 28}" y="42" width="56" height="56"/>`;
   items.forEach((name, i) => {
     const cy = 208 + i * 92;
     if (i === active) {
@@ -475,5 +475,6 @@ export function HeroWorkflowScreen({ className }: { className?: string }) {
 }
 `;
 
+writeFileSync(join(ROOT, "public/images/marketing/hero-rail-logo.webp"), Buffer.from(LOGO_WEBP_B64, "base64"));
 writeFileSync(OUT, tsx);
 console.log(`wrote ${OUT} (${svg.length} bytes of SVG)`);

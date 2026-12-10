@@ -48,7 +48,7 @@ export const aegisFaqs = [
   },
   {
     question: "Does AEGIS change institutional records?",
-    answer: "No. AEGIS provides governed, read-only analysis. Authorised people make decisions and carry out operational actions.",
+    answer: "AEGIS agents are live in your pilot. They watch records, notify assigned staff and propose follow-up. People review the evidence and approve proposed changes.",
   },
   {
     question: "Is AEGIS available immediately after purchasing SquareCampus?",

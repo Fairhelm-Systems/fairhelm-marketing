@@ -111,8 +111,8 @@ test("fit guidance names who SquareCampus is not for", () => {
 
 test("the canonical short description is one sentence in the agreed semantic territory", () => {
   assert.equal(product.category, "Enterprise School Operating System");
-  assert.match(product.shortDescription, /^SquareCampus is an Enterprise School Operating System/);
-  for (const term of ["governance", "accountability", "operational visibility", "India"]) {
+  assert.match(product.shortDescription, /^SquareCampus is an Enterprise School OS/);
+  for (const term of ["Indian schools and trusts", "one governed record", "owns each decision across campuses"]) {
     assert.ok(product.shortDescription.includes(term), `missing "${term}"`);
   }
 });

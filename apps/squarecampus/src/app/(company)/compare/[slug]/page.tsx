@@ -111,6 +111,7 @@ export default async function ComparePage({ params }: PageProps) {
             SquareCampus vs {c.competitor}
           </h1>
           <p className="max-w-2xl text-lg leading-8 text-muted-foreground">{c.lede}</p>
+          <p className="type-support">Information as of {c.verifiedAt}. Verify current scope with the vendor.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
             <ButtonLink
@@ -275,6 +276,7 @@ export default async function ComparePage({ params }: PageProps) {
           </h2>
           <p className="label">{"See it on your own numbers"}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/pricing/" label="See pricing" variant="secondary" />
             <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
             <ButtonLink href="/compare" label="See all comparisons" variant="secondary" />
           </div>

@@ -1,4 +1,3 @@
-import { blogHref } from "@fairhelm/config/urls";
 /**
  * Search-intent pages.
  *
@@ -63,16 +62,16 @@ export type IntentPage = {
 export const intentPages: IntentPage[] = [
   {
     slug: "school-erp-software",
-    keyword: "School ERP software",
-    metaTitle: "School ERP Software? Meet the School OS That Isn't One",
+    keyword: "School operations software",
+    metaTitle: "Looking for a school ERP? Meet the Enterprise School OS",
     metaDescription:
-      "Searching for school ERP software? SquareCampus is a School OS, not an ERP: admissions, fees, attendance, exams and communication on one governed record.",
-    h1: "Looking for school ERP software? Meet the School OS that isn't one.",
-    lede: "Most school ERP software is a set of modules sold together. SquareCampus is not an ERP; it is built the other way round: one institutional record, one workflow engine, one audit trail, and the modules a school expects sitting on top of it.",
+      "Looking for a school ERP? Meet the Enterprise School OS. Connect admissions, attendance, fees and exams on one governed record.",
+    h1: "Looking for a school ERP? Meet the Enterprise School OS",
+    lede: product.shortDescription,
     audience: ["Principals", "Trust administrators", "IT coordinators", "Finance officers"],
     definition: {
-      title: "What is school ERP software?",
-      body: "School ERP software is the system a school uses to run its recurring operations: admissions, student records, attendance, fees, examinations, timetables, transport and parent communication. The term comes from enterprise resource planning. In practice the useful question is not which modules exist but whether they share one record, so a change in one place is reflected everywhere else without re-entry.",
+      title: "What should school operations software connect?",
+      body: product.shortDescription,
     },
     workflows: [
       {
@@ -133,11 +132,11 @@ export const intentPages: IntentPage[] = [
     ],
     faqs: [
       {
-        question: "Is SquareCampus a school ERP?",
+        question: "How does SquareCampus organise school operations?",
         answer: `No. ${product.notAnErp}`,
       },
       {
-        question: "Can school ERP software run alongside the tools we already use?",
+        question: "Can SquareCampus run alongside the tools we already use?",
         answer:
           "Yes. A bounded deployment can run next to an existing ERP, LMS, payment portal or identity provider, governing the workflow that crosses them. Consolidation is a later choice, never a precondition.",
       },
@@ -167,10 +166,10 @@ export const intentPages: IntentPage[] = [
       {
         href: "/compare/squarecampus-vs-fedena/",
         label: "SquareCampus vs Fedena",
-        note: "Managed School OS against an open-source ERP",
+        note: "Compare hosting and operational workflows",
       },
       {
-        href: blogHref("/how-to-choose-school-management-system/"),
+        href: "/blog/how-to-choose-school-management-system/",
         label: "How to choose a school management system",
         note: "A vendor-neutral buyer's checklist",
       },
@@ -265,7 +264,7 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/school-fee-reconciliation/"),
+        href: "/blog/school-fee-reconciliation/",
         label: "School fee reconciliation",
         note: "Why the month-end takes so long, and what fixes it",
       },
@@ -360,7 +359,7 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/attendance-early-warning-system/"),
+        href: "/blog/attendance-early-warning-system/",
         label: "Attendance as an early-warning system",
         note: "The patterns worth acting on, and when",
       },
@@ -455,7 +454,7 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/admissions-to-enrolment-gap/"),
+        href: "/blog/admissions-to-enrolment-gap/",
         label: "The admissions-to-enrolment gap",
         note: "Where applications stall, and the fix",
       },
@@ -557,12 +556,12 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/multi-campus-school-governance/"),
+        href: "/blog/multi-campus-school-governance/",
         label: "Centralised control vs campus autonomy",
         note: "The governance model that resolves it",
       },
       {
-        href: blogHref("/trust-board-monthly-reporting/"),
+        href: "/blog/trust-board-monthly-reporting/",
         label: "Trust-board monthly reporting",
         note: "From report packs to a live view",
       },
@@ -656,12 +655,12 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/board-specific-school-software/"),
+        href: "/blog/board-specific-school-software/",
         label: "Board-specific school software",
         note: "What differs between CBSE, ICSE and state boards",
       },
       {
-        href: blogHref("/exam-and-result-operations/"),
+        href: "/blog/exam-and-result-operations/",
         label: "Exam and result operations",
         note: "From schedule to publication without drift",
       },
@@ -761,7 +760,7 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/exam-and-result-operations/"),
+        href: "/blog/exam-and-result-operations/",
         label: "Exam and result operations",
         note: "The failure points in a typical exam cycle",
       },
@@ -856,7 +855,7 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/parent-communication-schools/"),
+        href: "/blog/parent-communication-schools/",
         label: "Parent communication in schools",
         note: "Why broadcasts fail and what replaces them",
       },
@@ -889,7 +888,7 @@ export const intentPages: IntentPage[] = [
     ],
     definition: {
       title: "What should ICSE school management software include?",
-      body: "School management software for ICSE schools should carry the CISCE assessment structure for ICSE and ISC, including internal assessment components, project and practical marks, and grading scales; produce report cards in the school's format; keep attendance registers and student records the way affiliation requires; and treat the board's registration and examination cycles as part of the academic year rather than as separate spreadsheets.",
+      body: "School management software for ICSE schools should carry the assessment structure for ICSE and ISC, including internal assessment components, project and practical marks, and grading scales; produce report cards in the school's format; keep attendance registers and student records the way affiliation requires; and treat the board's registration and examination cycles as part of the academic year rather than as separate spreadsheets.",
     },
     workflows: [
       {
@@ -951,7 +950,7 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       {
-        href: blogHref("/board-specific-school-software/"),
+        href: "/blog/board-specific-school-software/",
         label: "Board-specific school software",
         note: "What differs between CBSE, ICSE and state boards",
       },
@@ -1070,7 +1069,7 @@ export const intentPages: IntentPage[] = [
         note: "The same platform, configured for CISCE",
       },
       {
-        href: blogHref("/board-specific-school-software/"),
+        href: "/blog/board-specific-school-software/",
         label: "Board-specific school software",
         note: "What differs between the boards",
       },

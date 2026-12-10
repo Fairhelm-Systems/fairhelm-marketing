@@ -1,3 +1,4 @@
+import { languageVariants } from "../content/localized-search-pages";
 // SEO configuration and utilities for consistent metadata across the application.
 // Rule of the file: every signal emitted here must be true and verifiable.
 // No rankings, no customer counts, no keyword stuffing.
@@ -6,8 +7,8 @@ import { hasMarkdownAlternate, markdownAlternatePath } from "@/content/markdown-
 
 /**
  * squarecampus.com is the single canonical domain; squarecampus.in 301s to it
- * at the edge, so no hreflang set is emitted (redirecting alternates would be
- * an SEO error). NEXT_PUBLIC_SITE_URL stays overridable for previews.
+ * at the edge. Language variants use the canonical domain.
+ * NEXT_PUBLIC_SITE_URL stays overridable for previews.
  */
 export const PRIMARY_DOMAIN = "https://squarecampus.com";
 
@@ -27,10 +28,18 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || PRIMARY_
 export function createAlternates(path: string) {
   return {
     canonical: canonicalUrl(path),
+    languages: createLanguageAlternates(path),
     ...(hasMarkdownAlternate(path)
       ? { types: { "text/markdown": `${baseUrl}${markdownAlternatePath(path)}` } }
       : {}),
   };
+}
+
+export function createLanguageAlternates(path: string) {
+  const variants = languageVariants(path === "/" || path.endsWith("/") ? path : `${path}/`);
+  return variants && Object.fromEntries(
+    Object.entries(variants).map(([language, route]) => [language, canonicalUrl(route)])
+  );
 }
 
 /**
@@ -62,7 +71,7 @@ export const SEO_CONFIG = {
   siteName: "SquareCampus",
   // Brand pages identify the Enterprise School OS. Search-intent pages answer
   // school management system and ERP queries while retaining that identity.
-  defaultTitle: "SquareCampus | Enterprise School OS",
+  defaultTitle: "SquareCampus | Enterprise School OS for Indian Schools & Trusts",
   defaultDescription:
     "Enterprise School OS, minus the enterprise pain. SquareCampus connects school operations, governance and accountability for Indian schools and trusts.",
   language: "en-IN",
@@ -231,7 +240,7 @@ export const SCHEMA_IDS = {
  * off the same three root entities rather than floating as an unrelated
  * fragment.
  */
-export function createWebPageSchema(config: { name: string; description: string; url: string }) {
+export function createWebPageSchema(config: { name: string; description: string; url: string; language?: string }) {
   const url = canonicalise(config.url);
   return {
     "@context": "https://schema.org",
@@ -240,7 +249,7 @@ export function createWebPageSchema(config: { name: string; description: string;
     name: config.name,
     description: config.description,
     url,
-    inLanguage: SEO_CONFIG.language,
+    inLanguage: config.language ?? SEO_CONFIG.language,
     isPartOf: { "@id": SCHEMA_IDS.website },
     about: { "@id": SCHEMA_IDS.software },
     publisher: { "@id": SCHEMA_IDS.org },

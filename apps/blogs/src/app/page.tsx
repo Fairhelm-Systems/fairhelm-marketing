@@ -1,3 +1,4 @@
+import { SQUARECAMPUS_ORIGIN, squarecampusBlogPath } from "@fairhelm/config/urls";
 import { getInsights } from "@fairhelm/fairhelm-content/insights";
 import { blogPosts } from "@fairhelm/squarecampus-content/blog/posts";
 import { ContentTabs } from "@fairhelm/ui/components/content-tabs";
@@ -20,7 +21,7 @@ export default function BlogPage() {
     image: post.cover ? { src: post.cover, alt: "" } : undefined,
   }));
   const squarecampus: JournalEntry[] = posts.map((post) => ({
-    path: `/${post.slug}/`,
+    path: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug),
     title: post.title,
     summary: post.summary,
     date: post.date,
@@ -73,10 +74,10 @@ export default function BlogPage() {
               })),
               ...posts.map((post) => ({
                 "@type": "BlogPosting",
-                "@id": `${canonicalUrl(`/${post.slug}`)}#article`,
+                "@id": `${SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug)}#article`,
                 headline: post.title,
                 description: post.summary,
-                url: canonicalUrl(`/${post.slug}`),
+                url: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug),
                 datePublished: post.date,
                 ...(post.tag && { articleSection: post.tag }),
                 ...(post.tags?.length && { keywords: post.tags.join(", ") }),

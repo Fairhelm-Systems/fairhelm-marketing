@@ -1,3 +1,4 @@
+import { ComparisonLinks } from "@/components/site/comparison-links";
 import { ButtonLink } from "@fairhelm/ui/components/button-link";
 import { LeadIn } from "@fairhelm/ui/components/marketing";
 import { Reveal } from "@fairhelm/ui/components/reveal";
@@ -100,12 +101,9 @@ export default function WhyDifferentPage() {
       <SectionShell className="pt-12 sm:pt-16">
         <Reveal immediate className="space-y-6">
           <h1 className="max-w-4xl font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
-            Not a rebranded ERP. Not a bundle of point tools.
+            One institutional record with clear ownership.
           </h1>
-          <p className="max-w-3xl text-lg leading-8 text-[color:var(--muted-foreground)]">
-            <LeadIn>{"Why SquareCampus"}</LeadIn>
-            {product.categoryRelationship}
-          </p>
+          <p className="max-w-3xl text-lg leading-8 text-[color:var(--muted-foreground)]">SquareCampus brings the school office, teaching teams and trust leaders onto one institutional record. Each hand-off keeps its owner and audit history, so a principal can follow an exception from the first report to the decision. Use the evaluation checks below to test that workflow in a demo.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
             <ButtonLink href={siteCtas.platformHref} label="View platform" variant="secondary" />
@@ -243,6 +241,7 @@ export default function WhyDifferentPage() {
           </div>
         </Reveal>
       </SectionShell>
+      <ComparisonLinks />
     </main>
   );
 }

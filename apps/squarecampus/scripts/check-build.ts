@@ -26,8 +26,10 @@ import { corePlatform, launchPilot, product } from "../src/content/commercial";
 import { faqs } from "../src/content/faq";
 import { llmsLinks, llmsRoute, renderLlmsTxt } from "../src/content/llms";
 import { renderLlmsFullTxt } from "../src/content/llms-full";
+import { localizedPages, languageVariants } from "../src/content/localized-search-pages";
+import { regionalPages } from "../src/content/regional-pages";
 import { markdownAlternatePath, markdownAlternatePaths } from "../src/content/markdown-alternates";
-import { pricingFaqs } from "../src/content/pricing";
+import { pricingFaqQuestions, pricingFaqs } from "../src/content/pricing";
 import { calculateLicence, planIds, pricingPolicy } from "@fairhelm/squarecampus-content/pricing";
 import {
   RETENTION_PATH,
@@ -141,7 +143,7 @@ if (/Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt: a blanket Disallow: / 
 const faqSources: Record<string, ReadonlyArray<{ question: string; answer: string }>> = {
   "/what-is-squarecampus": entityFaqs,
   "/pricing": pricingFaqs,
-  "/faq": faqs,
+  "/faq": faqs.filter((faq) => !pricingFaqQuestions.has(faq.question)),
   "/security": securityFaqs,
 };
 
@@ -183,11 +185,30 @@ for (const route of CRITICAL) {
   if (blocks.length === 0) fail(`${route}: no JSON-LD`);
   const faqNodes: Array<{ mainEntity: unknown }> = [];
   let productNodes = 0;
+  let pricingOffers = 0;
   let linkedWebPage = false;
   for (const [, json] of blocks) {
     try {
       const parsed = JSON.parse(json);
       for (const node of parsed["@graph"] ?? [parsed]) {
+        if (node.offers) {
+          pricingOffers += 1;
+          const rates = pricingPolicy.studentSlabs.flatMap((slab) => Object.values(slab.ratesPaise));
+          const offers = node.offers;
+          if (
+            route !== "/pricing" || node["@id"] !== `${SITE}/#software` ||
+            offers["@type"] !== "AggregateOffer" || offers.priceCurrency !== "INR" ||
+            Number(offers.lowPrice) * 100 !== Math.min(...rates) ||
+            Number(offers.highPrice) * 100 !== Math.max(...rates) ||
+            offers.offerCount !== Object.keys(pricingPolicy.plans).length ||
+            !Object.entries(pricingPolicy.plans).every(([key, plan]) =>
+              offers.offers?.some((offer: { name: string; price: string }) =>
+                offer.name === plan.name && Number(offer.price) * 100 ===
+                  pricingPolicy.studentSlabs[0].ratesPaise[key as keyof typeof pricingPolicy.plans]
+              )
+            )
+          ) fail(`${route}: offers do not match the published pricing policy`);
+        }
         if (node["@type"] === "FAQPage") faqNodes.push(node);
         if (node["@type"] === "SoftwareApplication" && node["@id"] === `${SITE}/#software`) {
           productNodes += 1;
@@ -211,9 +232,10 @@ for (const route of CRITICAL) {
       fail(`${route}: JSON-LD does not parse (${String(error)})`);
     }
     if (FORBIDDEN_TYPES.test(json)) fail(`${route}: JSON-LD carries a rating/review node`);
-    if (/"@type":\s*"Offer"/.test(json) && /"price"/.test(json))
+    if (route !== "/pricing" && /"@type":\s*"Offer"/.test(json) && /"price"/.test(json))
       fail(`${route}: JSON-LD carries a priced Offer`);
   }
+  if (route === "/pricing" && pricingOffers !== 1) fail("/pricing: expected one offers block");
   if (productNodes !== 1)
     fail(`${route}: expected one canonical SoftwareApplication node, found ${productNodes}`);
   const graph = blocks.map((b) => b[1]).join("\n");
@@ -411,6 +433,43 @@ for (const route of markdownAlternatePaths) {
 }
 
 // --- report -----------------------------------------------------------------
+// Every translated URL must advertise the complete reciprocal cluster in HTML and XML.
+for (const page of localizedPages) {
+  const variants = languageVariants(page.path);
+  if (!variants) {
+    fail(`${page.path}: missing language variants`);
+    continue;
+  }
+  for (const route of new Set(Object.values(variants))) {
+    const html = readFileSync(htmlFile(route.replace(/\/$/, "") || "/"), "utf8");
+    for (const [lang, url] of Object.entries(variants)) {
+      const target = `${SITE}${url}`;
+      if (!locs.has(target) || !html.includes(`hrefLang="${lang}" href="${target}"`) &&
+        !html.includes(`hreflang="${lang}" href="${target}"`)) {
+        fail(`${route}: missing ${lang} alternate ${target}`);
+      }
+    }
+  }
+}
+
+// Exclude shared site chrome and links. Pairwise phrase overlap detects copied city body copy.
+const cityCopy = regionalPages.filter((page) => page.path.split("/").filter(Boolean).length === 3);
+const phrases = (page: (typeof cityCopy)[number]) => {
+  const words = [page.answer, ...page.sections.flat(), ...page.faqs.flat()]
+    .join(" ").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return new Set(words.slice(2).map((word, index) => `${words[index]} ${words[index + 1]} ${word}`));
+};
+for (const [index, page] of cityCopy.entries()) {
+  const own = phrases(page);
+  for (const sibling of cityCopy.slice(index + 1)) {
+    const other = phrases(sibling);
+    const overlap = [...own].filter((phrase) => other.has(phrase)).length;
+    if (overlap / Math.min(own.size, other.size) > 0.60) {
+      fail(`${page.path} and ${sibling.path}: less than 40% distinct body copy`);
+    }
+  }
+}
+
 if (problems.length > 0) {
   for (const p of problems) console.log(`ERROR  ${p}`);
   console.log(`\ncheck-build: ${problems.length} problem${problems.length === 1 ? "" : "s"}.`);

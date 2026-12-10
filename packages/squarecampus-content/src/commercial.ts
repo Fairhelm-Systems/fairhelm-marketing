@@ -139,7 +139,7 @@ export const product = {
    * this sentence verbatim; natural page copy may paraphrase it.
    */
   shortDescription:
-    "SquareCampus is an Enterprise School Operating System (School OS) for schools, educational trusts, multi-campus school groups and higher-education institutions in India, connecting school operations with institutional governance, workflow accountability and operational visibility.",
+    "SquareCampus is an Enterprise School OS for Indian schools and trusts that connects admissions, fees, attendance, exams and communication on one governed record, so staff can follow up on daily work and leaders can see who owns each decision across campuses.",
   audiences: [
     "Standalone schools with governance, identity or audit requirements",
     "Educational trusts and multi-campus school groups",

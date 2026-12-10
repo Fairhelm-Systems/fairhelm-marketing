@@ -1,5 +1,5 @@
+import { publishedSearchPages } from "./published-search-pages";
 import {siteHref} from "@fairhelm/config/urls";
-import { blogUrl } from "@fairhelm/config/urls";
 /**
  * /llms.txt — the site's machine-readable product surface.
  *
@@ -39,7 +39,7 @@ import { company } from "./company";
 import { comparisons } from "./comparisons";
 import { intentPages } from "./intent-pages";
 import { hasMarkdownAlternate, markdownAlternatePath } from "./markdown-alternates";
-import { RETENTION_PATH, retentionPointer } from "./retention";
+import { retentionPointer } from "./retention";
 import { siteSource } from "./site-content";
 import { AEGIS_DEFINITION, aegisBoundaries } from "./what-is-squarecampus";
 
@@ -82,7 +82,7 @@ export const llmsSections: LlmsSection[] = [
         path: "/what-is-squarecampus",
         title: "What is SquareCampus",
         description:
-          "The canonical definition, the four layers (record, workflow, governance, intelligence), what School OS, governance, exception ownership and accountability mean here, and the direct answer to whether it is an ERP",
+          "The canonical definition, the four layers (record, workflow, governance, intelligence), what School OS, governance, exception ownership and accountability mean here, and the product's approach to connected school operations",
       },
       {
         path: "/pricing",
@@ -116,12 +116,12 @@ export const llmsSections: LlmsSection[] = [
       {
         path: "/why-squarecampus",
         title: "Why SquareCampus",
-        description: "The comparison against module-based school ERPs, by operating outcome",
+        description: "How to compare school software by daily workflow and operating outcome",
       },
       {
         path: "/compare",
         title: "Compare",
-        description: `Head-to-head comparisons against named school ERP products (${comparisons.map((c) => c.competitorShort).join(", ")}), each naming the competitor's genuine strengths and who should choose them`,
+        description: `Head-to-head comparisons against named school software products (${comparisons.map((c) => c.competitorShort).join(", ")}), each naming the competitor's genuine strengths and who should choose them`,
       },
       {
         path: "/faq",
@@ -142,7 +142,7 @@ export const llmsSections: LlmsSection[] = [
       ),
       intentLink(
         "school-erp-software",
-        "The school ERP category answered honestly, then reframed as connected workflows on one governed record"
+        "A search guide to connected workflows on one governed school record"
       ),
       {
         path: "/school-management-system",
@@ -263,12 +263,6 @@ export const llmsSections: LlmsSection[] = [
         description: "Processor obligations, sub-processors, security measures, return or deletion",
       },
       {
-        path: RETENTION_PATH,
-        title: "Data retention",
-        description:
-          "Who is responsible for retaining institutional data, what determines retention, how export, deletion and preservation requests are handled, and what is confirmed today versus awaiting confirmation",
-      },
-      {
         path: "/ai-policy",
         title: "AI policy",
         description: "Commitments on how AEGIS uses institutional data",
@@ -307,14 +301,14 @@ export const llmsOptional: LlmsSection = {
         "Complete text of indexable public pages, including Enterprise, generated from the same production HTML",
     },
     {
-      path: blogUrl("/"),
+      path: "/blog/",
       title: "Blog",
       description: "All published guides and articles, with an RSS feed",
     },
     ...FEATURED_POSTS.flatMap((slug) => {
       const post = blogPosts.find((p) => p.slug === slug);
       return post
-        ? [{ path: blogUrl(`/${post.slug}`), title: post.title, description: post.summary }]
+        ? [{ path: `/blog/${post.slug}/`, title: post.title, description: post.summary }]
         : [];
     }),
   ],
@@ -325,7 +319,6 @@ export function llmsOrientation(): string[] {
   return [
     `- Positioning: ${product.positioning} ${product.positioningSupport}`,
     `- Category: ${product.categoryDescriptor}. ${product.categoryRelationship}`,
-    `- Not an ERP: ${product.notAnErp}`,
     `- Intended institutions: ${product.audiences.join("; ")}.`,
     `- Geography: ${product.geography}`,
     `- Deployment: ${deploymentSummary} Running in the institution's own cloud account (BYOC) is not offered today.`,
@@ -342,7 +335,7 @@ export function llmsOrientation(): string[] {
     `- Retention: ${retentionPointer.text}`,
     `- Identity: ${identity.baseline.body} ${identity.sso.body} Generally available identity governance has equal plan eligibility. ${identity.notes[0]}`,
     `- ${foundingProgramme.name}: ${foundingProgramme.positionsStatement}`,
-    `- Deployment: a bounded deployment can run alongside the institution's current ERP, LMS, payment portal and identity provider, which stay authoritative; consolidation is a later choice and never a precondition of starting.`,
+    `- Deployment: a bounded deployment can run alongside the institution's current school software, LMS, payment portal and identity provider, which stay authoritative; consolidation is a later choice and never a precondition of starting.`,
     `- Evidence: ${product.evidenceNote} Product screenshots use synthetic data and are labelled as such.`,
     `- Website source: the code for this site is public at ${siteSource.repoUrl}`,
     `- Operator: ${company.legalNameDisplay} (CIN ${company.cin}, GSTIN ${company.gstin}), ${product.operator.locality}. SquareCampus™ trademark registration pending.`,
@@ -358,6 +351,14 @@ function renderSection(section: LlmsSection): string {
   return lines.join("\n");
 }
 
+const searchGuides: LlmsSection = {
+      heading: "School workflow, regional and translated guides",
+      links: [
+        ...publishedSearchPages.map((page) => ({ path: page.path, title: page.heading, description: page.description })),
+        { path: "/compare/best-school-management-software-india", title: "School software buyer matrix", description: "Published vendor use cases and questions for evaluation" },
+      ],
+    };
+
 /** The complete /llms.txt document. */
 export function renderLlmsTxt(): string {
   const parts = [
@@ -365,9 +366,14 @@ export function renderLlmsTxt(): string {
     "",
     `> ${product.shortDescription}`,
     "",
+    "## Facts",
+    "",
+    `- Product: ${product.shortDescription}`,
     ...llmsOrientation(),
     "",
     ...llmsSections.map(renderSection).flatMap((s) => [s, ""]),
+    renderSection(searchGuides),
+    "",
     renderSection(llmsOptional),
     "",
   ];
@@ -379,5 +385,5 @@ export function renderLlmsTxt(): string {
 
 /** Every link the document emits, for the sitemap cross-check. */
 export function llmsLinks(): LlmsLink[] {
-  return [...llmsSections, llmsOptional].flatMap((section) => section.links).map(link=>({...link,path:siteHref("squarecampus",link.path)}));
+  return [...llmsSections, searchGuides, llmsOptional].flatMap((section) => section.links).map(link=>({...link,path:siteHref("squarecampus",link.path)}));
 }

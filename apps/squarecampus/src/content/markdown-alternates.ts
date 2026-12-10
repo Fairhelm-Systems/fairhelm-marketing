@@ -1,3 +1,6 @@
+import { blogPosts } from "./blog/posts";
+import { publishedSearchPages } from "./published-search-pages";
+import { comparisons } from "./comparisons";
 /**
  * Pages that ship a Markdown alternate for agents.
  *
@@ -34,6 +37,24 @@ export const markdownAlternatePaths = [
   "/why-squarecampus",
   "/faq",
   "/rollout",
+  "/fee-management-software-for-schools",
+  "/school-attendance-management-system",
+  "/school-admission-management-software",
+  "/school-exam-management-software",
+  "/parent-communication-app-for-schools",
+  "/school-management-software-for-state-board-schools",
+  "/services",
+  "/ecosystem",
+  "/infrastructure",
+  "/pgp",
+  "/about",
+  "/demo",
+  "/contact",
+  "/blog",
+  ...blogPosts.map((post) => `/blog/${post.slug}`),
+  "/compare/best-school-management-software-india",
+  ...comparisons.map((comparison) => `/compare/${comparison.slug}`),
+  ...publishedSearchPages.map((page) => page.path.slice(0, -1)),
 ] as const;
 
 export type MarkdownAlternatePath = (typeof markdownAlternatePaths)[number];

@@ -25,6 +25,9 @@ export default function LaunchPartnersPage() {
     <PageSchema name={foundingProgramme.name} description={description} path="/launch-partners" />
     <SectionShell className="pt-12 sm:pt-16">
       <h1 className="type-display max-w-4xl">Start with SquareCampus this academic year.</h1>
+      <p className="type-body measure mt-4">
+        The Founding Institutional Pilot gives eligible schools and school groups a paid evaluation with an agreed scope for the current academic cycle. Institutions review the available workflows, success criteria and renewal terms before activation. The pilot fee and the conditions that apply are set out below.
+      </p>
       <p className="type-body measure mt-6">Join the Founding Institutional Pilot for ₹50,000 + GST. Use the agreed, production-ready platform through 31 March 2027, receive new generally available standard features, and choose whether to subscribe for the next academic year.</p>
       <div className="mt-8 flex flex-wrap gap-4"><ButtonLink href="#request-diagnosis" label="Apply for the Founding Pilot" variant="cta" /><ButtonLink href="/pricing/" label="Explore Standard Pricing" variant="secondary" /></div>
     </SectionShell>

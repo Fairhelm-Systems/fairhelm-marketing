@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 import path from "node:path";
-import { blogHref } from "@fairhelm/config/urls";
 
 /**
  * Static export build for CloudFront + S3 hosting.
@@ -32,14 +31,6 @@ const nextConfig: NextConfig = {
   output: "export",
   transpilePackages: ["@fairhelm/ui", "@fairhelm/squarecampus-content", "@fairhelm/config"],
   turbopack: { root: path.resolve(import.meta.dirname, "../..") },
-  ...(process.env.NODE_ENV === "development"
-    ? {
-        redirects: async () => [
-          { source: "/blog/feed.xml", destination: blogHref("/feed.xml"), permanent: true },
-          { source: "/blog/:path*", destination: `${blogHref("/")}:path*`, permanent: true },
-        ],
-      }
-    : {}),
   trailingSlash: true,
   images: {
     // CloudFront serves the exported files directly; there is no image

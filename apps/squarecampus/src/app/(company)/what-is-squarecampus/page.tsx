@@ -101,7 +101,7 @@ export default function WhatIsSquareCampusPage() {
                       href="/aegis/"
                       className="text-[color:var(--foreground)] underline underline-offset-4"
                     >
-                      AEGIS, the read-only intelligence layer
+                      AEGIS, the governed intelligence layer
                     </Link>
                   </li>
                 </ul>
@@ -109,15 +109,14 @@ export default function WhatIsSquareCampusPage() {
               </dd>
             </div>
             <div className="grid gap-2 py-5 md:grid-cols-[14rem_1fr] md:gap-8">
-              <dt className="type-card-title">How it relates to ERP</dt>
+              <dt className="type-card-title">How it fits school operations</dt>
               <dd className="type-support">
-                It covers the record-keeping and workflows expected from school ERP software; the
-                difference is that ownership, approvals and audit history sit on the same record.{" "}
+                Ownership, approvals and audit history sit alongside the school’s administrative records, so teams can follow a decision through to completion.{" "}
                 <Link
                   href="/school-erp-software/"
                   className="text-[color:var(--foreground)] underline underline-offset-4"
                 >
-                  School ERP software, explained
+                  Compare school operations software
                 </Link>
               </dd>
             </div>

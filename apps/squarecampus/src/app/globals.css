@@ -18,8 +18,9 @@
 /* Hallmark · plan refinement finish-review: fresh-context subagent, fix, one sentence-spacing finding resolved in Enterprise value copy · desktop and expanded mobile alignment accepted */
 /* Hallmark · AIC motion: shared Remotion pipeline, three authored data stories, stage posters and controlled segment playback · retained quote approval and complete-operation billing boundaries */
 /* Hallmark · AIC finish-review: fresh-context subagent, fix, mobile media labels reflowed with a 38px source minimum and separated point annotations · confirmed in phone recaptures */
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "@fairhelm/ui/styles.css";
+@source "../";
 
 /* ---------------------------------------------------------------------------
  * Homepage hero.

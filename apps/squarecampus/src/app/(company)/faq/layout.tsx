@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { pricingFaqQuestions } from "@/content/pricing";
 import { faqs as faqData } from "@/content/faq";
 import {
   createBreadcrumbSchema,
@@ -36,7 +37,7 @@ const structuredData = {
     {
       "@type": "FAQPage",
       "@id": `${SEO_CONFIG.baseUrl}/faq#faqpage`,
-      mainEntity: faqData.map((faq) => ({
+      mainEntity: faqData.filter((faq) => !pricingFaqQuestions.has(faq.question)).map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {

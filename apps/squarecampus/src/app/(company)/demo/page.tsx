@@ -75,9 +75,7 @@ export default function DemoPage() {
               {demoPage.heading}
             </h1>
 
-            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">
-              {demoPage.lead}
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">A SquareCampus demo uses the workflows your institution wants to evaluate. Bring a principal, office lead or trust administrator and choose a process such as admissions, fees or attendance. The team will walk through the hand-offs, discuss rollout requirements and confirm the scope before any pilot or purchase.</p>
 
             <div className="grid gap-3">
               {demoPage.points.map((item) => (

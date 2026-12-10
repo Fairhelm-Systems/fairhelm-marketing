@@ -45,7 +45,7 @@ const structuredData = {
 export const metadata: Metadata = createPageMetadata({
   title: "Security & Trust | SquareCampus School Operating System",
   description:
-    "How SquareCampus approaches security for school data: encryption in transit and at rest, role-based access, audit trails, and an India-first hosting posture. Documentation available on request.",
+    "How SquareCampus protects school data: encryption, role-based access, audit trails and India-first hosting. Docs on request.",
   path: "/security",
   ogImage: "https://squarecampus.com/og/security.png",
   ogTitle: "Security & Trust | SquareCampus",

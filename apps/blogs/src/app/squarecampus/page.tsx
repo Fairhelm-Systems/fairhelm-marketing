@@ -1,4 +1,4 @@
-import { blogUrl } from "@fairhelm/config/urls";
+import { SQUARECAMPUS_ORIGIN, squarecampusBlogPath } from "@fairhelm/config/urls";
 import { blogPosts } from "@fairhelm/squarecampus-content/blog/posts";
 import { SectionShell } from "@fairhelm/ui/components/section-shell";
 import type { Metadata } from "next";
@@ -6,12 +6,13 @@ import { JournalGrid } from "@/components/journal-grid";
 
 export const metadata: Metadata = {
   title: "SquareCampus stories",
+  robots: { index: false, follow: true },
   description:
     "Guides to school operations, communication and governance from the SquareCampus team.",
-  alternates: { canonical: blogUrl("/squarecampus/") },
+  alternates: { canonical: SQUARECAMPUS_ORIGIN + squarecampusBlogPath() },
   openGraph: {
     type: "website",
-    url: blogUrl("/squarecampus/"),
+    url: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(),
     title: "SquareCampus stories",
     description:
       "Guides to school operations, communication and governance from the SquareCampus team.",
@@ -29,17 +30,17 @@ export default function Page() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            "@id": `${blogUrl("/squarecampus/")}#webpage`,
+            "@id": `${SQUARECAMPUS_ORIGIN + squarecampusBlogPath()}#webpage`,
             name: "SquareCampus stories",
-            url: blogUrl("/squarecampus/"),
-            isPartOf: { "@id": `${blogUrl("/")}#website` },
+            url: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(),
+            isPartOf: { "@id": `${SQUARECAMPUS_ORIGIN}/#website` },
             mainEntity: {
               "@type": "ItemList",
               itemListElement: posts.map((post, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
                 name: post.title,
-                url: blogUrl(`/${post.slug}/`),
+                url: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug),
               })),
             },
           }),
@@ -54,7 +55,7 @@ export default function Page() {
       >
         <JournalGrid
           posts={posts.map((post) => ({
-            path: `/${post.slug}/`,
+            path: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug),
             title: post.title,
             summary: post.summary,
             date: post.date,

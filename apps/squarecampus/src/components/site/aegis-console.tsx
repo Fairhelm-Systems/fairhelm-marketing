@@ -19,7 +19,7 @@ export const AEGIS_EXAMPLE_LABEL = "Illustrative example — synthetic data";
  * steps) and then `.is-live` on scroll, so the choreography is an enhancement
  * and never a wait. All choreography is CSS (`.aegis-console` in globals.css).
  *
- * AEGIS is read-only (content/what-is-squarecampus.ts › aegisBoundaries): the
+ * This example shows a role-scoped AEGIS query: the
  * follow-ups are suggestions for a person to act on, never actions it takes.
  */
 export function AegisConsole({ className }: { className?: string }) {
@@ -157,7 +157,7 @@ export function AegisConsole({ className }: { className?: string }) {
               {[
                 { icon: ShieldCheck, text: "Scoped to your role" },
                 { icon: ScrollText, text: "Question recorded on the audit trail" },
-                { icon: Eye, text: "Read-only: AEGIS takes no action" },
+                { icon: Eye, text: "This query shows evidence for staff review" },
               ].map((item) => (
                 <span
                   key={item.text}

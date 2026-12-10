@@ -20,9 +20,9 @@ import { createPageMetadata } from "@/lib/seo";
 import { LeadIn } from "@fairhelm/ui/components/marketing";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "School ERP Implementation & Migration",
+  title: "School Software Implementation & Migration",
   description:
-    "How a SquareCampus implementation runs: what the school provides, what we deliver and when each stage is done — from blueprint and data migration to parallel runs and go-live.",
+    "Plan a school software rollout around data migration, staff training, parallel validation and the academic calendar.",
   path: "/rollout",
   ogImage: "https://squarecampus.com/og/rollout.png",
 });
@@ -106,7 +106,7 @@ export default function RolloutPage() {
   return (
     <main tabIndex={-1} id="main-content">
       <PageSchema
-        name="School ERP Implementation & Migration"
+        name="School Software Implementation & Migration"
         description="How a SquareCampus rollout runs: institution blueprint, migration clinic, role-based training, parallel validation, staged go-live and adoption follow-through."
         path="/rollout"
       />
@@ -117,12 +117,7 @@ export default function RolloutPage() {
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
               Go live like an institution, not a software experiment.
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">
-              <LeadIn>{"Rollout model"}</LeadIn>
-              Schools and colleges do not have the luxury of chaotic launches. SquareCampus rollout
-              is designed around migration discipline, role-based training, parallel validation, and
-              predictable go-live support.
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">A SquareCampus rollout starts with one agreed scope, named school owners and a calendar that fits terms, fee cycles and exams. The team maps existing records, checks a sample migration, trains staff by role and validates the new workflow alongside the old one before switching over.</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
               <ButtonLink
@@ -172,7 +167,7 @@ export default function RolloutPage() {
             </h2>
             <p className="mt-3 text-base leading-7 text-[color:var(--muted-foreground)]">
               <LeadIn>{"Path one \u00b7 Coexistence"}</LeadIn>
-              One campus, or one workflow bundle. The existing ERP, LMS, payment portal and identity
+              One campus, or one workflow bundle. Existing school software, the LMS, payment portal and identity
               provider stay in place and stay authoritative. SquareCampus governs the workflow that
               runs across them — routing exceptions, assigning ownership, recording what was decided
               — while critical numbers are validated in parallel.

@@ -75,7 +75,7 @@ const campusCountOptions = ["1 campus", "2–5 campuses", "6–15 campuses", "15
  * approvals) are the ones a founding pilot can actually be scoped around.
  */
 const primaryPainOptions = [
-  "Payment-to-ERP reconciliation exceptions",
+  "Payment reconciliation exceptions",
   "Admissions-to-enrolment visibility",
   "Cross-department workflow ownership",
   "Approvals and decision latency",
@@ -727,7 +727,7 @@ export function ContactForm({ intent = "demo" }: { intent?: FormIntent }) {
                   name="currentSystem"
                   autoComplete="off"
                   className={fieldClassName}
-                  placeholder="An ERP name, spreadsheets, or a mix"
+                  placeholder="School software, spreadsheets, or a mix"
                   value={state.currentSystem}
                   onChange={(event) => set("currentSystem", event.target.value)}
                 />

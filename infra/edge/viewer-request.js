@@ -35,7 +35,7 @@ function handler(event) {
     return /\.[^/]+$/.test(path) || path.endsWith("/") ? path : path + "/";
   }
 
-  var isBlog = host === "blogs.squarecampus.com";
+  var isBlog = host === "blogs.squarecampus.com" || host === "blog.squarecampus.com";
   var isBlogAlias = host === "blogs.fairhelmsystems.com" || host === "blog.fairhelmsystems.com";
   var isSquareCampus =
     host === "squarecampus.com" ||
@@ -64,11 +64,45 @@ function handler(event) {
     );
   }
 
-  // Move old article paths directly to their final URL, before slash/domain rules.
-  if ((isSquareCampus || isFairhelm || isBlog || isBlogAlias) && blogPath.test(uri)) {
-    return redirect(blogs + pagePath(uri.replace(blogPath, "")));
-  }
-  if (isBlogAlias) return redirect(blogs + pagePath(uri));
+  // Match only exported SquareCampus articles and their Markdown mirrors.
+  // Keep the Journal's Fairhelm articles, feed, assets and unknown paths on the Journal.
+  var schoolArticles = [
+    "school-erp-implementation",
+    "school-erp-data-exit",
+    "board-specific-school-software",
+    "admissions-to-enrolment-gap",
+    "school-transport-management-india",
+    "school-fee-reconciliation",
+    "exam-and-result-operations",
+    "attendance-early-warning-system",
+    "student-data-security-dpdp-checklist",
+    "parent-communication-schools",
+    "schools-outgrow-spreadsheets",
+    "trust-board-monthly-reporting",
+    "founding-institutional-partner-pilot",
+    "how-to-choose-school-management-system",
+    "multi-campus-school-governance",
+    "why-squarecampus-exists",
+    "eighteen-thousand-rupee-school-erp-true-cost",
+    "ai-in-school-erp-governed-intelligence-vs-chatbot",
+    "multilingual-parent-communication-indian-schools",
+  ];
+  var squareBlog = "https://squarecampus.com/blog";
+  var originalJournal = uri.replace(blogPath, "") || "/";
+  var journalParts = originalJournal.split("/").filter(function (part) { return part.length; });
+  var article = schoolArticles.indexOf(journalParts[0]) !== -1 &&
+    (journalParts.length === 1 || (journalParts.length === 2 && journalParts[1] === "index.md"));
+
+  if ((isBlog || isBlogAlias || (isFairhelm && blogPath.test(uri))) && article)
+    return redirect(squareBlog + pagePath(originalJournal));
+  if (isBlog && (originalJournal === "/" || /^\/squarecampus\/?$/.test(originalJournal)))
+    return redirect(squareBlog + "/");
+  if (isSquareCampus && /^\/blogs(?=\/|$)/.test(uri))
+    return redirect(squareBlog + pagePath(originalJournal));
+  if ((isFairhelm || isBlog || isBlogAlias) && blogPath.test(uri))
+    return redirect(blogs + (originalJournal === "/" ? "/fairhelm/" : pagePath(originalJournal)));
+  if (isBlogAlias) return redirect(blogs + (uri === "/" ? "/fairhelm/" : pagePath(uri)));
+  if (host === "blog.squarecampus.com") return redirect(blogs + pagePath(uri));
 
   // Existing SquareCampus aliases retain their non-blog destinations.
   var legacy = {

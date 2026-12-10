@@ -1,3 +1,4 @@
+import { SQUARECAMPUS_ORIGIN, squarecampusBlogPath } from "@fairhelm/config/urls";
 import { getInsights } from "@fairhelm/fairhelm-content/insights";
 export const dynamic = "force-static";
 
@@ -35,7 +36,7 @@ function rfc822(date: string) {
 
 export function GET() {
   const entries = [
-    ...blogPostsByDate.map((post) => ({ ...post, path: `/${post.slug}` })),
+    ...blogPostsByDate.map((post) => ({ ...post, path: SQUARECAMPUS_ORIGIN + squarecampusBlogPath(post.slug) })),
     ...getInsights().map((post) => ({
       title: post.title,
       summary: post.description,
@@ -46,11 +47,11 @@ export function GET() {
   ].sort((a, b) => b.date.localeCompare(a.date));
   const items = entries
     .map((post) => {
-      const url = canonicalUrl(post.path);
+      const url = post.path.startsWith("https://") ? post.path : canonicalUrl(post.path);
       return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="true">${post.path.startsWith(SQUARECAMPUS_ORIGIN) ? canonicalUrl(post.path.slice(SQUARECAMPUS_ORIGIN.length + "/blog".length)) : url}</guid>
       <pubDate>${rfc822(post.date)}</pubDate>
       <description>${escapeXml(post.summary)}</description>${
         post.tag ? `\n      <category>${escapeXml(post.tag)}</category>` : ""

@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "School Apps & Integrations",
   description:
-    "The SquareCampus ecosystem: admin console, teacher workspace, and parent and student apps on one record, with integrations to the tools you keep scoped and confirmed in writing.",
+    "Explore SquareCampus apps and integrations for schools, including payment, communication and identity options.",
   path: "/ecosystem",
   ogImage: "https://squarecampus.com/og/ecosystem.png",
   ogTitle: "School Apps & Integrations | SquareCampus",

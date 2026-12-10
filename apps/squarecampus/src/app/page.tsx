@@ -26,6 +26,28 @@ export const metadata: Metadata = {
   alternates: createAlternates("/"),
 };
 
+const homeFaqs = [
+  { question: "What is SquareCampus?", answer: product.shortDescription },
+  {
+    question: "What does the Enterprise School OS cover?",
+    answer: "SquareCampus connects the daily workflows people look for in school ERP software, including admissions, attendance, fees, exams and family communication. Staff work from the same institutional record, and an exception can keep its owner, approval and history as it moves between teams.",
+  },
+  {
+    question: "Who is SquareCampus for?",
+    answer: "SquareCampus is designed for Indian schools, educational trusts and school groups. Principals and office teams manage daily work. Trust leaders can see exceptions across campuses while giving each campus responsibility for its own work within the institution's access and approval rules.",
+  },
+  {
+    question: "How much does SquareCampus cost?",
+    answer: "SquareCampus publishes annual per-student rates in INR, with progressive student-volume slabs. Every plan includes every generally available module. The pricing calculator shows the subscription alongside optional services, additional usage and GST so schools can compare the recurring and one-time charges for their own enrolment.",
+    href: "/pricing/",
+  },
+  {
+    question: "Where is SquareCampus data hosted?",
+    answer: "The standard managed deployment runs on Microsoft Azure in India. Schools and trusts can ask for written details on hosting, backups, access control and data handling during evaluation. Institutions with a private deployment requirement can discuss a separately scoped proposal.",
+    href: "/infrastructure/",
+  },
+];
+
 const governanceMoves = [
   {
     title: "Set policy once",
@@ -186,7 +208,7 @@ export default function Home() {
               {first}. <span>{second}</span>
             </h1>
             <p>
-              Connected records, accountable workflows and governed intelligence for every campus.
+              {product.shortDescription}
             </p>
             <div className="bh-actions">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
@@ -319,7 +341,7 @@ export default function Home() {
             </div>
             <figure className="bh-response">
               <figcaption className="bh-caption">
-                <span>AEGIS · Read-only</span>
+                <span>AEGIS · Staff approval</span>
                 <SyntheticDataNote variant="chip" />
               </figcaption>
               <blockquote>Which grade needs an attendance follow-up?</blockquote>
@@ -382,6 +404,27 @@ export default function Home() {
             </div>
             <p className="type-support">{corePlatform.futureFeatures}</p>
           </Reveal>
+        </SectionShell>
+        <SectionShell title="SquareCampus in 30 seconds">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": `${SEO_CONFIG.baseUrl}/#faq`,
+            mainEntity: homeFaqs.map(({ question, answer }) => ({
+              "@type": "Question", name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          }) }} />
+          <dl className="grid gap-6 md:grid-cols-2">
+            {homeFaqs.map(({ question, answer, href }) => (
+              <div key={question}>
+                <dt className="type-card-title">{question}</dt>
+                <dd className="type-body mt-2">{answer}{href && (
+                  <> <Link href={href} className="underline underline-offset-4">See details</Link></>
+                )}</dd>
+              </div>
+            ))}
+          </dl>
         </SectionShell>
       </main>
       <SiteFooter />

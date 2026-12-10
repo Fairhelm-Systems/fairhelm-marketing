@@ -7,7 +7,6 @@ import { Reveal } from "@fairhelm/ui/components/reveal";
 import { SectionShell } from "@fairhelm/ui/components/section-shell";
 import { createBreadcrumbSchema, createWebPageSchema, SEO_CONFIG } from "@/lib/seo";
 import { cn } from "@fairhelm/ui/lib/utils";
-import { LeadIn } from "@fairhelm/ui/components/marketing";
 
 const pgpKeyData = {
   email: "security@squarecampus.com",
@@ -190,11 +189,7 @@ export default function PGPPage() {
           <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
             PGP public key.
           </h1>
-          <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-            <LeadIn>{"Secure communication"}</LeadIn>
-            Use this key to send encrypted messages to our security team or verify communications
-            from SquareCampus.
-          </p>
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground">Use the public PGP key below to encrypt a message for the SquareCampus security team or verify a communication it signs. Check the displayed fingerprint before trusting the key. The page also explains how to report a security issue and how to reach the team.</p>
           <div className="grid grid-cols-2 gap-3 pt-2 lg:grid-cols-4">
             {[
               ["Email", pgpKeyData.email],

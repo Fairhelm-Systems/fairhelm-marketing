@@ -102,12 +102,7 @@ export default function EcosystemPage() {
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
               An app for every role, on one school record.
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">
-              <LeadIn>{"Apps & Integrations"}</LeadIn>
-              Parents, students, teachers, the office and leadership each get the screens their work
-              needs. Everything they do lands on the same record, and the tools you keep can be
-              connected as scoped work.
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-[color:var(--muted-foreground)]">SquareCampus provides role-based views for school offices, teachers and leadership around the same institutional record. The apps and integrations below show where families, payment providers, identity systems and existing tools can fit. Confirm supported channels, activation requirements and separately scoped connections during your evaluation.</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
               <ButtonLink href="#integrations" label="What connects" variant="secondary" />

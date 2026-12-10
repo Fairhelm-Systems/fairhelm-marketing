@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { DetailsFaq } from "@fairhelm/ui/components/details-faq";
+import { agentLinks, pilotFaqs } from "@/content/search-pages";
 import { ResponsiveDisclosure } from "@fairhelm/ui/components/responsive-disclosure";
 import {
   Building2,
@@ -30,9 +33,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "AEGIS: AI for School Operations",
+  title: "AEGIS AI Agents for School Operations | SquareCampus",
   description:
-    "Ask AEGIS questions of your institution’s records. Review the scope and AIC quote before execution, then trace the table, chart and summary to their sources.",
+    "Always-on AEGIS agents watch records, notify staff and propose follow-up for approval. Live in your pilot for attendance, briefings and admission.",
   path: "/aegis",
   ogImage: "https://squarecampus.com/og/aegis.png",
 });
@@ -95,7 +98,7 @@ const governancePillars = [
   {
     title: "Auditable by default",
     icon: ScrollText,
-    body: "Every question and answer is recorded on the audit trail. Suggested follow-ups are for people to act on through normal workflows — AEGIS never carries them out itself.",
+    body: "Each question and answer is recorded on the audit trail. Pilot agents notify assigned staff and show the evidence for proposed actions before staff approve them.",
   },
   {
     title: "Decision support, not noise",
@@ -126,13 +129,22 @@ const eraComparison = [
   },
 ] as const;
 
+const aegisFaqs = pilotFaqs.map(([question, answer]) => ({ question, answer }));
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": `${SEO_CONFIG.baseUrl}/aegis/#faq`,
+      mainEntity: aegisFaqs.map(({ question, answer }) => ({
+        "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
     createWebPageSchema({
       name: "AEGIS: AI for School Operations",
       description:
-        "AEGIS is SquareCampus' governed intelligence layer for school leaders: read-only, role-aware answers for every plan upon general release and institutional activation.",
+        "AEGIS agents watch records, notify staff and propose next steps for authorised review. Live in your pilot.",
       url: `${SEO_CONFIG.baseUrl}/aegis`,
     }),
     createBreadcrumbSchema([
@@ -154,11 +166,9 @@ export default function AegisPage() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
           <Reveal immediate className="space-y-6">
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-[4.4rem]">
-              Ask AEGIS. Don&rsquo;t chase reports.
+              AEGIS: always-on agents for your school
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-              Ask your records. Review the evidence. Your team decides what happens next. {aicCommercial.release}
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-muted-foreground">AEGIS is live in your pilot. Its always-on agents watch school records, notify the right person and propose a next step for review. Staff can also ask questions within their role and read the evidence behind an answer. A person approves any proposed change before it takes effect.</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} />
               <ButtonLink
@@ -168,7 +178,7 @@ export default function AegisPage() {
               />
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
-              {["Inside SquareCampus", "Answers in role scope", "Read-only"].map((item) => (
+              {["Inside SquareCampus", "Answers in role scope", "Staff-approved changes"].map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-(--line) bg-(--surface) px-3 py-2 text-xs text-muted-foreground"
@@ -187,6 +197,18 @@ export default function AegisPage() {
         </div>
       </SectionShell>
 
+      <SectionShell title="Three always-on agents in your pilot">
+        <ul className="grid gap-4 md:grid-cols-3">
+          {agentLinks.map(([label, href]) => (
+            <li key={href} className="surface-quiet p-5"><Link className="underline underline-offset-4" href={href}>{label}</Link></li>
+          ))}
+        </ul>
+        <p className="type-support mt-4">Voice-guided setup in Hindi and Kannada is in pilot. Review the available journeys when you agree your scope.</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <ButtonLink href="/contact/" label="Start a pilot" variant="cta" />
+          <ButtonLink href="/ai-for-schools/" label="AI for school operations" variant="secondary" />
+        </div>
+      </SectionShell>
       <SectionShell id="plan-access" title={aicCommercial.headline} body={aicCommercial.eligibility}>
         <p className="type-support">{aicCommercial.release} {aicCommercial.trust}</p>
         <div className="my-6 grid gap-4 md:grid-cols-3">
@@ -388,6 +410,9 @@ export default function AegisPage() {
             </div>
           </div>
         </Reveal>
+      </SectionShell>
+      <SectionShell title="Questions about the AEGIS pilot">
+        <DetailsFaq items={aegisFaqs} />
       </SectionShell>
     </main>
   );

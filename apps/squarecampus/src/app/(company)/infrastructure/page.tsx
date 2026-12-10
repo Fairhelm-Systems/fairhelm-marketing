@@ -19,9 +19,9 @@ import { LeadIn } from "@fairhelm/ui/components/marketing";
 // cannot evidence, no absolutes, no fabricated status indicators.
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Infrastructure",
+  title: "School Data Hosting & Infrastructure in India | SquareCampus",
   description:
-    "How SquareCampus infrastructure is designed: Microsoft Azure in India, encryption in transit and at rest, an India data-residency posture, and Enterprise private deployment on AWS — with documentation available through the security review process.",
+    "SquareCampus runs on Microsoft Azure in India with encryption in transit and at rest, India data residency and optional private deployment.",
   path: "/infrastructure",
   ogImage: "https://squarecampus.com/og/infrastructure.png",
 });
@@ -198,12 +198,7 @@ export default function InfrastructurePage() {
           <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
             Infrastructure, stated plainly.
           </h1>
-          <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-            <LeadIn>{"Infrastructure"}</LeadIn>
-            SquareCampus is hosted on Microsoft Azure in India. This page describes how the platform
-            is designed — and anything it does not answer, we will answer in writing during your
-            evaluation.
-          </p>
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground">SquareCampus runs its standard managed deployment on Microsoft Azure in India. Institutions can review where their records are hosted, how the service is backed up and how access is controlled. Private deployment is available as a separately scoped service for organisations with specific operational requirements.</p>
           <div className="grid grid-cols-2 gap-3 pt-2 lg:grid-cols-4">
             {heroSignals.map(([label, value]) => (
               <div key={label} className="surface-panel rounded-[1.2rem] p-4">

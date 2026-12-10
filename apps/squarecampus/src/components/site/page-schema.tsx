@@ -20,6 +20,7 @@ export function PageSchema({
   /** Intermediate crumbs between Home and this page, if the page has a parent. */
   parents = [],
   label,
+  language,
 }: {
   name: string;
   description: string;
@@ -27,11 +28,12 @@ export function PageSchema({
   parents?: Array<{ name: string; path: string }>;
   /** Breadcrumb label for this page. Defaults to `name`. */
   label?: string;
+  language?: string;
 }) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      createWebPageSchema({ name, description, url: canonicalUrl(path) }),
+      createWebPageSchema({ name, description, url: canonicalUrl(path), language }),
       createBreadcrumbSchema([
         { name: "Home", url: SEO_CONFIG.baseUrl },
         ...parents.map((p) => ({ name: p.name, url: canonicalUrl(p.path) })),

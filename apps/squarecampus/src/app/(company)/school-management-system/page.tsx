@@ -44,7 +44,7 @@ const faqItems = [
     answer: product.shortDescription,
   },
   {
-    question: "How does SquareCampus relate to school management software and ERPs?",
+    question: "How does SquareCampus relate to school management software?",
     answer: product.categoryRelationship,
   },
   {
@@ -188,12 +188,7 @@ export default function SchoolManagementSystemPage() {
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
               School management system for Indian schools.
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-              <LeadIn>{product.categoryDescriptor}</LeadIn>
-              SquareCampus connects admissions, attendance, fees, exams and parent communication
-              with named owners, approvals and institutional oversight. Implementation and support
-              are included, with rollout sequenced around your academic calendar.
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-muted-foreground">SquareCampus connects admissions, attendance, fees, exams and parent communication through one institutional record. Staff can see who owns the next step and leaders can follow approvals across campuses. Implementation and support are included, with rollout sequenced around your academic calendar and the workflows your school needs first.</p>
             <div className="flex flex-wrap gap-2">
               {["Guided rollout", "One governed record", "Audit-ready by design"].map((item) => (
                 <span
@@ -257,7 +252,7 @@ export default function SchoolManagementSystemPage() {
       <SectionShell mobileDisclosure="What a school system does"
         eyebrow="Definition"
         title="What is a school management system?"
-        body="It is the operating core that coordinates academics, finance, and communication. In India, you might also hear it called school ERP software or school management software. A true school management system connects attendance with fees, ties assessments to promotion decisions, and keeps parents and staff aligned without duplicate data entry. SquareCampus treats this definition as engineering spec, not marketing copy."
+        body="It is the operating core that coordinates academics, finance, and communication. In India, you might also hear it called school management software software or school management software. A true school management system connects attendance with fees, ties assessments to promotion decisions, and keeps parents and staff aligned without duplicate data entry. SquareCampus treats this definition as engineering spec, not marketing copy."
       >
         <Reveal className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="surface-panel-strong rounded-[1.8rem] p-7">
@@ -480,7 +475,7 @@ export default function SchoolManagementSystemPage() {
 
       <SectionShell mobileDisclosure="Compare the operating model"
         eyebrow="The comparison"
-        title="SquareCampus vs legacy school ERPs"
+        title="SquareCampus and legacy school software"
         body="Choose architecture, not nostalgia. This is the difference between one OS and stitched-together software."
       >
         <Reveal staggerChildren className="grid gap-4 md:grid-cols-2">
@@ -499,7 +494,7 @@ export default function SchoolManagementSystemPage() {
                 </div>
                 <div className="rounded-[1.2rem] bg-(--surface-muted) px-4 py-3.5">
                   <p className="text-sm leading-6 text-muted-foreground">
-                    <span className="font-medium">Legacy ERPs:</span> {row.them}
+                    <span className="font-medium">Legacy school software:</span> {row.them}
                   </p>
                 </div>
               </div>

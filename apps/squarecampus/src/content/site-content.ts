@@ -1,5 +1,4 @@
 import { siteHref } from "@fairhelm/config/urls";
-import { blogHref } from "@fairhelm/config/urls";
 import type { NavigationGroup, NavigationLink } from "@fairhelm/ui/navigation/types";
 
 export const siteCtas = {
@@ -42,7 +41,7 @@ export const primaryNavigation: readonly (NavGroup | NavLink)[] = [
     label: "Product",
     links: [
       { href: "/platform", label: "Platform", description: "Everything on one school record" },
-      { href: "/aegis", label: "AEGIS", description: "Read-only AI for school leaders" },
+      { href: "/aegis", label: "AEGIS", description: "Always-on school AI agents live in your pilot" },
       {
         href: "/ecosystem",
         label: "Apps & Integrations",
@@ -132,7 +131,7 @@ export const primaryNavigation: readonly (NavGroup | NavLink)[] = [
       { href: "/why-squarecampus", label: "Why SquareCampus" },
       { href: "/compare", label: "Compare school software" },
       { href: "/faq", label: "FAQ" },
-      { href: blogHref("/"), label: "Blog" },
+      { href: "/blog/", label: "Blog" },
       { href: "/launch-partners", label: "Founding pilot" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
@@ -161,6 +160,7 @@ export const footerGroups = [
       { href: siteCtas.platformHref, label: "Platform" },
       { href: "/enterprise", label: "SquareCampus Enterprise" },
       { href: siteCtas.aegisHref, label: "AEGIS Intelligence" },
+      { href: "/ai-for-schools/", label: "AI for schools" },
       { href: siteCtas.ecosystemHref, label: "Apps & Integrations" },
       { href: siteCtas.rolloutHref, label: "Rollout" },
       { href: "/services", label: "Data & Integration Services" },
@@ -175,6 +175,10 @@ export const footerGroups = [
       { href: "/school-admission-management-software", label: "Admissions" },
       { href: "/school-exam-management-software", label: "Exams & Results" },
       { href: "/parent-communication-app-for-schools", label: "Parent Communication" },
+      { href: "/school-timetable-software/", label: "Timetable" },
+      { href: "/school-transport-management-software/", label: "Transport planning" },
+      { href: "/report-card-software/", label: "Report cards" },
+      { href: "/school-parent-app/", label: "Parent app" },
     ],
   },
   {
@@ -186,6 +190,7 @@ export const footerGroups = [
       { href: "/school-management-software-for-icse-schools", label: "ICSE Schools" },
       { href: "/school-management-software-for-state-board-schools", label: "State Board Schools" },
       { href: "/launch-partners/higher-education", label: "Higher Education" },
+      { href: "/in/karnataka/", label: "Karnataka schools" },
       { href: siteCtas.launchPartnersHref, label: "Founding Pilot" },
     ],
   },
@@ -197,7 +202,7 @@ export const footerGroups = [
       { href: siteCtas.whyDifferentHref, label: "Why SquareCampus" },
       { href: "/compare", label: "Compare school software" },
       { href: "/faq", label: "FAQ" },
-      { href: blogHref("/"), label: "Blog" },
+      { href: "/blog/", label: "Blog" },
     ],
   },
   {

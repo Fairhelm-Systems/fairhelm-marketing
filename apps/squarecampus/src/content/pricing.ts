@@ -337,3 +337,5 @@ export const pricingFaqs = [
     answer: longerPrepaidTermNote,
   },
 ] as const;
+
+export const pricingFaqQuestions = new Set<string>(pricingFaqs.map((faq) => faq.question));

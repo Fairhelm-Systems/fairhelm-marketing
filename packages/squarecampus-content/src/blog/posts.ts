@@ -16,6 +16,8 @@ export type BlogSection = {
 export type BlogPost = {
   slug: string;
   title: string;
+  seoTitle?: string;
+  dateModified?: string;
   summary: string;
   date: string;
   tag?: string;
@@ -49,11 +51,13 @@ export type BlogPost = {
 export const allBlogPosts: BlogPost[] = [
   {
     slug: "school-erp-implementation",
+    seoTitle: "What a School ERP Implementation Involves",
     title:
       "What a School ERP Implementation Actually Involves (And What Your School Must Bring to It)",
     summary:
-      "What a school ERP implementation actually involves: the phases, the data work your staff will own, and how to sequence the change around the academic year.",
+      "What a school software implementation actually involves: the phases, the data work your staff will own, and how to sequence the change around the academic year.",
     date: "2026-07-16",
+    dateModified: "2026-12-10",
     tag: "Rollout",
     tags: [
       "school erp implementation",
@@ -71,13 +75,13 @@ export const allBlogPosts: BlogPost[] = [
     },
     hero: {
       eyebrow: "Implementation guide",
-      lede: "Every school that changes its software learns the same lesson: the product was the easy part. This is an honest walkthrough of a school ERP implementation — the phases, the data work, the staff time, and the calendar planning — written so you can prepare for it properly, whichever vendor you choose.",
+      lede: "Every school that changes its software learns the same lesson: the product was the easy part. This is an honest walkthrough of a school software implementation — the phases, the data work, the staff time, and the calendar planning — written so you can prepare for it properly, whichever vendor you choose.",
     },
     sections: [
       {
         heading: "Implementations fail on data and time, not on features",
         paragraphs: [
-          "Ask anyone who has lived through a painful school ERP implementation what went wrong, and you will rarely hear about a missing feature. You will hear about student records that arrived half-clean. About teachers trained in a rush during exam week. About a fee cycle that began before anyone had checked the new receipts. The software mostly worked. The change around it was never planned. That is the honest starting point for this guide: an implementation is an operating exercise for the whole school, not a technical task the vendor performs somewhere offstage.",
+          "Ask anyone who has lived through a painful school software implementation what went wrong, and you will rarely hear about a missing feature. You will hear about student records that arrived half-clean. About teachers trained in a rush during exam week. About a fee cycle that began before anyone had checked the new receipts. The software mostly worked. The change around it was never planned. That is the honest starting point for this guide: an implementation is an operating exercise for the whole school, not a technical task the vendor performs somewhere offstage.",
           "Most schools plan the opposite way. They spend months comparing feature lists, then treat the implementation as a formality — something the vendor ‘handles’ once the contract is signed. But the vendor cannot clean your data, cannot free your staff’s time, and cannot move your exam schedule. Those three things decide whether the project lands, and all three sit on the school’s side of the table. Any vendor who tells you otherwise is selling you the demo, not the outcome. The sooner both sides say this out loud, the smoother everything that follows becomes.",
           "So this guide walks through what actually happens, phase by phase: the blueprint, the data cleaning, role-based training, the parallel run, the staged go-live, and the follow-through afterwards. It is written for the people who will carry the work — IT coordinators, office managers, principals — and it is useful whichever product you buy. Wherever a term of trade appears, we define it in plain words as we go, because half the anxiety in these projects comes from vocabulary nobody bothered to explain.",
         ],
@@ -153,7 +157,7 @@ export const allBlogPosts: BlogPost[] = [
         paragraphs: [
           "Go-live simply means the day a workflow starts running officially on the new system. The safest implementations treat it as several small days rather than one big one. Stage by workflow: attendance first, perhaps, then admissions, then fees once the parallel run has earned your confidence. Or stage by campus: one branch proves the path before the others follow. Each stage is small enough to watch closely, and small enough to pause. The big-bang alternative — everything, everywhere, on one Monday — concentrates every risk you have into a single morning.",
           "Every stage needs a way back, agreed in writing before you start. A rollback plan states what happens if a stage fails: which system resumes being official, who declares it, and how any records entered in the interim are carried across. You will probably never use it. Having it changes behaviour anyway — staff commit more willingly to a change they know is reversible, and vendors plan more carefully when reversal is on the table. Keep the old system readable until well after the final stage, even after it stops taking new entries.",
-          "Note what staging does not require: switching everything off. A bounded deployment can run alongside the systems the school already depends on — the existing ERP, the payment portal, the identity provider — with those systems remaining authoritative for what they do. Consolidating onto fewer tools is a choice the institution can make later, workflow by workflow, when the evidence supports it. Be wary of any implementation plan that only works if everything old is ripped out on day one. That is the vendor’s convenience wearing your risk.",
+          "Note what staging does not require: switching everything off. A bounded deployment can run alongside the systems the school already depends on — the existing school administration system, the payment portal, the identity provider — with those systems remaining authoritative for what they do. Consolidating onto fewer tools is a choice the institution can make later, workflow by workflow, when the evidence supports it. Be wary of any implementation plan that only works if everything old is ripped out on day one. That is the vendor’s convenience wearing your risk.",
         ],
       },
       {
@@ -182,7 +186,7 @@ export const allBlogPosts: BlogPost[] = [
         heading: "What to ask your vendor — and where SquareCampus stands",
         paragraphs: [
           "Everything above gives you a short, sharp vendor test. Who is the named owner of our rollout — a person, not a support queue? Show us the migration plan in writing: who cleans, who maps, who signs off. Do you welcome a parallel run on our finance data, or discourage it? Can go-live be staged by workflow and by campus, with a written rollback plan per stage? And will you sequence around our academic calendar — can you tell us, from our calendar, which weeks you would refuse to touch? Vendors comfortable with these questions tend to be comfortable with the work.",
-          "For transparency about where we stand: SquareCampus is built as a School Operating System — a governed operating layer for Indian schools and educational trusts, with ERP-grade capability inside it rather than being another ERP alongside the rest. Our rollout follows the sequence this guide describes — institution blueprint, migration clinic, role-based training, parallel validation, staged go-live under guardrails, and adoption follow-through — and it is laid out on the rollout page at squarecampus.com/rollout/. A deployment can begin bounded, coexisting with the systems you already run, which stay authoritative until you choose otherwise.",
+          "For transparency about where we stand: SquareCampus is built as a School Operating System — a governed operating layer for Indian schools and educational trusts, with school records, workflows and approvals connected. Our rollout follows the sequence this guide describes — institution blueprint, migration clinic, role-based training, parallel validation, staged go-live under guardrails, and adoption follow-through — and it is laid out on the rollout page at squarecampus.com/rollout/. A deployment can begin bounded, coexisting with the systems you already run, which stay authoritative until you choose otherwise.",
           "And in keeping with this guide’s own advice, we will not quote you a fixed number of weeks — your calendar and your data decide the pace, so the sequence is agreed during scoping, not printed in a brochure. Commercials are set out plainly on the pricing page at squarecampus.com/pricing/. If you are planning a transition this year, the most useful conversation starts with your wall calendar and your current stack on the table — bring both to a rollout session via squarecampus.com/demo/, and use the questions above on us first.",
         ],
       },
@@ -198,8 +202,9 @@ export const allBlogPosts: BlogPost[] = [
     slug: "school-erp-data-exit",
     title: "What Happens to Your Data When You Leave a School ERP",
     summary:
-      "What a school ERP data export must include, why vendor lock-in is usually structural rather than malicious, and the exit clauses to settle before you sign.",
+      "What a school software data export must include, why vendor lock-in is usually structural rather than malicious, and the exit clauses to settle before you sign.",
     date: "2026-07-20",
+    dateModified: "2026-12-10",
     tag: "Trust and compliance",
     tags: [
       "school erp data export",
@@ -216,7 +221,7 @@ export const allBlogPosts: BlogPost[] = [
     },
     hero: {
       eyebrow: "Exit planning",
-      lede: "Every school software relationship ends eventually — through growth, acquisition, or simple change. The schools that leave cleanly are the ones that settled the exit terms on the day they signed. Here is what ‘your data’ really includes, what a usable school ERP data export looks like, and the clauses to ask for in writing — from any vendor, including us.",
+      lede: "Every school software relationship ends eventually — through growth, acquisition, or simple change. The schools that leave cleanly are the ones that settled the exit terms on the day they signed. Here is what ‘your data’ really includes, what a usable school software data export looks like, and the clauses to ask for in writing — from any vendor, including us.",
     },
     sections: [
       {
@@ -315,7 +320,7 @@ export const allBlogPosts: BlogPost[] = [
         heading: "Our own posture — and how to test us with the same list",
         paragraphs: [
           "SquareCampus is built as a School Operating System — a governed operating layer for institutional decisions — and our position on exit is the one this post argues for. The institution owns its data. Export scope, formats, timing and any charges are agreed in writing in the order form, and our data retention page at squarecampus.com/data-retention/ separates what is available today from what is still being built. Access is role-scoped, actions land on audit trails, and data is encrypted in transit and at rest. The platform is hosted on Microsoft Azure in India with an India-first residency posture, and it is designed to support a school’s obligations under the DPDP Act.",
-          "We also do not ask schools to rip anything out. A bounded SquareCampus deployment coexists with the existing ERP, LMS, payment portal, and identity provider, which stay authoritative for their own domains; a later rollout may consolidate selected fragmented tools when — and only when — the institution chooses. That posture only works if leaving any layer, including ours, stays cheap. Which is one more reason we hold ourselves to the checklist above rather than merely recommending it to others.",
+          "We also do not ask schools to rip anything out. A bounded SquareCampus deployment coexists with the existing school administration system, LMS, payment portal, and identity provider, which stay authoritative for their own domains; a later rollout may consolidate selected fragmented tools when — and only when — the institution chooses. That posture only works if leaving any layer, including ours, stays cheap. Which is one more reason we hold ourselves to the checklist above rather than merely recommending it to others.",
           "So test us with it. The security page at squarecampus.com/security/ describes the access, encryption, and audit posture; the infrastructure page at squarecampus.com/infrastructure/ covers hosting and residency; and the data processing addendum at squarecampus.com/data-processing-addendum/ carries the formal language on data handling. Bring the exit clauses to any conversation with us and ask for written answers. And if you are renewing with someone else, use the list anyway. That is what it is for.",
         ],
       },
@@ -329,10 +334,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "board-specific-school-software",
+    seoTitle: "School Software for CBSE, ICSE and State Boards",
     title: "CBSE, ICSE and State Boards: What Your School Software Must Handle Differently",
     summary:
-      "What CBSE school ERP, ICSE and state board software must each handle differently: grading, report cards, promotion rules, exams, and how to test vendors live.",
+      "What CBSE school software, ICSE and state board software must each handle differently: grading, report cards, promotion rules, exams, and how to test vendors live.",
     date: "2026-07-23",
+    dateModified: "2026-12-10",
     tag: "Academics",
     tags: [
       "cbse school erp",
@@ -452,7 +459,7 @@ export const allBlogPosts: BlogPost[] = [
         heading: "Where SquareCampus fits",
         paragraphs: [
           "SquareCampus is built as a School Operating System — an institutional decision layer for Indian schools and trusts — and board-specific behaviour is treated the way this article argues it must be: as configuration on one governed data model, not as assumptions baked into code. Boards attach at the campus level, so a trust running CBSE alongside a state board consolidates what is genuinely comparable and sees the rest side by side. The platform page at squarecampus.com/platform/ walks through how that model is put together.",
-          "Rollout follows the same respect for what already works. A bounded first deployment coexists with the systems a school already runs — the existing ERP, the board’s own portals, the payment gateway — and those stay authoritative for what they do. If the institution later chooses to consolidate fragmented tools onto the platform, that is a decision it makes deliberately, never a rip-and-replace forced on day one. The rollout page at squarecampus.com/rollout/ describes how a bounded deployment is scoped and proven.",
+          "Rollout follows the same respect for what already works. A bounded first deployment coexists with the systems a school already runs — the existing school administration system, the board’s own portals, the payment gateway — and those stay authoritative for what they do. If the institution later chooses to consolidate fragmented tools onto the platform, that is a decision it makes deliberately, never a rip-and-replace forced on day one. The rollout page at squarecampus.com/rollout/ describes how a bounded deployment is scoped and proven.",
           "Whatever you evaluate, take the live-demonstration list above into every demo, ours included. Bring your board’s current circular, your mandated report card format and, if you are a multi-board trust, both campuses’ realities. A walkthrough can be booked at squarecampus.com/demo/, and we would rather earn the evaluation on your board’s paperwork than on a brochure sentence. A vendor who cannot survive an afternoon with your circulars will not survive an academic year with your school.",
         ],
       },
@@ -466,10 +473,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "admissions-to-enrolment-gap",
+    seoTitle: "Where School Admissions Stall Before Enrolment",
     title: "Where Admissions Actually Stall Between Enquiry and Enrolment",
     summary:
       "Admissions management software counts enquiries; seasons are lost afterwards. Where cases stall between enquiry and enrolment, and how to recover them.",
     date: "2026-07-29",
+    dateModified: "2026-12-10",
     tag: "Admissions",
     tags: [
       "admissions management software",
@@ -576,14 +585,14 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "In higher education, the gap runs between systems you already own",
         paragraphs: [
-          "For a private university or a multi-school group, the same gap wears different clothes. The systems already exist and mostly work: an application portal collects applications, an ERP holds the student record, a payment gateway takes the fees. The gap runs between them. A payment succeeds at the gateway but is not reflected against the application, so the applicant is chased for money already paid. A verified application waits for seat allocation in another office’s system, owned by nobody that either office can name.",
-          "The instinct is to replace one of the systems, and it is usually the wrong instinct. The portal, the ERP and the gateway stay authoritative — they are not the problem. The problem is that nobody governs the case as it crosses between them. Higher-education requirements need separate assessment and scope.",
+          "For a private university or a multi-school group, the same gap wears different clothes. The systems already exist and mostly work: an application portal collects applications, a school administration system holds the student record, a payment gateway takes the fees. The gap runs between them. A payment succeeds at the gateway but is not reflected against the application, so the applicant is chased for money already paid. A verified application waits for seat allocation in another office’s system, owned by nobody that either office can name.",
+          "The instinct is to replace one of the systems, and it is usually the wrong instinct. The portal, the school administration system and the gateway stay authoritative — they are not the problem. The problem is that nobody governs the case as it crosses between them. Higher-education requirements need separate assessment and scope.",
         ],
       },
       {
         heading: "Do this even if you never buy SquareCampus",
         paragraphs: [
-          "SquareCampus is built as a School Operating System — an institutional decision layer where a stalled case is an exception with a named owner, a current position, and a closure recorded on an auditable timeline. It coexists with what an institution already runs: the existing ERP, payment portal or identity provider stays authoritative, and a later rollout may consolidate selected fragmented tools if and when the institution chooses. Nothing has to be ripped out to close the admissions gap. The platform page at squarecampus.com/platform/ describes the model, and the rollout approach at squarecampus.com/rollout/ describes how it arrives without disturbing a live season.",
+          "SquareCampus is built as a School Operating System — an institutional decision layer where a stalled case is an exception with a named owner, a current position, and a closure recorded on an auditable timeline. It coexists with what an institution already runs: the existing school administration system, payment portal or identity provider stays authoritative, and a later rollout may consolidate selected fragmented tools if and when the institution chooses. Nothing has to be ripped out to close the admissions gap. The platform page at squarecampus.com/platform/ describes the model, and the rollout approach at squarecampus.com/rollout/ describes how it arrives without disturbing a live season.",
           "But the honest close is this: the discipline matters more than the software. If you never buy anything from us, do the exercise anyway. Gather every enquiry from every channel into one register. Give every open case a named owner and a written position. Refuse silent closures. Measure the age of whatever is open. Do this and you will find recoverable cases almost immediately, because most stalled admissions are not lost — they are waiting for somebody to notice them. Software makes the discipline durable; it cannot substitute for it.",
         ],
       },
@@ -597,10 +606,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "school-transport-management-india",
+    seoTitle: "School Transport in India: What to Fix First",
     title: "School Transport in India: What Actually Goes Wrong, and What to Fix First",
     summary:
       "School transport management in India breaks on routes, fee slabs, expiring documents and parent communication long before GPS does. What to fix first, and why.",
     date: "2026-08-04",
+    dateModified: "2026-12-10",
     tag: "Operations",
     tags: [
       "school transport management",
@@ -716,7 +727,7 @@ export const allBlogPosts: BlogPost[] = [
         heading: "What to fix first — and where SquareCampus fits",
         paragraphs: [
           "If you fix things in the order vendors sell them, you will buy a tracking map first and feel finished. Fix them in the order they hurt instead. Every step below can begin with the tools and the tracking provider you already have, because each one is a question of ownership and record-keeping before it is a question of software. The software’s job, when it comes, is to make the discipline survive staff changes, substitute drivers, and the busiest week of the term.",
-          "SquareCampus approaches transport this way because it is built as a School Operating System — a governed operating layer where the roster, seat allocation, fee slabs, document expiries, boarding records, and parent communication live in one place, with named owners and an auditable trail. It does not provide GPS hardware or vehicle telematics; if your school already runs a tracking provider, it stays in place and stays authoritative for location, alongside your existing ERP and payment tools. How a bounded deployment coexists with those systems is described on the ecosystem page at squarecampus.com/ecosystem/, and the wider operating model on the platform page at squarecampus.com/platform/.",
+          "SquareCampus approaches transport this way because it is built as a School Operating System — a governed operating layer where the roster, seat allocation, fee slabs, document expiries, boarding records, and parent communication live in one place, with named owners and an auditable trail. It does not provide GPS hardware or vehicle telematics; if your school already runs a tracking provider, it stays in place and stays authoritative for location, alongside your existing school administration system and payment tools. How a bounded deployment coexists with those systems is described on the ecosystem page at squarecampus.com/ecosystem/, and the wider operating model on the platform page at squarecampus.com/platform/.",
           "A transport-first start is also a fair way to test any system, ours or anyone’s. Transport is bounded, high-pain, and has clear owners, which makes it a good place to see whether a product actually routes exceptions or merely stores records. The staged approach — start bounded, prove it, then consolidate further tools only if the school chooses to — is laid out on the rollout page at squarecampus.com/rollout/. And if you never buy anything at all, run the five fixes below anyway. They cost discipline, not licences, and they sit exactly where transport actually goes wrong.",
         ],
         bullets: [
@@ -737,10 +748,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "school-fee-reconciliation",
+    seoTitle: "Fee Collection Challenges in Indian Schools",
     title: "Fee Collection Challenges in Indian Schools (And How Automation Solves Them)",
     summary:
       "Why fee reconciliation, not collection, is the real gap a fee management system must close — and how routed exceptions with named owners change month-end.",
     date: "2026-08-07",
+    dateModified: "2026-12-10",
     tag: "Finance operations",
     tags: [
       "fee management system",
@@ -836,7 +849,7 @@ export const allBlogPosts: BlogPost[] = [
         paragraphs: [
           "Put the pieces together and reconciliation stops being a month-end event and becomes a daily loop. A mismatch is born, is flagged the same day, is routed to a person whose queue it sits in, carries a position while open, and dies with a recorded closure. The unattributed NEFT is a task on the accountant’s list on the 5th, not a mystery on the 28th. The waived late fee is an approval on the timeline, not a discrepancy in the ledger.",
           "The bursar’s job changes shape: from hunting for problems to reviewing a queue that ages visibly. The trustee’s question — ‘are collections clean this term?’ — changes from a request that triggers three days of preparation to a glance at open exceptions and their ages. This is the difference between owning a process and being owned by one. On SquareCampus, this loop is not a fee-module feature; it is how the whole platform treats operational truth, which the platform page at squarecampus.com/platform/ lays out in full.",
-          "It also creates something subtler: a record that can answer questions. Because every closure is written down with its reasoning, the history is queryable — which is where AEGIS, the platform’s role-scoped intelligence layer, earns a mention: it can answer ‘which exceptions have stayed open longest, and why’ from the governed record itself — source-grounded, auditable, and read-only. Not a chatbot guessing; a reader of the same ledger everyone else trusts.",
+          "It also creates something subtler: a record that can answer questions. Because every closure is written down with its reasoning, the history is queryable — which is where AEGIS, the platform’s role-scoped intelligence layer, earns a mention: it can answer ‘which exceptions have stayed open longest, and why’ from the governed record itself — source-grounded and auditable. AEGIS is live in your pilot and can watch agreed records, notify staff and propose follow-up. Staff approve any proposed change.",
         ],
         image: {
           src: "/images/blog/fee-reconciliation-review.webp",
@@ -862,8 +875,8 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "Where SquareCampus fits — and what it does not demand",
         paragraphs: [
-          "SquareCampus is a School Operating System: it includes ERP-grade fee records, receipting, and approval workflow, but its thesis is the governed operating layer above them — one institutional record where every payment, concession, waiver, and closure is attributable, and where reconciliation runs as the routed-exception loop this post describes rather than as a month-end heroic.",
-          "It does not demand a rip-and-replace. A bounded deployment coexists with the systems a school already runs — the existing ERP, payment portal, and identity provider stay authoritative while the reconciliation loop proves itself on real months. If the institution later chooses to consolidate fragmented tools, that is a decision it makes, not a condition we impose. Rollout itself is a guided sequence agreed during scoping, described plainly on the rollout page at squarecampus.com/rollout/; infrastructure and data-protection questions are answered in writing, as the security page at squarecampus.com/security/ sets out.",
+          "SquareCampus is a School Operating System: it includes fee records, receipting, and approval workflow, but its thesis is the governed operating layer above them — one institutional record where every payment, concession, waiver, and closure is attributable, and where reconciliation runs as the routed-exception loop this post describes rather than as a month-end heroic.",
+          "It does not demand a rip-and-replace. A bounded deployment coexists with the systems a school already runs — the existing school administration system, payment portal, and identity provider stay authoritative while the reconciliation loop proves itself on real months. If the institution later chooses to consolidate fragmented tools, that is a decision it makes, not a condition we impose. Rollout itself is a guided sequence agreed during scoping, described plainly on the rollout page at squarecampus.com/rollout/; infrastructure and data-protection questions are answered in writing, as the security page at squarecampus.com/security/ sets out.",
           "The vendor-neutral summary, if you keep only one paragraph: stop evaluating fee software by how smoothly it collects, and start evaluating it by what happens to the payment it cannot explain. Collection is table stakes. The gap between the gateway and your ledger is where your accountant’s Saturdays go — and it is the only part of the problem still worth buying software for.",
         ],
       },
@@ -881,6 +894,7 @@ export const allBlogPosts: BlogPost[] = [
     summary:
       "Why the last week before report cards is always chaos in Indian schools — and how exam management software fixes the real problem: handovers that nobody owns.",
     date: "2026-08-09",
+    dateModified: "2026-12-10",
     tag: "Academics",
     tags: [
       "exam management software",
@@ -998,7 +1012,7 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "What to make a vendor demonstrate live",
         paragraphs: [
-          "If you are evaluating exam management software for your school, do not accept a slideshow of report card templates. Ask the vendor to run your workflow, live, with you steering. Nothing below requires buying SquareCampus — any serious school examination system should manage all of it, and a vendor who cannot has told you something valuable for free. One structural note first: a bounded deployment can run exam operations alongside your existing ERP and board portals, which stay authoritative for what they already own. Consolidating other tools later is a choice, not a condition — the rollout page at squarecampus.com/rollout/ describes how that sequencing works.",
+          "If you are evaluating exam management software for your school, do not accept a slideshow of report card templates. Ask the vendor to run your workflow, live, with you steering. Nothing below requires buying SquareCampus — any serious school examination system should manage all of it, and a vendor who cannot has told you something valuable for free. One structural note first: a bounded deployment can run exam operations alongside your existing school administration system and board portals, which stay authoritative for what they already own. Consolidating other tools later is a choice, not a condition — the rollout page at squarecampus.com/rollout/ describes how that sequencing works.",
           "Run those six live, and the demo will tell you more than any brochure. The pattern behind all of them is the one this whole post has argued: every step from datesheet to report card is a handover, and handovers stay calm only when they have a named owner and a deadline everyone can see. If you would like to watch SquareCampus attempt all six — including the ones we think are genuinely hard — book a walkthrough at squarecampus.com/demo/ and bring your own last exam cycle as the script.",
         ],
         bullets: [
@@ -1024,6 +1038,7 @@ export const allBlogPosts: BlogPost[] = [
     summary:
       "Nearly every school records attendance; almost none uses it. What an attendance management system for schools should do with patterns — and who must act.",
     date: "2026-08-12",
+    dateModified: "2026-12-10",
     tag: "Academics",
     tags: [
       "attendance management system",
@@ -1126,8 +1141,8 @@ export const allBlogPosts: BlogPost[] = [
         heading: "Give every signal a named owner",
         paragraphs: [
           "Pattern detection without ownership produces a dashboard nobody opens. The structure that works is an escalation ladder agreed in advance: the class teacher owns the first conversation with the family; the coordinator owns the pattern that persists past that conversation; the principal owns the case that touches eligibility, safety, or fees. Each rung is a person with a name, a list, and a timeframe — not a committee. Software’s job is to put the right signal on the right list, and to show honestly whether it was acted on.",
-          "This is where SquareCampus stands in the picture — deliberately not at the gate. We build a School Operating System: a governed operating layer where attendance, fees, transport, and academics live as one record, so a pattern can be read across all of them and routed to a named owner, with an audit trail underneath every change. Your existing biometric or card hardware stays in place and stays authoritative for capture; a bounded deployment coexists with the ERP and devices you already run, and consolidating tools later is your choice, not our condition. What the record means, and who acts on it, is the layer we govern. How that fits together is on the platform page at squarecampus.com/platform/.",
-          "One honesty note about the AI now appearing in this space, ours included. AEGIS, our intelligence layer, is designed to surface attendance patterns to the people whose role entitles them to see them — role-scoped, grounded in the school’s own records, auditable, and read-only in its first version. It does not predict which child will drop out, it does not diagnose anyone, and it decides nothing about a child. It points; a named human decides. Any vendor whose AI claims more than that about children should be asked to show exactly how — our own answers are at squarecampus.com/aegis/.",
+          "This is where SquareCampus stands in the picture — deliberately not at the gate. We build a School Operating System: a governed operating layer where attendance, fees, transport, and academics live as one record, so a pattern can be read across all of them and routed to a named owner, with an audit trail underneath every change. Your existing biometric or card hardware stays in place and stays authoritative for capture; a bounded deployment coexists with the school administration system and devices you already run, and consolidating tools later is your choice, not our condition. What the record means, and who acts on it, is the layer we govern. How that fits together is on the platform page at squarecampus.com/platform/.",
+          "One honesty note about the AI now appearing in this space, ours included. AEGIS, our intelligence layer, is designed to surface attendance patterns to the people whose role entitles them to see them — role-scoped, grounded in the school’s own records and auditable. In your pilot, its watcher can notify staff and propose follow-up for review. It does not predict which child will drop out, it does not diagnose anyone, and it decides nothing about a child. It points; a named human decides. Any vendor whose AI claims more than that about children should be asked to show exactly how — our own answers are at squarecampus.com/aegis/.",
         ],
       },
       {
@@ -1156,10 +1171,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "student-data-security-dpdp-checklist",
+    seoTitle: "DPDP Readiness Checklist for Schools",
     title: "Student Data Security for Schools: A DPDP Act Readiness Checklist",
     summary:
       "A practical school data security checklist for the DPDP Act: what the law asks of schools, what to fix internally, and what to ask every vendor in writing.",
     date: "2026-08-14",
+    dateModified: "2026-12-10",
     tag: "Trust and compliance",
     tags: [
       "school data security",
@@ -1220,7 +1237,7 @@ export const allBlogPosts: BlogPost[] = [
         paragraphs: [
           "The most useful security idea for a school has no software in it: least privilege, which simply means each person sees only what their job needs. The software version is role-based access control, or RBAC — permissions assigned by role, such as class teacher or accountant, rather than person by person. But RBAC can only enforce decisions that already exist. If nobody has decided whether a class teacher may see a sibling’s fee status, no product on earth knows the answer.",
           "So make the decisions visible. Take one page. List your roles down the side — principal, accountant, front office, class teacher, transport coordinator, counsellor. List the data types across the top — contact details, fees, marks, attendance, health records, photographs. Then tick who may see what, and argue about the ticks. Does the transport coordinator need every student’s full address, or only the students on their routes? Does a part-time counsellor need the whole database, or their own caseload? The argument is the governance. The page is your access map.",
-          "Then enforce the map with whatever you already run. Shared drives can be permission-restricted. ERP roles can be configured to match the page. Revisit it whenever someone changes roles, because access accumulates — people gain permissions with every new duty and lose none when duties end. An access map reviewed regularly will do more for student data protection than most product purchases, and it makes every future vendor conversation sharper, because you can ask them to model your map instead of their defaults.",
+          "Then enforce the map with whatever you already run. Shared drives can be permission-restricted. School software roles can be configured to match the page. Revisit it whenever someone changes roles, because access accumulates — people gain permissions with every new duty and lose none when duties end. An access map reviewed regularly will do more for student data protection than most product purchases, and it makes every future vendor conversation sharper, because you can ask them to model your map instead of their defaults.",
         ],
         image: {
           src: "/images/blog/student-data-access.webp",
@@ -1285,8 +1302,8 @@ export const allBlogPosts: BlogPost[] = [
         heading: "Where software helps — and where the work stays yours",
         paragraphs: [
           "Software’s honest role in all of this is enforcement. Once the institution has decided who may see what, a well-built system applies that decision every hour of every day without getting tired: role-based access, an audit trail recording who changed what and when, encryption in transit and at rest, and an exit whose export scope and format are agreed in writing so your data is never trapped. That is the standard we hold SquareCampus to. It is built as a School Operating System — a governed operating layer for the institution — and it is designed to support DPDP Act obligations. We do not claim a compliance certificate, because no software purchase can make that claim true on its own.",
-          "On infrastructure, we publish what we run and stop there: hosted on Microsoft Azure in India with an India-first residency posture, with optional Microsoft Entra ID single sign-on available as a separately quoted enhancement across plans, subject to technical onboarding. Baseline sign-in readiness is confirmed before activation. Our AI layer, AEGIS, answers questions inside the same role permissions as the rest of the platform, grounded in your own records, with every query landing on the audit trail — read-only in its first version, and deliberately not autonomous. The details live on the security page at squarecampus.com/security/ and the infrastructure page at squarecampus.com/infrastructure/, and we answer security questionnaires in writing.",
-          "Two closing honesties. First, a SquareCampus deployment is bounded by design: it coexists with the ERP, payment portal, or identity provider you already run, which stay authoritative for their domains — consolidating tools is a later choice, if you ever make it, never a precondition. Second, and more important: no vendor can decide your access map, empty your WhatsApp groups, or revoke your leavers’ accounts. That work is the institution’s, it is mostly free, and it is where student data protection is actually won. Print the checklist. Walk the campus with it. Do that much, and every software decision you make afterwards gets easier.",
+          "On infrastructure, we publish what we run and stop there: hosted on Microsoft Azure in India with an India-first residency posture, with optional Microsoft Entra ID single sign-on available as a separately quoted enhancement across plans, subject to technical onboarding. Baseline sign-in readiness is confirmed before activation. Our AI layer, AEGIS, answers questions inside the same role permissions as the rest of the platform, grounded in your own records, with every query landing on the audit trail — with pilot agents that watch agreed records, notify staff and propose follow-up for authorised review. The details live on the security page at squarecampus.com/security/ and the infrastructure page at squarecampus.com/infrastructure/, and we answer security questionnaires in writing.",
+          "Two closing honesties. First, a SquareCampus deployment is bounded by design: it coexists with the school administration system, payment portal, or identity provider you already run, which stay authoritative for their domains — consolidating tools is a later choice, if you ever make it, never a precondition. Second, and more important: no vendor can decide your access map, empty your WhatsApp groups, or revoke your leavers’ accounts. That work is the institution’s, it is mostly free, and it is where student data protection is actually won. Print the checklist. Walk the campus with it. Do that much, and every software decision you make afterwards gets easier.",
         ],
       },
     ],
@@ -1299,10 +1316,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "parent-communication-schools",
+    seoTitle: "Parent Communication That Families Understand",
     title: "Parent Communication: Why Schools Send More and Are Understood Less",
     summary:
       "Why the parent app for schools sends more and is understood less: notification fatigue, muted alerts, and a practical way to classify messages that matter.",
     date: "2026-08-19",
+    dateModified: "2026-12-10",
     tag: "Communication",
     tags: [
       "parent app for schools",
@@ -1410,7 +1429,7 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "What to make a vendor demonstrate live",
         paragraphs: [
-          "Brochures for parent teacher communication software all promise the same things, so make the demo do the work. Bring your own scenarios and insist on seeing them performed live in the product, not narrated over slides. A vendor who cannot show these things in twenty minutes is showing you how your staff’s year will go. And apply the coexistence test: a good school notification system works alongside what you already run — your ERP, your payment portal, and your existing messaging providers stay authoritative — rather than demanding that everything be replaced on day one.",
+          "Brochures for parent teacher communication software all promise the same things, so make the demo do the work. Bring your own scenarios and insist on seeing them performed live in the product, not narrated over slides. A vendor who cannot show these things in twenty minutes is showing you how your staff’s year will go. And apply the coexistence test: a good school notification system works alongside what you already run — your school administration system, your payment portal, and your existing messaging providers stay authoritative — rather than demanding that everything be replaced on day one.",
           "Run the demo with the people who will live inside the system — the front-office head and two class teachers, not only the leadership. They will ask the practical questions leadership forgets: how many taps to reach one parent, what happens during exam week, who covers an owner on leave. You can arrange exactly this kind of working session through the demo page at squarecampus.com/demo/, and you should demand the equivalent from every vendor on your shortlist.",
         ],
         bullets: [
@@ -1426,7 +1445,7 @@ export const allBlogPosts: BlogPost[] = [
         heading: "Where SquareCampus fits",
         paragraphs: [
           "SquareCampus treats parent communication as one face of a School Operating System — a governed operating layer where every message is attached to the record it is about, every exception has a named owner, and the whole history is searchable when a dispute or an audit arrives. Communication here is not a bolted-on app; it draws on the same institutional record that runs fees, attendance, and admissions. That is what makes an addressed message cheap to send and an unanswered question impossible to lose.",
-          "A bounded deployment coexists with what your school already runs — the existing ERP, payment portal, and messaging providers stay authoritative — and a later rollout may consolidate selected tools if and when the institution chooses. Nothing here requires rip-and-replace. The ecosystem page at squarecampus.com/ecosystem/ shows how the pieces fit together and where communication sits among them. Whatever you evaluate, keep the test simple: fewer messages, better understood, with every question owned.",
+          "A bounded deployment coexists with what your school already runs — the existing school administration system, payment portal, and messaging providers stay authoritative — and a later rollout may consolidate selected tools if and when the institution chooses. Nothing here requires rip-and-replace. The ecosystem page at squarecampus.com/ecosystem/ shows how the pieces fit together and where communication sits among them. Whatever you evaluate, keep the test simple: fewer messages, better understood, with every question owned.",
         ],
       },
     ],
@@ -1439,10 +1458,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "schools-outgrow-spreadsheets",
+    seoTitle: "Why Schools Outgrow Spreadsheets",
     title: "Why Schools Outgrow Spreadsheets (And What Actually Replaces Them)",
     summary:
       "School management without Excel: the four limits schools hit with spreadsheets, what to keep, what to move, and how to change without a big-bang switch.",
     date: "2026-08-21",
+    dateModified: "2026-12-10",
     tag: "Operations",
     tags: [
       "school management without excel",
@@ -1530,7 +1551,7 @@ export const allBlogPosts: BlogPost[] = [
         paragraphs: [
           "The replacement for a workbook is not a flashier workbook. It is a system of record — which simply means the one agreed place where the official version of something lives. When a school can say ‘the fee ledger in the system is the truth, and everything else is a copy or a report’, it has a system of record for fees. The phrase sounds like jargon, but every school already understands the idea: it is what the hard-bound admission register was, before the photocopier. Software did not invent the concept. Shared files quietly eroded it.",
           "What separates a real system of record from a shared workbook maps exactly onto the four limits above — and this is the checklist to hold against anything you evaluate.",
-          "Notice what kind of thing this describes. It is not ‘just an ERP’ with more modules; it is a governed operating layer — some call it a School Operating System — that acts as the institution’s decision layer: the place where records are owned, changes are accountable, and leadership reads one truth instead of adjudicating between sheets. The label matters far less than the properties. Whatever you look at, SquareCampus included, test it against the four limits, because those are what you are actually buying your way out of.",
+          "Notice what kind of thing this describes. An Enterprise School OS acts as the institution’s decision layer: the place where records are owned, changes are accountable, and leadership reads one truth instead of adjudicating between sheets. The label matters far less than the properties. Whatever you look at, SquareCampus included, test it against the four limits, because those are what you are actually buying your way out of.",
         ],
         bullets: [
           "Ownership: every open case — an enquiry, a refund, an unissued certificate — is assigned to a named person, with reminders and escalation, so nothing stalls silently.",
@@ -1556,7 +1577,7 @@ export const allBlogPosts: BlogPost[] = [
         heading: "Move one record at a time, without a big-bang switch",
         paragraphs: [
           "The move that fails is the big-bang switch: every register, every workflow, one go-live date, usually in peak season. The move that works is boringly incremental. Pick the single record that causes the most disputes — for most schools that is fees, for some it is admissions — and make the system the official home of that one record. Keep the old sheet running alongside it as a parallel check, and retire the sheet only when the office trusts the system more than the sheet, not on a date circled in advance.",
-          "Be equally clear about what is not being replaced. If your school already runs an ERP, a payment gateway, or a learning platform that works, nothing here argues for ripping it out. Those systems stay authoritative for what they do; the gap being closed is the set of records that live only in workbooks and in one clerk’s memory. A bounded deployment can sit alongside what you have, and consolidating genuinely fragmented tools is a later choice the institution makes for itself — never a condition someone imposes on day one.",
+          "Be equally clear about what is not being replaced. If your school already runs a school administration system, a payment gateway, or a learning platform that works, nothing here argues for ripping it out. Those systems stay authoritative for what they do; the gap being closed is the set of records that live only in workbooks and in one clerk’s memory. A bounded deployment can sit alongside what you have, and consolidating genuinely fragmented tools is a later choice the institution makes for itself — never a condition someone imposes on day one.",
         ],
         bullets: [
           "Start with one record, chosen by dispute count, not by a vendor’s module list.",
@@ -1583,10 +1604,12 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "trust-board-monthly-reporting",
+    seoTitle: "What School Trust Boards Should See Each Month",
     title: "What an Education Trust Board Should Actually See Every Month",
     summary:
       "A concrete monthly education trust board reporting pack: exceptions, owners, ageing, and decisions — adoptable by any school trust, with or without software.",
     date: "2026-08-26",
+    dateModified: "2026-12-10",
     tag: "Governance",
     tags: [
       "school trust governance",
@@ -1630,7 +1653,7 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "The seven sections of a defensible monthly pack",
         paragraphs: [
-          "Here is a structure a trust can adopt regardless of what software it runs — a unified system, a legacy ERP, or a well-kept set of registers. Each section exists to answer one question a trustee is entitled to ask. Each should fit on a page or less, because anything longer is drifting back towards state.",
+          "Here is a structure a trust can adopt regardless of what software it runs — a unified system, a legacy school administration system, or a well-kept set of registers. Each section exists to answer one question a trustee is entitled to ask. Each should fit on a page or less, because anything longer is drifting back towards state.",
           "The order matters too. Money and enrolment first, because they fund everything else. People and compliance next, because they are where slow-burning risk lives. Exceptions and decisions last, because that is where the meeting should spend its time.",
         ],
         bullets: [
@@ -1687,7 +1710,7 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "How to adopt this on Monday, without buying anything",
         paragraphs: [
-          "Nothing above requires new software. The structure is a discipline before it is a product, and a trust running on an existing ERP and careful spreadsheets can adopt it in a single quarter. The sequence that works starts small and lets the pack earn its own authority.",
+          "Nothing above requires new software. The structure is a discipline before it is a product, and a trust running on an existing school administration system and careful spreadsheets can adopt it in a single quarter. The sequence that works starts small and lets the pack earn its own authority.",
           "Expect two honest difficulties. First, the initial exception lists will be long and slightly embarrassing — that is the point, and it passes. Second, agreeing shared definitions across campuses takes real negotiation, because ‘active student’ and ‘collected’ rarely mean the same thing everywhere. Settle the definitions once, in writing, and every subsequent month gets cheaper.",
         ],
         bullets: [
@@ -1700,8 +1723,8 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "Where SquareCampus fits",
         paragraphs: [
-          "SquareCampus is built as a School Operating System — a governed operating layer and institutional decision layer where actions land on one auditable record as campuses operate. On that foundation, the pack described above stops being a monthly manufacturing job: collections, exceptions, ages, and owners are a view of the record, current on the morning of the meeting. A bounded deployment coexists with the ERP, payment portal, and identity provider a trust already runs — those systems stay authoritative, and a later rollout may consolidate selected tools only when the institution chooses. There is no compulsory rip-and-replace. The platform page at squarecampus.com/platform/ describes the architecture.",
-          "For boards specifically, there is AEGIS, our intelligence layer. When a trustee asks ‘which reconciliation exception has been open longest, and who owns it?’, AEGIS answers from the governed record, within that trustee’s permissions, and logs the query. It is role-scoped, source-grounded, and read-only in its first version. It is not a chatbot and not autonomous; it decides nothing and drafts no policy. It simply makes the record answerable between meetings, so questions stop waiting a month for an office to assemble a reply. The AEGIS page at squarecampus.com/aegis/ explains the boundaries in detail.",
+          "SquareCampus is built as a School Operating System — a governed operating layer and institutional decision layer where actions land on one auditable record as campuses operate. On that foundation, the pack described above stops being a monthly manufacturing job: collections, exceptions, ages, and owners are a view of the record, current on the morning of the meeting. A bounded deployment coexists with the school administration system, payment portal, and identity provider a trust already runs — those systems stay authoritative, and a later rollout may consolidate selected tools only when the institution chooses. There is no compulsory rip-and-replace. The platform page at squarecampus.com/platform/ describes the architecture.",
+          "For boards specifically, there is AEGIS, our intelligence layer. When a trustee asks ‘which reconciliation exception has been open longest, and who owns it?’, AEGIS answers from the governed record, within that trustee’s permissions, and logs the query. It is role-scoped and source-grounded. In the pilot, AEGIS watches records, notifies assigned staff and proposes follow-up for staff review. It simply makes the record answerable between meetings, so questions stop waiting a month for an office to assemble a reply. The AEGIS page at squarecampus.com/aegis/ explains the boundaries in detail.",
           "But adopt the pack first, whatever you run. A trust that never buys SquareCampus and simply moves its board from state to exceptions, owners, ageing, and decisions will govern better next quarter than it does today. If you then want to see the pack as a live view rather than a document — bring a real board agenda to a session booked at squarecampus.com/demo/ and put it to the test.",
         ],
       },
@@ -1731,14 +1754,15 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-choose-school-management-system",
+    seoTitle: "How to Choose School Management Software in India",
     title: "How to Choose a School Management System in 2026: A Buyer's Guide for Indian Schools",
-    summary:
-      "A vendor-neutral framework for Indian schools and school groups: the questions that actually separate vendors, the red flags procurement should treat as disqualifying, and a 25-point demo checklist.",
+    summary: "A practical guide for Indian schools comparing workflows, governance, migration, cost and the questions every vendor should answer.",
     date: "2026-07-10",
+    dateModified: "2026-12-10",
     tag: "Buyer's guide",
     tags: [
       "school management system",
-      "school ERP evaluation",
+      "school software evaluation",
       "procurement checklist",
       "Indian schools",
     ],
@@ -1750,13 +1774,13 @@ export const allBlogPosts: BlogPost[] = [
     },
     hero: {
       eyebrow: "Evaluation framework",
-      lede: "Every school ERP demo looks good. Every brochure checks every box. This guide is the framework we wish every school had before talking to any vendor — including us. Use it against SquareCampus too; if a vendor can't survive its own buying guide, that tells you something.",
+      lede: "Every school software demo looks good. Every brochure checks every box. This guide is the framework we wish every school had before talking to any vendor — including us. Use it against SquareCampus too; if a vendor can't survive its own buying guide, that tells you something.",
     },
     sections: [
       {
         heading: "Start with the institution, not the feature list",
         paragraphs: [
-          "Feature-matrix shopping is how most school ERP evaluations begin, and it is why most of them fail. Every serious vendor in India will show you admissions, fees, attendance, exams, transport, and a parent app. If your comparison spreadsheet has fifty feature rows, expect every vendor to tick all fifty. The matrix cannot separate them, because features are not where these products differ.",
+          "Feature-matrix shopping is how most school software evaluations begin, and it is why most of them fail. Every serious vendor in India will show you admissions, fees, attendance, exams, transport, and a parent app. If your comparison spreadsheet has fifty feature rows, expect every vendor to tick all fifty. The matrix cannot separate them, because features are not where these products differ.",
           "Where they differ is structure: whether the modules share one record of each student or sync copies between databases, whether permissions model how a real institution delegates authority, whether the vendor can migrate your existing data without losing a term, and whether anyone will put infrastructure answers in writing. Those differences decide what your staff's daily life looks like in year two — long after the demo is forgotten.",
           "So before any demo, write down your institution's actual operating problems. Not 'we need a fee module' but 'reconciling fees across our three campuses takes our accountant four days every month'. Specific problems make demos falsifiable. Generic requirements make every demo look like a win.",
         ],
@@ -1839,10 +1863,11 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "multi-campus-school-governance",
+    seoTitle: "How to Govern a Multi-Campus School Group",
     title: "Running Multi-Campus School Groups: Centralised Control vs Campus Autonomy",
-    summary:
-      "Why school groups swing between head-office bottlenecks and campus drift, the governance model that resolves the tension, and what it demands from software: policy at trust level, execution at campus level.",
+    summary: "How school groups set shared policies, delegate decisions to campuses and give trustees a reliable view of exceptions.",
     date: "2026-07-17",
+    dateModified: "2026-12-10",
     tag: "Governance",
     tags: [
       "multi-campus school groups",
@@ -1859,7 +1884,7 @@ export const allBlogPosts: BlogPost[] = [
     },
     hero: {
       eyebrow: "Multi-campus operations",
-      lede: "Every school group eventually faces the same fork: centralise everything and choke campuses on head-office approvals, or grant autonomy and watch standards drift apart. The fork is false — but escaping it takes a governance model, not just a bigger ERP licence.",
+      lede: "Every school group eventually faces the same fork: centralise everything and choke campuses on head-office approvals, or grant autonomy and watch standards drift apart. The fork is false — but escaping it takes a governance model, not just a bigger school administration system licence.",
     },
     sections: [
       {
@@ -1950,6 +1975,7 @@ export const allBlogPosts: BlogPost[] = [
     summary:
       "We built SquareCampus to replace fragmented tools with one reliable operating system, so schools can focus on students instead of software gaps.",
     date: "2026-01-22",
+    dateModified: "2026-12-10",
     tag: "Mission",
     tags: ["school operating system", "school software India", "founder note"],
     readingTime: "6 min read",
@@ -2002,7 +2028,7 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "The burden of broken systems",
         paragraphs: [
-          "The cost of fragmented school software is not just inefficiency—it is stress. Picture the accountant who spends every Saturday reconciling fee data between an ERP, a payment gateway, and accounting software. Over three years, that is 150 Saturdays lost to a problem software should have solved.",
+          "The cost of fragmented school software is not just inefficiency—it is stress. Picture the accountant who spends every Saturday reconciling fee data between a school administration system, a payment gateway, and accounting software. Over three years, that is 150 Saturdays lost to a problem software should have solved.",
           "Or the principal who cannot answer a trustee's question about student strength by board because the data is split across four systems with four different definitions of 'active student.' Or the transport coordinator managing 40 bus routes through WhatsApp groups and a printed spreadsheet because the official software is 'too complicated.'",
           "These are not edge cases. These are the everyday realities of Indian schools. And the people dealing with them are not complainers—they are dedicated professionals who have learned to work around their tools instead of with them. SquareCampus exists because they deserve better.",
         ],
@@ -2035,7 +2061,7 @@ export const allBlogPosts: BlogPost[] = [
         paragraphs: [
           "Our mission is to give schools a dependable operating system that removes friction for staff and protects student data. Every feature must reinforce that mission, or it does not ship. We are not building for vanity metrics. We are not trying to become a 'super app' that does everything poorly. We are building for stability, trust, and long-term partnership with the institutions that educate the next generation.",
           "This means saying no to features that add complexity without adding value. It means investing in boring infrastructure work that users never see but always benefit from. It means treating every school's data as if it were our own children's data—with care, respect, and appropriate paranoia about security.",
-          "We know we are not the only option in the market. Schools can choose from dozens of ERPs, each promising transformation and innovation. What we offer instead is predictability. We offer software that works the same way today as it will work next year. We offer a team that shows up, listens, and improves. We offer a system you can trust.",
+          "We know we are not the only option in the market. Schools can choose from dozens of school management platforms, each promising transformation and innovation. What we offer instead is predictability. We offer software that works the same way today as it will work next year. We offer a team that shows up, listens, and improves. We offer a system you can trust.",
         ],
       },
       {
@@ -2056,10 +2082,11 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "eighteen-thousand-rupee-school-erp-true-cost",
+    seoTitle: "The True Cost of a ₹18,000 School ERP Quote",
     title: "The ₹18,000 School ERP: How a Quote Becomes 20x by the Time It Goes Live",
-    summary:
-      "A worked example of how an ₹18,000-a-year school ERP quote grows into a multi-lakh commitment by go-live, line by line, and the clauses that stop it from happening to your school.",
+    summary: "Use an itemised example to compare a school software quote with the full cost of migration, add-ons, support and usage.",
     date: "2026-09-09",
+    dateModified: "2026-12-10",
     tag: "Buyer's guide",
     tags: [
       "school erp cost",
@@ -2076,7 +2103,7 @@ export const allBlogPosts: BlogPost[] = [
     },
     hero: {
       eyebrow: "Total cost of ownership",
-      lede: "The cheapest school ERP quote in the folder is rarely the cheapest school ERP. This is a worked example, with illustrative figures drawn from publicly published Indian price lists, of how an ₹18,000 headline turns into roughly twenty times that by the end of the first year, and a one-page sheet that makes it impossible for that to happen to you.",
+      lede: "The cheapest school software quote in the folder is rarely the cheapest school software. This is a worked example, with illustrative figures drawn from publicly published Indian price lists, of how an ₹18,000 headline turns into roughly twenty times that by the end of the first year, and a one-page sheet that makes it impossible for that to happen to you.",
     },
     sections: [
       {
@@ -2173,10 +2200,11 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "ai-in-school-erp-governed-intelligence-vs-chatbot",
+    seoTitle: "AI in School ERPs: Governed Intelligence vs Chatbots",
     title: "AI in School ERPs: How to Tell Governed Intelligence from a Chatbot Bolted On",
-    summary:
-      "Every school ERP now claims AI. Five tests separate intelligence that lives inside the system from a chatbot answering off a copy of your data, and the questions to ask in the demo.",
+    summary: "Evaluate AI in school software by its data scope, sources, approval rules and audit trail. Bring these questions to a vendor demo.",
     date: "2026-09-16",
+    dateModified: "2026-12-10",
     tag: "Governance",
     tags: [
       "ai school erp",
@@ -2199,7 +2227,7 @@ export const allBlogPosts: BlogPost[] = [
       {
         heading: "The demo trick",
         paragraphs: [
-          "Most 'AI in ERP' features are built the same way: a copy of the school's data is sent to a general-purpose model, along with the question, and the model writes an answer. It is quick to build and it demonstrates well. It also has three properties a school should not accept. The copy is outside the permissions that govern the original. The answer is generated from that copy, so it is only as fresh as the last sync. And the exchange happens outside the audit trail, so a question about a named student's fees leaves no record that it was asked.",
+          "A school software demo may use a general-purpose AI model to answer questions from a copy of the school’s data. It is quick to build and it demonstrates well. It also has three properties a school should not accept. The copy is outside the permissions that govern the original. The answer is generated from that copy, so it is only as fresh as the last sync. And the exchange happens outside the audit trail, so a question about a named student's fees leaves no record that it was asked.",
           "None of this is visible in a demo, because the demo is run by the vendor, on the vendor's data, with the vendor's account. The way to see it is to ask five questions and insist on seeing, not hearing, the answers.",
         ],
       },
@@ -2254,9 +2282,9 @@ export const allBlogPosts: BlogPost[] = [
   },
   {
     slug: "multilingual-parent-communication-indian-schools",
+    seoTitle: "Parent Communication in Multilingual Schools",
     title: "Many Languages, One Record: Parent Communication in Multilingual Indian Schools",
-    summary:
-      "Most Indian schools speak to families in two or three languages and pay for it in translated circulars and missed messages. How to make language a per-family preference without fragmenting the institution's record.",
+    summary: "Plan school notices across languages. Check recipient preferences, message delivery, acknowledgements and how schools handle translations.",
     date: "2026-09-23",
     tag: "Communication",
     tags: [

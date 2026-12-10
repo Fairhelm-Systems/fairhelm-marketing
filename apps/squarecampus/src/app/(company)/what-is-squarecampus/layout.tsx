@@ -10,7 +10,8 @@ import {
 
 export const metadata: Metadata = createPageMetadata({
   title: "What is SquareCampus? | Enterprise School OS",
-  description: CANONICAL_DEFINITION,
+  description:
+    "SquareCampus is an Enterprise School OS for Indian schools and trusts: admissions, fees, attendance, exams and communication on one governed record.",
   path: "/what-is-squarecampus",
   ogImage: "https://squarecampus.com/og/what-is-squarecampus.png",
   ogTitle: "What is SquareCampus? | Enterprise School OS",

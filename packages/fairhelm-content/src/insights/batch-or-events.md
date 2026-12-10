@@ -1,6 +1,7 @@
 ---
 title: "Batch or events? Choose data movement by recovery, not by trend"
-description: "Streaming is not a maturity level and batch is not a compromise. A decision framework for picking how data moves, based on latency the decision actually needs, correctness, recovery and what the team can run at 2 a.m."
+seoTitle: "Batch or events? Choose data movement by recovery, not by"
+description: "Streaming is not a maturity level and batch is not a compromise."
 date: "2026-08-24"
 cover: "/insights/batch-or-events.webp"
 category: "Data engineering"

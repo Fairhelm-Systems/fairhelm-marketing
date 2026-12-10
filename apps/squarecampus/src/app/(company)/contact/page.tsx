@@ -60,7 +60,7 @@ export default function ContactPage() {
         titleSize="page"
         eyebrow="Contact"
         title="Talk to the company behind SquareCampus."
-        body="The right mailbox for what you need, a demo when you are ready to see the system, and the company's registered particulars."
+        body="Use this page to contact Fairhelm Systems about a SquareCampus demo, a pilot, procurement or a security issue. The enquiry channels below identify the team that can help. You can also verify the registered office and corporate details for purchase, contracting or administrative records."
       >
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Contact choices first, registered particulars after (audit

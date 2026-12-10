@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = blogUrl(post.path);
   const image = `/insights/${post.slug}.webp`;
   return {
-    title: post.title,
+    title: { absolute: post.seoTitle ?? post.title },
     description: post.description,
     alternates: { canonical: url, types: { "text/markdown": `${url}index.md` } },
     openGraph: {
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.description,
       publishedTime: `${post.date}T00:00:00Z`,
+      modifiedTime: post.dateModified,
       section: post.category,
       images: [{ url: image, alt: post.title }],
     },
@@ -63,7 +64,7 @@ export default async function Page({ params }: Props) {
                   headline: post.title,
                   description: post.description,
                   datePublished: post.date,
-                  dateModified: post.date,
+                  ...(post.dateModified && { dateModified: post.dateModified }),
                   mainEntityOfPage: url,
                   inLanguage: "en-IN",
                   articleSection: post.category,

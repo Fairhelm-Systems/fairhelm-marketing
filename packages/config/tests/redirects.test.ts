@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-import { blogUrl } from "../src/urls";
+import { blogUrl, SQUARECAMPUS_ORIGIN } from "../src/urls";
 
 const handler = runInNewContext(
   `${readFileSync(new URL("../../../infra/edge/viewer-request.js", import.meta.url), "utf8")}\nhandler;`
@@ -12,43 +12,38 @@ function request(host: string, uri: string, querystring = {}) {
   });
 }
 describe("blog migration at the real edge handler", () => {
-  for (const host of [
-    "squarecampus.com",
-    "www.squarecampus.com",
-    "squarecampus.in",
-    "fairhelmsystems.com",
-    "www.fairhelmsystems.com",
+  for (const [host, from, destination] of [
+    ["squarecampus.com", "/blog", "/blog/"],
+    ["squarecampus.com", "/blogs/", SQUARECAMPUS_ORIGIN + "/blog/"],
+    ["www.squarecampus.com", "/blog/", SQUARECAMPUS_ORIGIN + "/blog/"],
+    ["squarecampus.in", "/blog/school-erp-implementation", SQUARECAMPUS_ORIGIN + "/blog/school-erp-implementation/"],
+    ["fairhelmsystems.com", "/blog/", blogUrl("/fairhelm/")],
+    ["www.fairhelmsystems.com", "/blog/feed.xml", blogUrl("/feed.xml")],
+    ["blogs.squarecampus.com", "/", SQUARECAMPUS_ORIGIN + "/blog/"],
+    ["blogs.squarecampus.com", "/school-erp-implementation/", SQUARECAMPUS_ORIGIN + "/blog/school-erp-implementation/"],
+    ["blog.squarecampus.com", "/school-erp-implementation/index.md", SQUARECAMPUS_ORIGIN + "/blog/school-erp-implementation/index.md"],
+    ["blogs.fairhelmsystems.com", "/school-erp-implementation", SQUARECAMPUS_ORIGIN + "/blog/school-erp-implementation/"],
   ]) {
-    for (const [from, to] of [
-      ["/blog", "/"],
-      ["/blog/", "/"],
-      ["/blog/school-erp-implementation", "/school-erp-implementation/"],
-      ["/blog/feed.xml", "/feed.xml"],
-    ]) {
-      test(`${host}${from} permanently redirects in one hop`, () => {
-        const response = request(host, from);
-        expect(response.statusCode).toBe(301);
-        expect(response.headers.location.value).toBe(blogUrl(to));
-      });
-    }
+    test(`${host}${from} permanently redirects to the final destination`, () => {
+      const response = request(host, from);
+      expect(response.statusCode).toBe(301);
+      expect(response.headers.location.value).toBe(destination);
+    });
   }
-  test("Fairhelm blog aliases consolidate instead of serving duplicate articles", () => {
-    expect(
-      request("blogs.fairhelmsystems.com", "/school-erp-implementation").headers.location.value
-    ).toBe(blogUrl("/school-erp-implementation/"));
-  });
   test("query strings, encoded values and repeated parameters survive", () => {
-    const response = request("squarecampus.com", "/blog/guide", {
+    const response = request("blogs.squarecampus.com", "/school-erp-implementation", {
       utm_source: { value: "fairhelm%20systems" },
       tag: { value: "a", multiValue: [{ value: "a" }, { value: "b" }] },
     });
     expect(response.headers.location.value).toBe(
-      `${blogUrl("/guide/")}?utm_source=fairhelm%20systems&tag=a&tag=b`
+      `${SQUARECAMPUS_ORIGIN}/blog/school-erp-implementation/?utm_source=fairhelm%20systems&tag=a&tag=b`
     );
   });
   test("canonical pages rewrite to their own HTML without a redirect loop", () => {
     expect(request("blogs.squarecampus.com", "/guide/").uri).toBe("/guide/index.html");
     expect(request("squarecampus.com", "/").uri).toBe("/index.html");
+    expect(request("squarecampus.com", "/blog/").uri).toBe("/blog/index.html");
+    expect(request("squarecampus.com", "/blog/feed.xml").uri).toBe("/blog/feed.xml");
   });
   test("assets and Next payloads stay untouched", () => {
     for (const uri of ["/feed.xml", "/_next/static/a.js", "/guide/index.txt", "/sitemap.xml"]) {
@@ -101,7 +96,7 @@ test("unusual slash paths cannot turn a canonical redirect into another origin",
 test("path normalization reaches final blog and page destinations in one hop", () => {
   expect(
     request("squarecampus.com", "//blog//school-erp-implementation").headers.location.value
-  ).toBe(blogUrl("/school-erp-implementation/"));
+  ).toBe("/blog/school-erp-implementation/");
   expect(request("fairhelmsystems.com", "/insights//the-kpi-contract").headers.location.value).toBe(
     blogUrl("/fairhelm/the-kpi-contract/")
   );

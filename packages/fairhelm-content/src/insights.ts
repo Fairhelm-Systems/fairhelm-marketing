@@ -25,6 +25,8 @@ export type Insight = {
   slug: string;
   path: string;
   title: string;
+  seoTitle?: string;
+  dateModified?: string;
   description: string;
   date: string;
   category: string;
@@ -59,6 +61,8 @@ function load(file: string): Insight {
     slug,
     path: `${INSIGHTS_PATH}${slug}/`,
     title: data.title,
+    seoTitle: data.seoTitle,
+    dateModified: data.dateModified,
     description: data.description,
     date: data.date,
     category: data.category,

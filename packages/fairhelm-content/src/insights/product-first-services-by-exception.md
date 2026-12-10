@@ -1,6 +1,7 @@
 ---
 title: "Why Fairhelm is product-first and takes services by exception"
-description: "A small technology company can be a product company or a services company, but pretending to be both usually means being neither. The reasoning behind Fairhelm's scope, what it says no to, and what a selective engineering engagement looks like."
+seoTitle: "Why Fairhelm is product-first and takes services by"
+description: "A small technology company can be a product company or a services company, but pretending to be both usually means being neither."
 date: "2026-08-11"
 cover: "/insights/product-first-services-by-exception.webp"
 category: "Company"

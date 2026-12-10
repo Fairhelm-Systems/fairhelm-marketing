@@ -1,3 +1,4 @@
+import { ComparisonLinks } from "@/components/site/comparison-links";
 import {
   Accordion,
   AccordionContent,
@@ -115,7 +116,7 @@ export default async function IntentPage({ params }: PageProps) {
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-[3.6rem]">
               {page.h1}
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-muted-foreground">{page.lede}</p>
+            <p className="max-w-xl text-lg leading-8 text-muted-foreground">{page.definition.body}</p>
             <div className="flex flex-wrap gap-2">
               {page.audience.map((item) => (
                 <span
@@ -147,8 +148,7 @@ export default async function IntentPage({ params }: PageProps) {
               {page.definition.title}
             </h2>
             <p className="mt-3 text-base leading-7 text-muted-foreground">
-              <LeadIn>{"Direct answer"}</LeadIn>
-              {page.definition.body}
+              {page.lede === page.definition.body ? page.evaluation[0] : page.lede}
             </p>
             <p className="mt-5 border-t border-(--line) pt-4 text-sm leading-6 text-muted-foreground">
               {product.categoryRelationship}{" "}
@@ -368,6 +368,7 @@ export default async function IntentPage({ params }: PageProps) {
           </div>
         </Reveal>
       </SectionShell>
+      {page.slug === "school-erp-software" && <ComparisonLinks />}
     </main>
   );
 }

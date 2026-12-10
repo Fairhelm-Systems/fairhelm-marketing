@@ -1,6 +1,7 @@
 ---
 title: "Reconciliation is the deliverable: control totals, exceptions and sign-off in ETL/ELT"
-description: "A pipeline is not finished when data lands. It is finished when the people accountable for the numbers can prove they match the source. How to make reconciliation the definition of done."
+seoTitle: "Reconciliation Is the Deliverable"
+description: "How to make reconciliation a repeatable outcome of data engineering, with source totals, exception ownership and evidence of each correction."
 date: "2026-08-30"
 cover: "/insights/reconciliation-is-the-deliverable.webp"
 category: "Data engineering"

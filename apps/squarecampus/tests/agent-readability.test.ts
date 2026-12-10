@@ -27,7 +27,7 @@ const fixture: ReadonlyArray<{ question: string; expect: string[] }> = [
     expect: [
       "Enterprise School Operating System",
       "institutional governance",
-      "operational visibility",
+      "one governed record",
     ],
   },
   {

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   metadataBase: new URL(BLOGS_ORIGIN),
-  title: { default: "Fairhelm Journal", template: "%s | Fairhelm Journal" },
+  title: { default: "School Operations Blog | SquareCampus & Fairhelm", template: "%s | Fairhelm Journal" },
   description:
     "Practical guides to school operations, data engineering, decision systems and governance from Fairhelm Systems and SquareCampus.",
   alternates: {

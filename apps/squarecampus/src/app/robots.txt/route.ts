@@ -1,4 +1,4 @@
-import { BLOGS_ORIGIN } from "@fairhelm/config/urls";
+import { SQUARECAMPUS_ORIGIN } from "@fairhelm/config/urls";
 export const dynamic = "force-static";
 
 import { SEO_CONFIG } from "@/lib/seo";
@@ -73,7 +73,7 @@ export function GET() {
     "# deployed, and an index of every page worth reading — is published at:",
     `#   ${SITE_URL}/llms.txt`,
     "#",
-    `# Blog feed (RSS): ${BLOGS_ORIGIN}/feed.xml`,
+    `# Blog feed (RSS): ${SQUARECAMPUS_ORIGIN}/blog/feed.xml`,
   ].join("\n");
 
   const body = [

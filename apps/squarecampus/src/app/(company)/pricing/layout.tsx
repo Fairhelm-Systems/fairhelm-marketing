@@ -1,8 +1,11 @@
+import policy from "@fairhelm/squarecampus-content/pricing-policy.json";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pricingFaqs } from "@/content/pricing";
 import {
+  canonicalUrl,
   createBreadcrumbSchema,
+  SCHEMA_IDS,
   createPageMetadata,
   createWebPageSchema,
   SEO_CONFIG,
@@ -19,16 +22,27 @@ export const metadata: Metadata = createPageMetadata({
     "Compare annual INR allowances and services for the Enterprise School OS. Every plan includes every module. Additional usage and GST are separate.",
 });
 
-/**
- * Structured data for /pricing.
- *
- * The page describes a progressive schedule, not a universal institutional
- * checkout amount. FAQ answers and the downloadable policy expose the real
- * pricing basis without inventing a fixed all-in Offer price.
- *
- * The FAQPage entries are generated from the same `pricingFaqs` array the page
- * renders, so the markup and the visible answers are guaranteed identical.
- */
+const pricingUrl = canonicalUrl("/pricing");
+const firstSlab = policy.studentSlabs[0];
+const slabPrices = policy.studentSlabs.flatMap((slab) => Object.values(slab.ratesPaise));
+const planOffers = Object.entries(policy.plans).map(([key, plan]) => {
+  const price = String(firstSlab.ratesPaise[key as keyof typeof firstSlab.ratesPaise] / 100);
+  return {
+    "@type": "Offer",
+    name: plan.name,
+    price,
+    priceCurrency: policy.currency,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: policy.currency,
+      unitText: "student per year",
+      referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "student" },
+      valueAddedTaxIncluded: !policy.tax.pricesExcludeGst,
+    },
+  };
+});
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -43,8 +57,20 @@ const structuredData = {
       { name: "Pricing", url: `${SEO_CONFIG.baseUrl}/pricing` },
     ]),
     {
+      "@id": SCHEMA_IDS.software,
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: policy.currency,
+        lowPrice: String(Math.min(...slabPrices) / 100),
+        highPrice: String(Math.max(...slabPrices) / 100),
+        offerCount: planOffers.length,
+        url: pricingUrl,
+        offers: planOffers,
+      },
+    },
+    {
       "@type": "FAQPage",
-      "@id": `${SEO_CONFIG.baseUrl}/pricing#faqpage`,
+      "@id": `${pricingUrl}#faqpage`,
       mainEntity: pricingFaqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,

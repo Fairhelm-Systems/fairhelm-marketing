@@ -32,7 +32,7 @@ const ogImage = {
 export const metadata: Metadata = {
   title: "Integration, Data & Deployment Services",
   description:
-    "SquareCampus services: scoped integrations with the school tools you keep, ETL/ELT pipelines into one custom dashboard, and Enterprise private deployment — each assessed and confirmed in writing.",
+    "Scoped integrations, ETL pipelines into one dashboard and private deployment for schools and trusts, each confirmed in writing.",
   alternates: createAlternates("/services"),
   openGraph: {
     title: "Your school's tools, finally talking to each other | SquareCampus",
@@ -73,7 +73,7 @@ const dataPoints = [
   {
     title: "ETL / ELT pipelines",
     icon: Database,
-    body: "We extract from your fragmented sources — legacy ERPs, spreadsheets, standalone apps — transform them into one consistent model, and keep them flowing on schedule.",
+    body: "We extract from your fragmented sources — legacy administration systems, spreadsheets, standalone apps — transform them into one consistent model, and keep them flowing on schedule.",
   },
   {
     title: "One custom dashboard",
@@ -105,12 +105,7 @@ export default function ServicesPage() {
             <h1 className="font-display text-4xl leading-none tracking-[-0.06em] sm:text-5xl lg:text-6xl">
               Your existing tools don&rsquo;t have to be dead ends.
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-muted-foreground">
-              <LeadIn>{"Integration, data & deployment services"}</LeadIn>
-              Beyond the School OS, we scope connections to the systems you already run, unify their
-              data into one dashboard, and deploy on our managed cloud or a dedicated Enterprise
-              environment.
-            </p>
+            <p className="max-w-xl text-lg leading-8 text-muted-foreground">Fairhelm Systems scopes integrations, reporting pipelines and private deployments for schools and trusts using SquareCampus. Start with the systems you already use and name the records that must stay authoritative. The team confirms the data flow, operating responsibilities and commercial scope in writing before implementation.</p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href={siteCtas.demoHref} label={ctaLabels.demo} variant="cta" />
               <ButtonLink
